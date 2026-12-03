@@ -1057,6 +1057,14 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
         <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2" fill="#eef4fc" stroke="#7a8ca5" stroke-width="2"/><text x="16" y="21" font-size="12" font-weight="700" text-anchor="middle" fill="#1f5fbf" font-family="Segoe UI,sans-serif">1:1</text></svg>
         Taille normale</button>
     </div>
+    <div class="rstack">
+      <button class="rb sm" id="rotL" title="Faire pivoter la page d’un quart de tour vers la gauche">
+        <svg viewBox="0 0 32 32"><rect x="11" y="9" width="16" height="20" rx="1.5" fill="#fff" stroke="#5f6670" stroke-width="1.6"/><path d="M5 17a9 9 0 0 1 9-11" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linecap="round"/><path d="m1.5 14 3.5 5 3.6-4.8z" fill="#1f5fbf"/></svg>
+        Pivoter à gauche</button>
+      <button class="rb sm" id="rotR" title="Faire pivoter la page d’un quart de tour vers la droite">
+        <svg viewBox="0 0 32 32"><rect x="5" y="9" width="16" height="20" rx="1.5" fill="#fff" stroke="#5f6670" stroke-width="1.6"/><path d="M27 17a9 9 0 0 0-9-11" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linecap="round"/><path d="m30.5 14-3.5 5-3.6-4.8z" fill="#1f5fbf"/></svg>
+        Pivoter à droite</button>
+    </div>
   </div><div class="cap">Affichage</div></div>
 
   <div class="grp"><div class="items">
@@ -1387,7 +1395,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.32';
+const METRIX_VERSION = '3.33';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2225,6 +2233,12 @@ addTr([
   ["Afficher les rayons d'action des grues et des engins","Show the working radius of cranes and machines","Mostrar o raio de ação das gruas e máquinas","Mostrar el radio de acción de grúas y máquinas"],
   ["Symboles récemment utilisés","Recently used symbols","Símbolos usados recentemente","Símbolos usados recientemente"],
   ["Aucun symbole trouvé.","No symbol found.","Nenhum símbolo encontrado.","No se encontró ningún símbolo."],
+  ["Pivoter à gauche", "Rotate left", "Rodar para a esquerda", "Girar a la izquierda"],
+  ["Pivoter à droite", "Rotate right", "Rodar para a direita", "Girar a la derecha"],
+  ["Faire pivoter la page d’un quart de tour vers la gauche", "Rotate the page a quarter turn to the left", "Rodar a página um quarto de volta para a esquerda", "Girar la página un cuarto de vuelta a la izquierda"],
+  ["Faire pivoter la page d’un quart de tour vers la droite", "Rotate the page a quarter turn to the right", "Rodar a página um quarto de volta para a direita", "Girar la página un cuarto de vuelta a la derecha"],
+  ["Page tournée d’un quart de tour à gauche", "Page rotated a quarter turn to the left", "Página rodada um quarto de volta para a esquerda", "Página girada un cuarto de vuelta a la izquierda"],
+  ["Page tournée d’un quart de tour à droite", "Page rotated a quarter turn to the right", "Página rodada um quarto de volta para a direita", "Página girada un cuarto de vuelta a la derecha"],
   ["Symbole — choisissez un symbole dans « Symboles » puis cliquez sur le plan","Symbol — choose a symbol in “Symbols”, then click on the plan","Símbolo — escolha um símbolo em « Símbolos » e clique na planta","Símbolo — elija un símbolo en « Símbolos » y haga clic en el plano"],
   ["Symbole — cliquez sur le plan pour placer « {n} » · Échap pour annuler","Symbol — click on the plan to place “{n}” · Esc to cancel","Símbolo — clique na planta para colocar « {n} » · Esc para cancelar","Símbolo — haga clic en el plano para colocar « {n} » · Esc para cancelar"],
   ["Symbole","Symbol","Símbolo","Símbolo"],
@@ -3114,6 +3128,12 @@ addTr2([
   ["Afficher les rayons d'action des grues et des engins","Arbeitsradius von Kranen und Maschinen anzeigen","Werkbereik van kranen en machines tonen","显示起重机和机械的作业半径","إظهار نصف قطر عمل الرافعات والآليات","Mostra il raggio d'azione di gru e macchine","Показать радиус действия кранов и машин"],
   ["Symboles récemment utilisés","Zuletzt verwendete Symbole","Recent gebruikte symbolen","最近使用的符号","الرموز المستخدمة مؤخرًا","Simboli usati di recente","Недавно использованные символы"],
   ["Aucun symbole trouvé.","Kein Symbol gefunden.","Geen symbool gevonden.","未找到符号。","لم يُعثر على أي رمز.","Nessun simbolo trovato.","Символы не найдены."],
+  ["Pivoter à gauche","Nach links drehen","Linksom draaien","向左旋转","تدوير لليسار","Ruota a sinistra","Повернуть влево"],
+  ["Pivoter à droite","Nach rechts drehen","Rechtsom draaien","向右旋转","تدوير لليمين","Ruota a destra","Повернуть вправо"],
+  ["Faire pivoter la page d’un quart de tour vers la gauche","Seite um eine Vierteldrehung nach links drehen","Pagina een kwartslag linksom draaien","将页面向左旋转四分之一圈","تدوير الصفحة ربع دورة إلى اليسار","Ruota la pagina di un quarto di giro a sinistra","Повернуть страницу на четверть оборота влево"],
+  ["Faire pivoter la page d’un quart de tour vers la droite","Seite um eine Vierteldrehung nach rechts drehen","Pagina een kwartslag rechtsom draaien","将页面向右旋转四分之一圈","تدوير الصفحة ربع دورة إلى اليمين","Ruota la pagina di un quarto di giro a destra","Повернуть страницу на четверть оборота вправо"],
+  ["Page tournée d’un quart de tour à gauche","Seite um eine Vierteldrehung nach links gedreht","Pagina een kwartslag linksom gedraaid","页面已向左旋转四分之一圈","تم تدوير الصفحة ربع دورة إلى اليسار","Pagina ruotata di un quarto di giro a sinistra","Страница повёрнута на четверть оборота влево"],
+  ["Page tournée d’un quart de tour à droite","Seite um eine Vierteldrehung nach rechts gedreht","Pagina een kwartslag rechtsom gedraaid","页面已向右旋转四分之一圈","تم تدوير الصفحة ربع دورة إلى اليمين","Pagina ruotata di un quarto di giro a destra","Страница повёрнута на четверть оборота вправо"],
   ["Symbole — choisissez un symbole dans « Symboles » puis cliquez sur le plan","Symbol — wählen Sie ein Symbol unter „Symbole“ und klicken Sie dann auf den Plan","Symbool — kies een symbool bij „Symbolen” en klik dan op de tekening","符号 — 在“符号”中选择一个符号，然后点击图纸","رمز — اختر رمزًا من «رموز» ثم انقر على المخطط","Simbolo — scegli un simbolo in «Simboli», poi fai clic sul disegno","Символ — выберите символ в «Символы», затем щёлкните на чертеже"],
   ["Symbole — cliquez sur le plan pour placer « {n} » · Échap pour annuler","Symbol — klicken Sie auf den Plan, um „{n}“ zu platzieren · Esc zum Abbrechen","Symbool — klik op de tekening om „{n}” te plaatsen · Esc om te annuleren","符号 — 点击图纸放置“{n}” · 按 Esc 取消","رمز — انقر على المخطط لوضع «{n}» · Esc للإلغاء","Simbolo — fai clic sul disegno per posizionare «{n}» · Esc per annullare","Символ — щёлкните на чертеже, чтобы поставить «{n}» · Esc — отмена"],
   ["Symbole","Symbol","Symbool","符号","رمز","Simbolo","Символ"],
@@ -3270,7 +3290,7 @@ new MutationObserver(muts => {
 let st = {
   fileKey: null, fileName: '', isPdf: false, pdf: null, file: null,
   page: 1, img: null,
-  scales: {}, measures: [], nextId: 1,
+  scales: {}, rots: {}, measures: [], nextId: 1,
   tool: 'pan', cur: null, view: { x: 0, y: 0, z: 1 },
   mouse: null, sel: null, ortho: false, collapsed: {}, undo: [], erasing: null,
 };
@@ -3465,7 +3485,7 @@ const RE_LABEL = /(?:[ée]chelle|[ée]ch\.?|scale|escala|esc\.|ma[ßs]stab|\bau)
 const RE_RATIO = /(^|[^\d.,\/])1\s?[:\/]\s?(\d{1,5}(?:[.,]\d)?)(?![\d\/.,]\d)/g;
 async function detectScales(d, n) {
   if (!d || !d.isPdf || !d.pdf) return [];
-  const page = await d.pdf.getPage(n), vp = page.getViewport({ scale: PDF_RENDER }), tc = await page.getTextContent();
+  const page = await d.pdf.getPage(n), vp = pdfVp(page, PDF_RENDER, d, n), tc = await page.getTextContent();
   // regroupe les morceaux de texte par ligne (une mention « 1 : 100 » peut être découpée en plusieurs morceaux)
   const items = tc.items.filter(i => i.str && i.str.trim()).map(i => {
     const t = pdfjsLib.Util.transform(vp.transform, i.transform), h = Math.hypot(t[2], t[3]) || 10;
@@ -3624,7 +3644,7 @@ function updateRecentPane() {
 
 /* ---------- onglets : un plan par onglet ---------- */
 // Chaque onglet garde son plan, ses pages, son échelle, ses métrés, son zoom et son historique.
-const DOC_FIELDS = ['fileKey', 'fileName', 'isPdf', 'pdf', 'file', 'page', 'img', 'scales', 'measures', 'nextId', 'view', 'sel', 'undo', 'collapsed'];
+const DOC_FIELDS = ['fileKey', 'fileName', 'isPdf', 'pdf', 'file', 'page', 'img', 'scales', 'rots', 'measures', 'nextId', 'view', 'sel', 'undo', 'collapsed'];
 let docs = [], activeDoc = null, docSeq = 0;
 
 function saveDoc() { if (activeDoc) for (const k of DOC_FIELDS) activeDoc[k] = st[k]; }
@@ -3656,7 +3676,7 @@ function closeDoc(d) {
     if (next) showDoc(next);
     else {   // plus aucun plan : retour au cadre « Cliquez ici »
       Object.assign(st, { fileKey: null, fileName: '', isPdf: false, pdf: null, file: null, page: 1, img: null,
-        scales: {}, measures: [], nextId: 1, sel: null, undo: [], collapsed: {}, cur: null, hover: null });
+        scales: {}, rots: {}, measures: [], nextId: 1, sel: null, undo: [], collapsed: {}, cur: null, hover: null });
       $('nav').replaceChildren(); setDocName(); $('empty').style.display = 'flex';
       renderTabs(); refresh();
     }
@@ -3693,7 +3713,7 @@ async function openFile(f, src) {
   // nouvel onglet
   persist(); saveDoc();
   const d = { id: ++docSeq, fileKey: key, fileName: f.name, isPdf, pdf: null, file: f, page: 1, img: null,
-    scales: {}, measures: [], nextId: 1, view: { x: 0, y: 0, z: 1 }, sel: null, undo: [], collapsed: {},
+    scales: {}, rots: {}, measures: [], nextId: 1, view: { x: 0, y: 0, z: 1 }, sel: null, undo: [], collapsed: {},
     nav: Object.assign(document.createElement('div'), { className: 'navgrid' }) };
   docs.push(d);
   showDoc(d);
@@ -3715,20 +3735,62 @@ async function openFile(f, src) {
   }
 }
 
+/* ---------- rotation de la page (par quarts de tour) ----------
+   La rotation choisie s'ajoute à celle enregistrée dans le PDF. Les métrés déjà tracés tournent avec le plan :
+   leurs longueurs et surfaces ne changent pas, l'échelle reste valable. */
+const pageRot = (d, n) => (((d === activeDoc ? st.rots : d.rots) || {})[n] || 0);
+const pdfVp = (p, scale, d, n) => p.getViewport({ scale, rotation: ((p.rotate || 0) + pageRot(d, n)) % 360 });
+async function rotatePage(dir) {   // dir : 90 (sens horaire) ou -90
+  if (!st.img || !activeDoc) return notify('Ouvrez d\'abord un plan.');
+  const W = imgW(), H = imgH(), n = st.page;
+  const f = dir > 0 ? (q => ({ x: H - q.y, y: q.x })) : (q => ({ x: q.y, y: W - q.x }));
+  const turn = o => {   // tous les points {x, y} d'un métré (sommets, vides, cercles, symboles, textes)
+    if (Array.isArray(o)) { o.forEach(turn); return; }
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.x === 'number' && typeof o.y === 'number') { const r = f(o); o.x = r.x; o.y = r.y; }
+    for (const k in o) if (o[k] && typeof o[k] === 'object') turn(o[k]);
+  };
+  for (const m of st.measures) if (m.page === n) {
+    turn(m);
+    if (m.type === 'sym') m.rot = (((m.rot || 0) + dir) % 360 + 360) % 360;
+  }
+  if (!st.rots) st.rots = {};
+  const r = ((pageRot(activeDoc, n) + dir) % 360 + 360) % 360;
+  if (r) st.rots[n] = r; else delete st.rots[n];
+  st.cur = null; persist(); saveDoc();
+  await showPage(n);
+  const t = activeDoc.nav.querySelector(`.thumb[data-page="${n}"] canvas`);
+  if (t && activeDoc.isPdf) {   // vignette de la page tournée
+    const p = await activeDoc.pdf.getPage(n), v0 = pdfVp(p, 1, activeDoc, n), vp = pdfVp(p, 240 / v0.width, activeDoc, n);
+    t.width = vp.width; t.height = vp.height;
+    await p.render({ canvasContext: t.getContext('2d'), viewport: vp }).promise;
+  }
+  toast(dir > 0 ? 'Page tournée d’un quart de tour à droite' : 'Page tournée d’un quart de tour à gauche');
+}
+
 async function showPage(n, d = activeDoc) {
   if (!d) return;
   let img;
   if (d.isPdf) {
     const p = await d.pdf.getPage(n);
-    const vp0 = p.getViewport({ scale: PDF_RENDER });
+    const vp0 = pdfVp(p, PDF_RENDER, d, n);
     const f = Math.min(1, Math.sqrt(MAX_RENDER_PX / (vp0.width * vp0.height)));
-    const vp = f < 1 ? p.getViewport({ scale: PDF_RENDER * f }) : vp0;
+    const vp = f < 1 ? pdfVp(p, PDF_RENDER * f, d, n) : vp0;
     const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
     c.worldW = vp0.width; c.worldH = vp0.height;
     const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,c.width,c.height);
     await p.render({ canvasContext: cx, viewport: vp }).promise;
     img = c;
-  } else img = await createImageBitmap(d.file);
+  } else {
+    img = await createImageBitmap(d.file);
+    const r = pageRot(d, n);
+    if (r) {   // image tournée : redessinée dans un canevas pivoté
+      const c = document.createElement('canvas'), q = r === 180;
+      c.width = q ? img.width : img.height; c.height = q ? img.height : img.width;
+      const cx = c.getContext('2d'); cx.translate(c.width / 2, c.height / 2); cx.rotate(r * Math.PI / 180);
+      cx.drawImage(img, -img.width / 2, -img.height / 2); img = c;
+    }
+  }
   const first = !d.img;
   d.page = n; d.img = img;
   if (d !== activeDoc) return;   // l'utilisateur a changé d'onglet entre-temps
@@ -3749,7 +3811,7 @@ async function buildNav(d) {
     t.onclick = () => { if (activeDoc === d) showPage(i, d); };
     nav.appendChild(t);
     if (d.isPdf) {
-      const p = await d.pdf.getPage(i), v0 = p.getViewport({ scale:1 }), vp = p.getViewport({ scale: 240 / v0.width });
+      const p = await d.pdf.getPage(i), v0 = pdfVp(p, 1, d, i), vp = pdfVp(p, 240 / v0.width, d, i);
       c.width = vp.width; c.height = vp.height;
       await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
     } else {
@@ -3784,14 +3846,14 @@ function updateZoomUi() {
 
 /* ---------- sauvegarde ---------- */
 function snapshot() {   // les ouvrages utilisés voyagent avec le projet
-  return { fileName: st.fileName, scales: st.scales, measures: st.measures, nextId: st.nextId, ouvrages: library.filter(o => st.measures.some(m => m.ouvrage === o.id)) };
+  return { fileName: st.fileName, scales: st.scales, rots: st.rots || {}, measures: st.measures, nextId: st.nextId, ouvrages: library.filter(o => st.measures.some(m => m.ouvrage === o.id)) };
 }
 function persist() { if (st.fileKey) try { localStorage.setItem(st.fileKey, JSON.stringify(snapshot())); } catch {} histNoteDoc(); }
 /* ---------- Annuler / Rétablir (comme Word) : métrés et valeurs des ouvrages ----------
    Chaque enregistrement d'un plan (persist) ou de la bibliothèque (saveLibrary) qui change quelque chose
    devient une étape d'historique. Les changements rapprochés (frappe, couleur qu'on fait glisser) sont regroupés. */
 var H = { undo: [], redo: [], lock: false, lib: null };
-const docSnap = () => JSON.stringify([st.measures, st.scales, st.nextId]);
+const docSnap = () => JSON.stringify([st.measures, st.scales, st.nextId, st.rots || {}]);
 function histBase(d) { if (d && d.histSnap === undefined) d.histSnap = docSnap(); }
 function histPush(kind, doc, before, after) {
   const now = Date.now(), last = H.undo[H.undo.length - 1];
@@ -3821,8 +3883,9 @@ function histApply(e, which) {
       toast(which === 'before' ? 'Ouvrages : modification annulée' : 'Ouvrages : modification rétablie');
     } else {
       if (e.doc !== activeDoc) switchDoc(e.doc);
-      const [m, sc, n] = JSON.parse(s);
-      st.measures = m; st.scales = sc; st.nextId = n; st.cur = null;
+      const [m, sc, n, ro] = JSON.parse(s), rotChanged = JSON.stringify(ro || {}) !== JSON.stringify(st.rots || {});
+      st.measures = m; st.scales = sc; st.nextId = n; st.rots = ro || {}; st.cur = null;
+      if (rotChanged) { saveDoc(); showPage(st.page); }   // annuler une rotation : la page est redessinée
       if (!st.measures.some(x => x.id === st.sel)) st.sel = null;
       if (!st.measures.some(x => x.id === st.addZone)) st.addZone = null;
       if (!st.measures.some(x => x.id === st.addLine)) st.addLine = null;
@@ -3845,13 +3908,15 @@ function histUi() {
   if (IS_TOUCH && $('tbUndo')) $('tbUndo').disabled = !(st.cur || !u.disabled);
 }
 $('undoBtn').onclick = () => histUndo();
+$('rotL').onclick = () => rotatePage(-90);
+$('rotR').onclick = () => rotatePage(90);
 $('redoBtn').onclick = () => histRedo();
 $('undoBtn').title = 'Annuler (' + (IS_MAC ? '⌘Z' : 'Ctrl+Z') + ')';
 $('redoBtn').title = 'Rétablir (' + (IS_MAC ? '⇧⌘Z' : 'Ctrl+Y') + ')';
 function apply(d) {
   // ouvrages venant du projet et absents de la bibliothèque : on les ajoute (sans écraser les vôtres)
   for (const o of d.ouvrages || []) if (o && o.id && !library.some(x => x.id === o.id)) { library.push(o); saveLibrary(); }
-  st.addZone = null; st.addLine = null; st.addSketch = null; st.scales = d.scales || {}; st.measures = normalizeMeasures(d.measures || []); st.nextId = d.nextId || (Math.max(0, ...st.measures.map(m=>m.id)) + 1); }
+  st.addZone = null; st.addLine = null; st.addSketch = null; st.scales = d.scales || {}; st.rots = d.rots || {}; st.measures = normalizeMeasures(d.measures || []); st.nextId = d.nextId || (Math.max(0, ...st.measures.map(m=>m.id)) + 1); }
 function restore() { try { const d = JSON.parse(localStorage.getItem(st.fileKey)); if (d) apply(d); } catch {} }
 function download(name, text, type) {
   if (NATIVE) { nativeCall({ cmd: 'save', name, text }).then(r => { if (!r.ok && r.msg) notify(r.msg); }); return; }
@@ -8188,7 +8253,7 @@ function b64Bytes(s) {
 }
 let prjSaving = false;
 const prjFileName = name => (String(name).replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Projet') + '.metrix';
-const emptyMetres = f => ({ fileName: f.name, scales: {}, measures: [], nextId: 1 });
+const emptyMetres = f => ({ fileName: f.name, scales: {}, rots: {}, measures: [], nextId: 1 });
 // plans ouverts (onglets) avec leurs métrés
 function docsPlans() {
   persist(); saveDoc();
@@ -8486,10 +8551,10 @@ async function exportPlanPdf() {
       toast(N > 1 ? `Préparation du PDF : page ${n} / ${N}…` : 'Préparation du PDF…');
       let c, W, H;
       if (d.isPdf) {
-        const p = await d.pdf.getPage(n), v1 = p.getViewport({ scale: PDF_RENDER });
+        const p = await d.pdf.getPage(n), v1 = pdfVp(p, PDF_RENDER, d, n);
         W = v1.width; H = v1.height;
         const f = Math.min(200 / 72 * ptPerWorld, Math.sqrt(2.4e7 / (W * H)));   // pixels de sortie par unité du plan
-        const vp = p.getViewport({ scale: PDF_RENDER * f });
+        const vp = pdfVp(p, PDF_RENDER * f, d, n);
         c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
         const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
         await p.render({ canvasContext: cx, viewport: vp }).promise;
