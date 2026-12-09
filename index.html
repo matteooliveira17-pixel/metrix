@@ -1395,7 +1395,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.33';
+const METRIX_VERSION = '3.34';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -3824,14 +3824,14 @@ async function buildNav(d) {
 /* ---------- zoom / vue ---------- */
 function fit() {
   if (!st.img) return;
-  const r = stage.getBoundingClientRect();
+  const r = cv.getBoundingClientRect();
   const z = Math.min(r.width / imgW(), r.height / imgH()) * 0.95;
   st.view = { z, x: (r.width - imgW()*z)/2, y: (r.height - imgH()*z)/2 };
   draw();
 }
 function zoomTo(z, sx, sy) {
   if (!st.img) return;
-  const r = stage.getBoundingClientRect();
+  const r = cv.getBoundingClientRect();
   if (sx == null) { sx = r.width/2; sy = r.height/2; }
   const w = toWorld(sx, sy);
   z = Math.min(40, Math.max(0.02, z));
@@ -3937,15 +3937,20 @@ function shortName(name, max) {
 }
 
 /* ---------- rendu du plan ---------- */
-function resize() {
-  const r = stage.getBoundingClientRect(), d = devicePixelRatio || 1;
-  cv.width = r.width * d; cv.height = r.height * d; draw();
+/* Taille du canevas en pixels réels = sa taille affichée × densité de l'écran. Recalculée à chaque dessin :
+   en passant la fenêtre d'un écran Retina à un écran externe (ou l'inverse), la densité change sans que la
+   taille change ; sinon le plan et les traits seraient dessinés à une autre échelle que la souris (écart). */
+function fitCanvas() {
+  const d = devicePixelRatio || 1, w = Math.max(1, Math.round(cv.clientWidth * d)), h = Math.max(1, Math.round(cv.clientHeight * d));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
 }
+function resize() { fitCanvas(); draw(); }
 
 function draw() {
   if ((st.scaleHint && scale()) || (!st.img && st.scaleHint)) { st.scaleHint = null; $('scaleHint').hidden = true; }
   if (IS_TOUCH) { $('tbUndo').disabled = !(st.cur || H.undo.some(histLive)); $('tbDone').disabled = !st.cur; $('tbCancel').disabled = !st.cur && st.tool === 'pan'; $('tbDel').disabled = !st.sel || !!st.cur; }
-  const d = devicePixelRatio || 1, { x, y, z } = st.view;
+  if (ctx.canvas === cv) fitCanvas();
+  const d = cv.clientWidth ? cv.width / cv.clientWidth : (devicePixelRatio || 1), { x, y, z } = st.view;   // pixels réels par pixel affiché
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
   if (!st.img) return;
   ctx.setTransform(d*z, 0, 0, d*z, d*x, d*y);
@@ -8833,6 +8838,13 @@ $('empty').addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefau
 $('empty').addEventListener('click', () => { window.getSelection()?.removeAllRanges(); if (!st.img) $('file').click(); });
 
 new ResizeObserver(resize).observe(stage);
+(function watchDpr() {   // la fenêtre change d'écran (densité différente) : on redessine à la bonne échelle
+  if (!window.matchMedia) return;
+  const mq = matchMedia(`(resolution: ${devicePixelRatio || 1}dppx)`);
+  const on = () => { mq.removeEventListener ? mq.removeEventListener('change', on) : mq.removeListener(on); resize(); watchDpr(); };
+  mq.addEventListener ? mq.addEventListener('change', on) : mq.addListener(on);
+})();
+window.addEventListener('focus', () => resize());
 // affiche les raccourcis avec la bonne touche (⌘ sur Mac, Ctrl sur Windows)
 if (IS_MAC) document.querySelectorAll('kbd, [title]').forEach(el => {
   if (el.tagName === 'KBD') el.textContent = el.textContent.replace('Ctrl+', '⌘');
