@@ -1454,7 +1454,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.44';
+const METRIX_VERSION = '3.45';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -3952,7 +3952,7 @@ function fit() {
   st.view = { z, x: (r.width - imgW()*z)/2, y: (r.height - imgH()*z)/2 };
   draw();
 }
-function zoomTo(z, sx, sy) {
+function zoomTo(z, sx, sy, soon) {
   if (!st.img) return;
   const r = cv.getBoundingClientRect();
   if (sx == null) { sx = r.width/2; sy = r.height/2; }
@@ -3961,7 +3961,7 @@ function zoomTo(z, sx, sy) {
   z = Math.min(40, Math.max(zf * ZOOM_OUT_MIN, z));
   if (z <= zf) st.view = { z, x: (r.width - imgW()*z)/2, y: (r.height - imgH()*z)/2 };   // plus petit que la fenêtre : la page reste centrée
   else st.view = { z, x: sx - w.x*z, y: sy - w.y*z };
-  draw();
+  soon ? drawSoon() : draw();
 }
 function updateZoomUi() {
   const rel = st.view.z / normZ();
@@ -4072,7 +4072,33 @@ function fitCanvas() {
 }
 function resize() { fitCanvas(); draw(); }
 
+// Copies réduites du plan (1/2, 1/4, 1/8…), faites une seule fois : quand on voit toute la page, on dessine la plus
+// petite copie encore aussi nette que l'écran au lieu de réduire à chaque image le rendu complet (des dizaines de
+// millions de pixels), ce qui rendait le déplacement du plan très lent (surtout dans l'appli Mac).
+function imgLevel(img, needW) {
+  if (!(img.width > 512) || needW * 2 > img.width) return img;
+  const mips = img._mips || (img._mips = []);
+  let src = img, k = 0;
+  while (src.width / 2 >= needW && src.width > 512) {
+    let m = mips[k];
+    if (!m) {
+      m = document.createElement('canvas'); m.width = Math.ceil(src.width / 2); m.height = Math.ceil(src.height / 2);
+      const c = m.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(src, 0, 0, m.width, m.height);
+      mips[k] = m;
+    }
+    src = m; k++;
+  }
+  return src;
+}
+// redessin groupé : pendant un déplacement (molette, trackpad, glisser) au plus un dessin par image affichée
+let drawQueued = false;
+function drawSoon() {
+  if (drawQueued) return; drawQueued = true;
+  const go = () => { if (!drawQueued) return; drawQueued = false; draw(); };
+  requestAnimationFrame(go); setTimeout(go, 50);   // setTimeout : au cas où la fenêtre est en arrière-plan
+}
 function draw() {
+  drawQueued = false;
   if ((st.scaleHint && scale()) || (!st.img && st.scaleHint)) { st.scaleHint = null; $('scaleHint').hidden = true; }
   if (IS_TOUCH) { $('tbUndo').disabled = !(st.cur || H.undo.some(histLive)); $('tbDone').disabled = !st.cur; $('tbCancel').disabled = !st.cur && st.tool === 'pan'; $('tbDel').disabled = !st.sel || !!st.cur; }
   if (ctx.canvas === cv) fitCanvas();
@@ -4083,7 +4109,7 @@ function draw() {
   const px = 1/z;
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(4*px, 4*px, imgW(), imgH());
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(st.img, 0, 0, imgW(), imgH());
+  ctx.drawImage(ctx.canvas === cv ? imgLevel(st.img, d * z * imgW()) : st.img, 0, 0, imgW(), imgH());
   ctx.strokeStyle = '#b8bec8'; ctx.lineWidth = px; ctx.strokeRect(0, 0, imgW(), imgH());
 
   for (const m of st.measures) if (m.page === st.page && !m.hidden) drawMeasure(m, m.id === st.sel, px);
@@ -8036,7 +8062,7 @@ window.addEventListener('mousemove', e => {
       if (m.type !== 'draw') { m.x = o.x + dx; m.y = o.y + dy; } else m.points = o.map(q => ({ x: q.x + dx, y: q.y + dy }));
       draw(); return;
     }
-    if (drag.moved) { st.view.x = drag.vx + e.clientX - drag.x; st.view.y = drag.vy + e.clientY - drag.y; draw(); }
+    if (drag.moved) { st.view.x = drag.vx + e.clientX - drag.x; st.view.y = drag.vy + e.clientY - drag.y; drawSoon(); }
     return;
   }
   if (st.shape) {   // outil Dessin : forme en cours
@@ -8065,7 +8091,7 @@ window.addEventListener('mousemove', e => {
     const sh = st.img && symHandleAt(e.clientX - r.left, e.clientY - r.top);
     cv.style.cursor = sh ? (sh.kind === 'rot' ? 'grab' : 'nwse-resize') : h ? 'pointer' : 'default';
   }
-  if (st.cur || st.tool === 'erase' || st.tool === 'sym' || (st.snap && SNAP_TOOLS.includes(st.tool))) draw();
+  if (st.cur || st.tool === 'erase' || st.tool === 'sym' || (st.snap && SNAP_TOOLS.includes(st.tool))) drawSoon();
 });
 window.addEventListener('mouseup', () => {
   if (st.shape) { finishShape(); return; }
@@ -8116,12 +8142,12 @@ cv.addEventListener('wheel', e => {
   const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? r.height : 1;   // lignes / pages -> pixels
   if (e.ctrlKey || e.metaKey) {
     // pincement (le navigateur l'envoie avec ctrlKey) ou Cmd + molette
-    zoomTo(st.view.z * Math.exp(-e.deltaY * k * 0.01), e.clientX - r.left, e.clientY - r.top);
+    zoomTo(st.view.z * Math.exp(-e.deltaY * k * 0.01), e.clientX - r.left, e.clientY - r.top, true);
   } else {
     let dx = e.deltaX * k, dy = e.deltaY * k;
     if (e.shiftKey && !dx) { dx = dy; dy = 0; }   // Maj + molette = défilement horizontal
     st.view.x -= dx; st.view.y -= dy;
-    draw();
+    drawSoon();
   }
 }, { passive:false });
 // Safari : le pincement arrive sous forme d'événements « gesture »
@@ -8130,7 +8156,7 @@ cv.addEventListener('gesturestart', e => { e.preventDefault(); if (st.touching) 
 cv.addEventListener('gesturechange', e => {
   e.preventDefault(); if (gest == null) return;
   const r = cv.getBoundingClientRect();
-  zoomTo(gest * e.scale, e.clientX - r.left, e.clientY - r.top);
+  zoomTo(gest * e.scale, e.clientX - r.left, e.clientY - r.top, true);
 });
 cv.addEventListener('gestureend', e => { e.preventDefault(); gest = null; });
 cv.addEventListener('contextmenu', e => { e.preventDefault(); if (st.cur) finish(); });
@@ -8161,14 +8187,14 @@ cv.addEventListener('touchmove', e => {
     if (e.touches.length < 2 || !st.img) return;
     const a = tPt(e.touches[0]), b = tPt(e.touches[1]), r = cv.getBoundingClientRect();
     const d = Math.hypot(a.x - b.x, a.y - b.y), c = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    if (tc.d > 0) zoomTo(st.view.z * d / tc.d, tc.c.x - r.left, tc.c.y - r.top);
-    st.view.x += c.x - tc.c.x; st.view.y += c.y - tc.c.y; draw();
+    if (tc.d > 0) zoomTo(st.view.z * d / tc.d, tc.c.x - r.left, tc.c.y - r.top, true);
+    st.view.x += c.x - tc.c.x; st.view.y += c.y - tc.c.y; drawSoon();
     tc.d = d; tc.c = c; return;
   }
   const p = tPt(e.touches[0]); tc.last = p;
   if (Math.hypot(p.x - tc.start.x, p.y - tc.start.y) > 8) tc.moved = true;
   if (tc.mouse) { fireMouse('mousemove', p, window); return; }
-  if (tc.moved && st.img) { st.view.x = tc.vx + p.x - tc.start.x; st.view.y = tc.vy + p.y - tc.start.y; draw(); }
+  if (tc.moved && st.img) { st.view.x = tc.vx + p.x - tc.start.x; st.view.y = tc.vy + p.y - tc.start.y; drawSoon(); }
 }, { passive: false });
 function touchEnd(e, cancel) {
   e.preventDefault(); if (!tc) return;
