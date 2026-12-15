@@ -1370,7 +1370,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 <div class="modal" id="modal" hidden><div class="dlg">
   <div class="t"><span id="dlgTitle"></span><button id="dlgX">✕</button></div>
   <div id="dlgBody"></div>
-  <div class="foot"><button class="btn def" id="dlgOk">OK</button><button class="btn" id="dlgCancel">Annuler</button></div>
+  <div class="foot"><button class="btn def" id="dlgOk">OK</button><button class="btn" id="dlgAlt" hidden></button><button class="btn" id="dlgCancel">Annuler</button></div>
 </div></div>
 
 <script>
@@ -1419,7 +1419,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.36';
+const METRIX_VERSION = '3.37';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2217,6 +2217,13 @@ addTr([
   ["Nouveau projet…","New project…","Novo projeto…","Nuevo proyecto…"],
   ["Ouvrir un projet…","Open a project…","Abrir um projeto…","Abrir un proyecto…"],
   ["Fermer le projet","Close the project","Fechar o projeto","Cerrar el proyecto"],
+  ["Voulez-vous enregistrer le projet « {n} » avant de le fermer ?","Do you want to save the project “{n}” before closing it?","Quer guardar o projeto « {n} » antes de o fechar?","¿Desea guardar el proyecto « {n} » antes de cerrarlo?"],
+  ["Si vous ne l'enregistrez pas, les modifications faites depuis le dernier enregistrement seront perdues.","If you don't save it, the changes made since the last save will be lost.","Se não o guardar, as alterações feitas desde a última gravação serão perdidas.","Si no lo guarda, se perderán los cambios hechos desde el último guardado."],
+  ["Le projet n'a pas été enregistré : il est resté ouvert.","The project was not saved: it is still open.","O projeto não foi guardado: continua aberto.","El proyecto no se ha guardado: sigue abierto."],
+  ["Ne pas enregistrer","Don't save","Não guardar","No guardar"],
+  ["Fermer sans enregistrer ?","Close without saving?","Fechar sem guardar?","¿Cerrar sin guardar?"],
+  ["Êtes-vous sûr de vouloir fermer le projet « {n} » sans l'enregistrer ? Les modifications non enregistrées seront perdues.","Are you sure you want to close the project “{n}” without saving it? Unsaved changes will be lost.","Tem a certeza de que quer fechar o projeto « {n} » sem o guardar? As alterações não guardadas serão perdidas.","¿Seguro que desea cerrar el proyecto « {n} » sin guardarlo? Se perderán los cambios no guardados."],
+  ["Fermer sans enregistrer","Close without saving","Fechar sem guardar","Cerrar sin guardar"],
   ["Retirer ce plan","Remove this plan","Retirar esta planta","Quitar este plano"],
   ["Aucun plan pour l'instant.","No plans yet.","Ainda sem plantas.","Todavía no hay planos."],
   ["{n} Mo","{n} MB","{n} MB","{n} MB"],
@@ -3122,6 +3129,13 @@ addTr2([
   ["Nouveau projet…","Neues Projekt…","Nieuw project…","新建项目…","مشروع جديد…","Nuovo progetto…","Новый проект…"],
   ["Ouvrir un projet…","Projekt öffnen…","Project openen…","打开项目…","فتح مشروع…","Apri un progetto…","Открыть проект…"],
   ["Fermer le projet","Projekt schließen","Project sluiten","关闭项目","إغلاق المشروع","Chiudi il progetto","Закрыть проект"],
+  ["Voulez-vous enregistrer le projet « {n} » avant de le fermer ?","Möchten Sie das Projekt „{n}“ vor dem Schließen speichern?","Wilt u project ‘{n}’ opslaan voordat u het sluit?","关闭前是否保存项目“{n}”？","هل تريد حفظ المشروع «{n}» قبل إغلاقه؟","Vuoi salvare il progetto «{n}» prima di chiuderlo?","Сохранить проект «{n}» перед закрытием?"],
+  ["Si vous ne l'enregistrez pas, les modifications faites depuis le dernier enregistrement seront perdues.","Wenn Sie nicht speichern, gehen die Änderungen seit dem letzten Speichern verloren.","Als u niet opslaat, gaan de wijzigingen sinds de laatste keer opslaan verloren.","如果不保存，自上次保存以来的更改将会丢失。","إذا لم تحفظه، ستفقد التغييرات التي أجريتها منذ آخر حفظ.","Se non lo salvi, le modifiche fatte dall'ultimo salvataggio andranno perse.","Если не сохранить, изменения с момента последнего сохранения будут потеряны."],
+  ["Le projet n'a pas été enregistré : il est resté ouvert.","Das Projekt wurde nicht gespeichert: Es bleibt geöffnet.","Het project is niet opgeslagen: het blijft open.","项目未保存：仍保持打开。","لم يتم حفظ المشروع: ما زال مفتوحًا.","Il progetto non è stato salvato: è rimasto aperto.","Проект не сохранён: он остаётся открытым."],
+  ["Ne pas enregistrer","Nicht speichern","Niet opslaan","不保存","عدم الحفظ","Non salvare","Не сохранять"],
+  ["Fermer sans enregistrer ?","Ohne Speichern schließen?","Sluiten zonder opslaan?","不保存就关闭？","الإغلاق دون حفظ؟","Chiudere senza salvare?","Закрыть без сохранения?"],
+  ["Êtes-vous sûr de vouloir fermer le projet « {n} » sans l'enregistrer ? Les modifications non enregistrées seront perdues.","Möchten Sie das Projekt „{n}“ wirklich schließen, ohne es zu speichern? Nicht gespeicherte Änderungen gehen verloren.","Weet u zeker dat u project ‘{n}’ wilt sluiten zonder op te slaan? Niet-opgeslagen wijzigingen gaan verloren.","确定不保存就关闭项目“{n}”吗？未保存的更改将会丢失。","هل أنت متأكد من إغلاق المشروع «{n}» دون حفظه؟ ستفقد التغييرات غير المحفوظة.","Sei sicuro di voler chiudere il progetto «{n}» senza salvarlo? Le modifiche non salvate andranno perse.","Вы уверены, что хотите закрыть проект «{n}» без сохранения? Несохранённые изменения будут потеряны."],
+  ["Fermer sans enregistrer","Ohne Speichern schließen","Sluiten zonder opslaan","不保存并关闭","إغلاق دون حفظ","Chiudi senza salvare","Закрыть без сохранения"],
   ["Retirer ce plan","Diesen Plan entfernen","Deze tekening verwijderen","移除此图纸","إزالة هذا المخطط","Rimuovi questo disegno","Убрать этот чертёж"],
   ["Aucun plan pour l'instant.","Noch keine Pläne.","Nog geen tekeningen.","暂无图纸。","لا توجد مخططات بعد.","Nessun disegno per ora.","Пока нет чертежей."],
   ["{n} Mo","{n} MB","{n} MB","{n} MB","{n} ميغابايت","{n} MB","{n} МБ"],
@@ -3412,7 +3426,7 @@ function totalText(m) {
 let dlgOk = null;
 function dialog(title, html, onOk, cancel = true) {
   $('dlgTitle').textContent = title; $('dlgBody').innerHTML = html; dlgOk = onOk;
-  $('dlgOk').textContent = 'OK';
+  $('dlgOk').textContent = 'OK'; $('dlgAlt').hidden = true; $('dlgAlt').onclick = null;
   $('dlgCancel').hidden = !cancel;
   $('modal').hidden = false;
   const f = $('dlgBody').querySelector('input:not([type=hidden])'); if (f) { f.focus(); f.select(); }
@@ -8728,10 +8742,25 @@ async function openProject(p, where) {
   setDocName();
   if (docs.length) toast(`Projet « ${curProject.name} » ouvert : ${docs.length} plan(s)`);
 }
-async function closeProject() {
-  if (curProject && docs.length && !(await saveProject())) return;   // enregistrement annulé ou impossible : on reste
-  closeAllDocs(); curProject = null; setDocName(); startShow();
+// Fermer le projet : on demande toujours s'il faut l'enregistrer. « Annuler » (ou une fenêtre d'enregistrement
+// annulée) laisse le projet ouvert ; il n'est fermé sans enregistrer que sur « Ne pas enregistrer ».
+function closeProject(err) {
+  if (!curProject || !docs.length) return closeProjectNow();
+  dialog(trText('Fermer le projet'), `<p style="margin:14px 16px 6px;text-align:left">${esc(trText(`Voulez-vous enregistrer le projet « ${curProject.name} » avant de le fermer ?`))}</p>`
+    + `<p style="margin:0 16px 12px;text-align:left;color:#6b7686;font-size:12px">${esc(trText('Si vous ne l\'enregistrez pas, les modifications faites depuis le dernier enregistrement seront perdues.'))}</p>`
+    + (err ? `<p class="err" style="color:#b42318;margin:0 16px 12px;text-align:left">${esc(err)}</p>` : ''), () => {
+    setTimeout(async () => { if (await saveProject()) closeProjectNow(); else closeProject(trText('Le projet n\'a pas été enregistré : il est resté ouvert.')); }, 0);
+  });
+  $('dlgOk').textContent = trText('Enregistrer');
+  const alt = $('dlgAlt'); alt.hidden = false; alt.textContent = trText('Ne pas enregistrer');
+  alt.onclick = () => {   // on demande une dernière fois
+    dialog(trText('Fermer sans enregistrer ?'), `<p style="margin:14px 16px;text-align:left">${esc(trText(`Êtes-vous sûr de vouloir fermer le projet « ${curProject.name} » sans l'enregistrer ? Les modifications non enregistrées seront perdues.`))}</p>`, () => { closeProjectNow(); });
+    $('dlgOk').textContent = trText('Fermer sans enregistrer');
+    setTimeout(() => $('dlgCancel').focus(), 0);
+  };
+  setTimeout(() => $('dlgOk').focus(), 0);
 }
+function closeProjectNow() { closeAllDocs(); curProject = null; setDocName(); startShow(); }
 // liste des plans du projet : nombre de pages et de métrés, clic = aller sur le plan
 /* ---------- renommer un plan du projet ----------
    Le nouveau nom (l'extension .pdf / .png… est gardée) devient le nom du plan dans le projet, dans les onglets,
@@ -8809,7 +8838,7 @@ if (!NATIVE && window.showOpenFilePicker) $('load').addEventListener('click', as
   if (h) loadProject(await h.getFile(), /\.metrix$/i.test(h.name) ? { handle: h } : null);
 });
 $('prjPlans').onclick = projectPlansDialog;
-$('prjClose').onclick = closeProject;
+$('prjClose').onclick = () => closeProject();
 $('stFree').onclick = () => { curProject = null; setDocName(); startHide(); };
 $('stBack').onclick = () => startPanel('home');
 $('stGo').onclick = createProject;
@@ -8818,7 +8847,7 @@ $('stAdd').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preven
 $('stName').onkeydown = e => { if (e.key === 'Enter' && !$('stGo').disabled) createProject(); };
 $('stFiles').onchange = e => { [...e.target.files].forEach(f => stAddFile(f)); e.target.value = ''; };
 $('menuNewPrj').onclick = () => { startShow(); $('stNew').click(); };
-$('menuClosePrj').onclick = closeProject;
+$('menuClosePrj').onclick = () => closeProject();
 { // glisser-déposer sur l'écran d'ouverture : plans (création) ou fichier projet
   const S = $('start'), A = $('stAdd');
   ['dragenter', 'dragover'].forEach(t => S.addEventListener(t, e => { e.preventDefault(); A.classList.add('drag'); }));
