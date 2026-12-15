@@ -1419,7 +1419,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.37';
+const METRIX_VERSION = '3.38';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -1793,6 +1793,14 @@ addTr([
   ["Cliquez pour terminer", "Click to finish", "Clique para terminar", "Haga clic para terminar"],
   ["vide −{a} m²", "void −{a} m²", "vazio −{a} m²", "hueco −{a} m²"],
   ["vide pour plein {a} m²", "not deducted {a} m²", "vazio por cheio {a} m²", "hueco por macizo {a} m²"],
+  ["vide {n} × {a} = −{t} m²", "void {n} × {a} = −{t} m²", "vazio {n} × {a} = −{t} m²", "hueco {n} × {a} = −{t} m²"],
+  ["Vides ({n})", "Voids ({n})", "Vazios ({n})", "Huecos ({n})"],
+  ["Vide {n}", "Void {n}", "Vazio {n}", "Hueco {n}"],
+  ["{n} × {a} m² = {t} m² déduits", "{n} × {a} m² = {t} m² deducted", "{n} × {a} m² = {t} m² deduzidos", "{n} × {a} m² = {t} m² deducidos"],
+  ["Vide pour plein : {n} × {a} m² non déduits", "Not deducted: {n} × {a} m²", "Vazio por cheio: {n} × {a} m² não deduzidos", "Hueco por macizo: {n} × {a} m² no deducidos"],
+  ["Nombre d’ouvertures identiques", "Number of identical openings", "Número de aberturas idênticas", "Número de huecos idénticos"],
+  ["Retirer ce vide", "Remove this void", "Remover este vazio", "Quitar este hueco"],
+  ["Multiplicateur : nombre d’ouvertures identiques déduites avec ce vide (ex. 6 fenêtres de même taille : tracez-en une et mettez 6)", "Multiplier: number of identical openings deducted with this void (e.g. 6 windows of the same size: draw one and enter 6)", "Multiplicador: número de aberturas idênticas deduzidas com este vazio (ex.: 6 janelas iguais: trace uma e escreva 6)", "Multiplicador: número de huecos idénticos deducidos con este hueco (p. ej. 6 ventanas iguales: dibuje una y ponga 6)"],
   ["zone {i} : {v}", "zone {i}: {v}", "zona {i}: {v}", "zona {i}: {v}"],
   ["tronçon {i} : {v}", "segment {i}: {v}", "troço {i}: {v}", "tramo {i}: {v}"],
   // export Excel, nouveaux éléments
@@ -2723,6 +2731,14 @@ addTr2([
   ["Cliquez pour terminer","Zum Beenden klicken","Klik om te voltooien","点击以完成","انقر للإنهاء","Clicca per terminare","Щёлкните, чтобы завершить"],
   ["vide −{a} m²","Aussparung −{a} m²","uitsparing −{a} m²","洞口 −{a} m²","فتحة −{a} م²","vuoto −{a} m²","проём −{a} м²"],
   ["vide pour plein {a} m²","nicht abgezogen {a} m²","niet afgetrokken {a} m²","未扣除 {a} m²","غير مخصومة {a} م²","non detratto {a} m²","не вычтено {a} м²"],
+  ["vide {n} × {a} = −{t} m²","Aussparung {n} × {a} = −{t} m²","uitsparing {n} × {a} = −{t} m²","洞口 {n} × {a} = −{t} m²","فتحة {n} × {a} = −{t} م²","vuoto {n} × {a} = −{t} m²","проём {n} × {a} = −{t} м²"],
+  ["Vides ({n})","Aussparungen ({n})","Uitsparingen ({n})","洞口 ({n})","الفتحات ({n})","Vuoti ({n})","Проёмы ({n})"],
+  ["Vide {n}","Aussparung {n}","Uitsparing {n}","洞口 {n}","فتحة {n}","Vuoto {n}","Проём {n}"],
+  ["{n} × {a} m² = {t} m² déduits","{n} × {a} m² = {t} m² abgezogen","{n} × {a} m² = {t} m² afgetrokken","{n} × {a} m² = 扣除 {t} m²","{n} × {a} م² = {t} م² مخصومة","{n} × {a} m² = {t} m² detratti","{n} × {a} м² = {t} м² вычтено"],
+  ["Vide pour plein : {n} × {a} m² non déduits","Nicht abgezogen: {n} × {a} m²","Niet afgetrokken: {n} × {a} m²","未扣除：{n} × {a} m²","غير مخصومة: {n} × {a} م²","Non detratti: {n} × {a} m²","Не вычтено: {n} × {a} м²"],
+  ["Nombre d’ouvertures identiques","Anzahl gleicher Öffnungen","Aantal identieke openingen","相同洞口数量","عدد الفتحات المتطابقة","Numero di aperture identiche","Количество одинаковых проёмов"],
+  ["Retirer ce vide","Diese Aussparung entfernen","Deze uitsparing verwijderen","移除此洞口","إزالة هذه الفتحة","Rimuovi questo vuoto","Убрать этот проём"],
+  ["Multiplicateur : nombre d’ouvertures identiques déduites avec ce vide (ex. 6 fenêtres de même taille : tracez-en une et mettez 6)","Multiplikator: Anzahl gleicher Öffnungen, die mit dieser Aussparung abgezogen werden (z. B. 6 gleich große Fenster: eines zeichnen und 6 eingeben)","Vermenigvuldiger: aantal identieke openingen die met deze uitsparing worden afgetrokken (bv. 6 even grote ramen: teken er één en vul 6 in)","倍数：用此洞口扣除的相同洞口数量（例如 6 扇相同尺寸的窗：画一扇并填 6）","المضاعف: عدد الفتحات المتطابقة المخصومة بهذه الفتحة (مثال: 6 نوافذ بنفس المقاس: ارسم واحدة وأدخل 6)","Moltiplicatore: numero di aperture identiche detratte con questo vuoto (es. 6 finestre uguali: disegnane una e scrivi 6)","Множитель: количество одинаковых проёмов, вычитаемых этим проёмом (напр. 6 одинаковых окон: начертите одно и укажите 6)"],
   ["zone {i} : {v}","Zone {i}: {v}","zone {i}: {v}","区域 {i}：{v}","المنطقة {i}: {v}","zona {i}: {v}","зона {i}: {v}"],
   ["tronçon {i} : {v}","Abschnitt {i}: {v}","segment {i}: {v}","线段 {i}：{v}","المقطع {i}: {v}","tratto {i}: {v}","участок {i}: {v}"],
   ["Groupe","Gruppe","Groep","分组","المجموعة","Gruppo","Группа"],
@@ -3381,6 +3397,7 @@ function normalizeMeasures(list) {
 
 // Surface : somme des zones brutes − vides déduits = nette.
 // Règle « vide pour plein » : un vide dont l'aire est ≤ au seuil (m.vpp, en m²) n'est pas déduit.
+const voidMul = v => Math.max(1, Math.round(+v.n || 1));
 function areaParts(m) {
   const k = scale(m.page); if (!k) return null;
   const k2 = k * k, thr = m.vpp || 0;
@@ -3388,10 +3405,10 @@ function areaParts(m) {
   const list = [], zoneNet = [];
   for (const z of zonesOf(m)) {
     const g = polyArea(z.points) * k2; let zd = 0; gross += g;
-    for (const v of z.voids || []) {
-      const a = polyArea(v.points) * k2, deducted = !(thr && a <= thr);
-      if (deducted) { ded += a; zd += a; nDed++; } else { kept += a; nKept++; }
-      list.push({ a, deducted });
+    for (const v of z.voids || []) {   // v.n : multiplicateur (ex. 6 fenêtres identiques → un seul vide tracé × 6)
+      const n = voidMul(v), a1 = polyArea(v.points) * k2, a = a1 * n, deducted = !(thr && a1 <= thr);   // le seuil vide pour plein s'applique à chaque ouverture
+      if (deducted) { ded += a; zd += a; nDed += n; } else { kept += a; nKept += n; }
+      list.push({ a, a1, n, deducted });
     }
     zoneNet.push(Math.max(0, g - zd));
   }
@@ -4801,7 +4818,10 @@ function drawVoid(m, v, info, px) {
   path(); ctx.strokeStyle = col; ctx.lineWidth = 1.6*px; ctx.setLineDash([6*px, 4*px]); ctx.stroke(); ctx.setLineDash([]);
   if (info) {
     const c = centroid(q);
-    text(trText(deducted ? `vide −${fmt(info.a)} m²` : `vide pour plein ${fmt(info.a)} m²`), c.x, c.y, px, col, 10);
+    const s = info.n > 1
+      ? (deducted ? `vide ${info.n} × ${fmt(info.a1)} = −${fmt(info.a)} m²` : `vide pour plein ${info.n} × ${fmt(info.a1)} m²`)
+      : (deducted ? `vide −${fmt(info.a)} m²` : `vide pour plein ${fmt(info.a)} m²`);
+    text(trText(s), c.x, c.y, px, col, 10);
   }
 }
 
@@ -7473,7 +7493,7 @@ function renderTree() {
     const nOff = items.filter(m => m.hidden).length;
     h += `<div class="node" data-type="${type}"><span class="tw">${closed ? '+' : '−'}</span><input type="checkbox" class="vis" data-grp="${type}" title="${esc(trText('Afficher ou masquer tous les métrés de ce groupe sur le plan'))}"${nOff < items.length ? ' checked' : ''}${nOff && nOff < items.length ? ' data-mixed="1"' : ''}>${ICON[type]}<b>${GROUPS[type]}</b> (${items.length})<span class="v">${type === 'sketch' || type === 'sym' ? '' : type === 'count' ? sum + ' ' + u : fmt(sum) + ' ' + u}</span></div>`;
     if (!closed) for (const m of items)
-      h += `<div class="leaf${m.id === st.sel ? ' sel' : ''}${m.hidden ? ' off' : ''}" data-id="${m.id}"><input type="checkbox" class="vis" title="${esc(trText(m.hidden ? 'Masqué sur le plan : cocher pour l’afficher' : 'Affiché sur le plan : décocher pour le masquer'))}"${m.hidden ? '' : ' checked'}><span class="sw" style="background:${m.color}"></span><span class="nm">${(m.id === st.addZone || m.id === st.addLine || m.id === st.addSketch) && m.page === st.page ? '<span title="Surface en cours : les prochains tracés s’y ajoutent" style="color:var(--blue)">✎ </span>' : ''}${esc(m.name)}${st.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}${m.type === 'area' && zonesOf(m).length > 1 ? ` <span style="color:var(--blue)" title="zones regroupées dans ce métré">· ${zonesOf(m).length} zones</span>` : ''}${m.type === 'line' && pathsOf(m).length > 1 ? ` <span style="color:var(--blue)" title="tronçons additionnés dans ce métré">· ${pathsOf(m).length} tronçons</span>` : ''}${m.type === 'area' && allVoids(m).length ? ` <span class="neg" title="vides tracés dans cette surface">− ${allVoids(m).length} vide${allVoids(m).length > 1 ? 's' : ''}</span>` : ''}</span><span class="v">${totalText(m)}</span></div>`;
+      h += `<div class="leaf${m.id === st.sel ? ' sel' : ''}${m.hidden ? ' off' : ''}" data-id="${m.id}"><input type="checkbox" class="vis" title="${esc(trText(m.hidden ? 'Masqué sur le plan : cocher pour l’afficher' : 'Affiché sur le plan : décocher pour le masquer'))}"${m.hidden ? '' : ' checked'}><span class="sw" style="background:${m.color}"></span><span class="nm">${(m.id === st.addZone || m.id === st.addLine || m.id === st.addSketch) && m.page === st.page ? '<span title="Surface en cours : les prochains tracés s’y ajoutent" style="color:var(--blue)">✎ </span>' : ''}${esc(m.name)}${st.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}${m.type === 'area' && zonesOf(m).length > 1 ? ` <span style="color:var(--blue)" title="zones regroupées dans ce métré">· ${zonesOf(m).length} zones</span>` : ''}${m.type === 'line' && pathsOf(m).length > 1 ? ` <span style="color:var(--blue)" title="tronçons additionnés dans ce métré">· ${pathsOf(m).length} tronçons</span>` : ''}${m.type === 'area' && allVoids(m).length ? (nv => ` <span class="neg" title="vides tracés dans cette surface">− ${nv} vide${nv > 1 ? 's' : ''}</span>`)(allVoids(m).reduce((t, v) => t + voidMul(v), 0)) : ''}</span><span class="v">${totalText(m)}</span></div>`;
   }
   list.innerHTML = h + '</div>';
   list.querySelectorAll('.node').forEach(n => n.onclick = () => { st.collapsed[n.dataset.type] = !st.collapsed[n.dataset.type]; renderTree(); });
@@ -7619,6 +7639,11 @@ function renderProps() {
       <button class="pbtn" id="pZoneRect" style="margin:0 4px 0 0">＋ Zone rectangle</button><button class="pbtn" id="pZonePoly" style="margin:0">＋ Zone libre</button>
       ${adding ? '<div style="margin-top:6px;color:var(--blue);font-weight:600">✎ Surface en cours : vos prochains tracés Surface / Rectangle s\'y ajoutent.</div><button class="pbtn" id="pNewSurf" style="margin:5px 0 0">Nouvelle surface (N)</button>' : ''}
     </td></tr>` : '';
+  // surface : liste des vides, chacun avec son multiplicateur (une fenêtre tracée une fois, comptée N fois)
+  const vRefs = zones.flatMap((z, zi) => (z.voids || []).map((v, vi) => ({ z, v, zi, vi })));
+  const voidRows = vRefs.length ? `<tr class="grp-row"><th colspan="2" title="${esc(trText('Multiplicateur : nombre d’ouvertures identiques déduites avec ce vide (ex. 6 fenêtres de même taille : tracez-en une et mettez 6)'))}">${trText(`Vides (${vRefs.length})`)}</th></tr>
+    ${vRefs.map(({ v }, i) => { const inf = ap ? ap.list[i] : null, n = voidMul(v);
+      return `<tr${inf && !inf.deducted ? ' style="color:#6b7280"' : ''}><th title="${esc(inf ? trText(inf.deducted ? `${n} × ${fmt(inf.a1)} m² = ${fmt(inf.a)} m² déduits` : `Vide pour plein : ${n} × ${fmt(inf.a1)} m² non déduits`) : '')}">${trText(`Vide ${i + 1}`)}</th><td><span style="display:flex;align-items:center;gap:3px;white-space:nowrap">${inf ? fmt(inf.a1) + ' m²' : '—'} ×<input class="vmul" data-v="${i}" type="number" min="1" step="1" value="${n}" style="width:44px" title="${esc(trText('Nombre d’ouvertures identiques'))}"><button class="zdel vdel" data-v="${i}" title="${esc(trText('Retirer ce vide'))}">✕</button></span></td></tr>`; }).join('')}` : '';
   // longueur : liste des tronçons additionnés
   const paths = m.type === 'line' ? pathsOf(m) : [], kL = scale(m.page), lineCurrent = st.addLine === m.id;
   const lineRows = m.type === 'line' ? `<tr class="grp-row"><th colspan="2">Tronçons (${paths.length})</th></tr>
@@ -7653,7 +7678,7 @@ function renderProps() {
     <tr><th>Total</th><td><b>${totalText(m)}</b></td></tr>
     ${m.type === 'line' ? `<tr><th>Surface verticale</th><td>${wall ? fmt(wall) + ' m²' : '—'}</td></tr>` : ''}
     ${m.type === 'area' && unit ? `<tr><th>Périmètre${zones.length > 1 ? ' (total)' : ''}</th><td>${fmt(zones.reduce((s, z) => s + polyLen(closed(z.points)), 0) * scale(m.page))} m</td></tr>` : ''}
-    ${ouvRows}${zoneRows}${lineRows}
+    ${ouvRows}${zoneRows}${voidRows}${lineRows}
     </table>
     ${m.type === 'area' ? `<p style="margin:8px 10px 0;color:var(--muted);line-height:1.4">Pour déduire une ouverture, une trémie… : outils Vide rectangle ou Vide libre, tracés à l'intérieur de cette surface.</p>` : ''}
     <button class="pbtn" id="pDel">Supprimer ce métré</button>${nVoids ? ' <button class="pbtn" id="pVoids" style="margin-left:0">Retirer les vides</button>' : ''}`;
@@ -7662,7 +7687,23 @@ function renderProps() {
   // ajouter des zones à cette surface : les prochains tracés Rectangle / Surface s'y ajoutent
   if ($('pZoneRect')) $('pZoneRect').onclick = () => startAddZone(m, 'rect');
   if ($('pZonePoly')) $('pZonePoly').onclick = () => startAddZone(m, 'area');
-  box.querySelectorAll('.zdel').forEach(b => b.onclick = () => { m.zones.splice(+b.dataset.z, 1); persist(); refresh(); });
+  box.querySelectorAll('.zdel[data-z]').forEach(b => b.onclick = () => { m.zones.splice(+b.dataset.z, 1); persist(); refresh(); });
+  box.querySelectorAll('input.vmul').forEach(inp => {
+    inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') inp.blur(); };
+    inp.onchange = () => {
+      const r = vRefs[+inp.dataset.v]; if (!r) return;
+      const n = Math.max(1, Math.round(num(inp.value) || 1));
+      if (n === voidMul(r.v)) { inp.value = n; return; }
+      st.undo.push(JSON.stringify(st.measures)); if (st.undo.length > 50) st.undo.shift();
+      if (n > 1) r.v.n = n; else delete r.v.n;
+      persist(); refresh();
+    };
+  });
+  box.querySelectorAll('.vdel').forEach(b => b.onclick = () => {
+    const r = vRefs[+b.dataset.v]; if (!r) return;
+    st.undo.push(JSON.stringify(st.measures)); if (st.undo.length > 50) st.undo.shift();
+    r.z.voids.splice(r.vi, 1); persist(); refresh();
+  });
   if ($('pNewSurf')) $('pNewSurf').onclick = newSurface;
   box.querySelectorAll('.pdel').forEach(b => b.onclick = () => { m.paths.splice(+b.dataset.p, 1); persist(); refresh(); });
   if ($('pNewLine')) $('pNewLine').onclick = () => { st.addLine = null; if (st.tool === 'line') updateHelp(); refresh(); toast('Le prochain tracé commence une nouvelle longueur'); };
