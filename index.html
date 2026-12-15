@@ -1454,7 +1454,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.43';
+const METRIX_VERSION = '3.44';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -7421,7 +7421,7 @@ function renderSettings() {
   const keys = [
     ['V', 'Pointeur'], ['S', 'Surface'], ['R', 'Rectangle'], ['L', 'Longueur'], ['C', 'Compteur'], ['G', 'Gomme'],
     ['O', 'Cercle'], ['A', 'Arc'], ['D', 'Vide rectangle'], ['P', 'Main levée'], ['N', 'Nouvelle surface / longueur'], ['E', 'Ajustement manuel de l\'échelle'], ['F', 'Ajuster à la fenêtre'],
-    ['Entrée', 'Terminer le tracé'], [BACK, 'Annuler le dernier point'], ['Échap', 'Retour au Pointeur'], [DEL, 'Supprimer le métré sélectionné'],
+    ['Entrée', 'Terminer le tracé'], [BACK + ' / Tab', 'Annuler le dernier point'], ['Échap', 'Retour au Pointeur'], [DEL, 'Supprimer le métré sélectionné'],
     [M + 'Z', 'Annuler la dernière modification'], [IS_MAC ? '⇧⌘Z' : 'Ctrl+Y', 'Rétablir la modification'], [M + 'O', 'Ouvrir un plan'], ['Maj', 'Angles à 45° pendant le tracé'], ['Espace + glisser', 'Déplacer le plan'],
   ];
   $('setKeys').innerHTML = keys.map(([k, d]) => `<div><span>${esc(d)}</span><kbd>${esc(k)}</kbd></div>`).join('');
@@ -8214,6 +8214,10 @@ window.addEventListener('keydown', e => {
     if (st.cur) { st.cur.points.pop(); if (!st.cur.points.length) st.cur = null; draw(); }
     else if (e.key === 'Backspace' && st.sel) deleteSelected();   // touche « effacer » du Mac
     else if (e.key.toLowerCase() === 'z') histUndo();             // ⌘Z / Ctrl+Z : annule la dernière modification
+  }
+  else if (e.key === 'Tab' && !e.metaKey && !e.ctrlKey && !e.altKey) {   // Tab : annule le dernier point posé du tracé en cours
+    if (st.cur || st.tool !== 'pan') e.preventDefault();   // pendant un métré, Tab ne fait pas sauter le curseur vers les boutons
+    if (st.cur) { st.cur.points.pop(); if (!st.cur.points.length) st.cur = null; draw(); }
   }
   else if (e.key === 'Delete' && st.sel) deleteSelected();   // touche Suppr (Windows)
   else if (!e.metaKey && !e.ctrlKey) {
