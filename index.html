@@ -1454,7 +1454,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.40';
+const METRIX_VERSION = '3.41';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -8445,7 +8445,10 @@ async function createProject() {
   closeAllDocs();
   curProject = { name, created, path: t.path || null, handle: t.handle || null };
   startHide(); setDocName();
-  for (const x of list) await openFile(x.file, x.src);
+  for (const x of list) {
+    try { localStorage.setItem('metre:' + x.file.name + ':' + x.file.size, JSON.stringify(emptyMetres(x.file))); } catch {}
+    await openFile(x.file, x.src);
+  }
   if (docs[0]) switchDoc(docs[0]);
   setDocName();
   toast(`Projet « ${name} » créé et enregistré`);
@@ -8466,9 +8469,10 @@ function docsPlans() {
   return docs.map(d => ({ file: d.file, metres: { fileName: d.fileName, scales: d.scales, measures: d.measures, nextId: d.nextId,
     ouvrages: library.filter(o => d.measures.some(m => m.ouvrage === o.id)) } }));
 }
-// plans choisis à la création : métrés déjà gardés sur cet ordinateur pour ces plans, s'il y en a
+// plans choisis à la création : un nouveau projet part toujours de zéro (pas de métrés, d'échelle ni de rotation),
+// même si ces PDF ont déjà servi dans un autre projet (ses métrés restent dans son propre fichier .metrix)
 function localPlans(list) {
-  return list.map(x => { let m = null; try { m = JSON.parse(localStorage.getItem('metre:' + x.file.name + ':' + x.file.size)); } catch {} return { file: x.file, metres: m || emptyMetres(x.file) }; });
+  return list.map(x => ({ file: x.file, metres: emptyMetres(x.file) }));
 }
 async function projectText(name, created, plans, active) {
   const out = [];
@@ -8855,7 +8859,7 @@ async function openProject(p, where) {
     try { f = new File([b64Bytes(pl.data || '')], pl.name || 'plan.pdf', { type: pl.type || '' }); }
     catch { notify(`Le plan « ${pl.name} » du projet est illisible.`); continue; }
     // les métrés du projet remplacent ceux gardés sur cet ordinateur pour ce plan
-    if (pl.metres) try { localStorage.setItem('metre:' + f.name + ':' + f.size, JSON.stringify(pl.metres)); } catch {}
+    try { localStorage.setItem('metre:' + f.name + ':' + f.size, JSON.stringify(pl.metres || emptyMetres(f))); } catch {}   // jamais les métrés d'un autre projet
     await openFile(f, null);
   }
   $('busyBar').firstChild.style.width = '100%';
