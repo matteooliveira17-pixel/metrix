@@ -1454,7 +1454,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.42';
+const METRIX_VERSION = '3.43';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -3944,7 +3944,7 @@ async function buildNav(d) {
 /* ---------- zoom / vue ---------- */
 // zoom « Ajuster à la fenêtre » : la page entière visible
 function fitZ() { const r = cv.getBoundingClientRect(); return Math.min(r.width / imgW(), r.height / imgH()) * 0.95; }
-const ZOOM_OUT_MIN = 0.5;   // dézoom maximal : la page garde au moins la moitié de sa taille « ajustée à la fenêtre »
+const ZOOM_OUT_MIN = 0.8;   // dézoom maximal : la page garde au moins 80 % de sa taille « ajustée à la fenêtre »
 function fit() {
   if (!st.img) return;
   const r = cv.getBoundingClientRect();
@@ -8003,7 +8003,7 @@ let drag = null;
 cv.addEventListener('mousedown', e => {
   if (st.editing) commitText();
   if (st.tool === 'pan' || e.button === 1 || st.space) {
-    drag = { x: e.clientX, y: e.clientY, vx: st.view.x, vy: st.view.y, moved:false, mid: e.button === 1 || st.space };
+    drag = { x: e.clientX, y: e.clientY, vx: st.view.x, vy: st.view.y, moved:false, mid: e.button === 1 || st.space, btn: e.button };
     if (st.tool === 'pan' && e.button === 0 && !st.space && st.img) {   // un dessin ou un texte sous la souris : on le déplace
       const r = cv.getBoundingClientRect(), w = toWorld(e.clientX - r.left, e.clientY - r.top), sh = symHandleAt(e.clientX - r.left, e.clientY - r.top), h = sh ? null : hitTest(w);
       if (sh) drag.symEdit = sh;   // poignée d'un symbole : taille ou rotation
@@ -8076,13 +8076,15 @@ window.addEventListener('mouseup', () => {
     return;
   }
   if (!drag) return;
-  if (drag.moved || drag.mid) st._skipClick = true;
+  // le clic qui suit un glissé du bouton gauche est ignoré ; un appui sur la molette (bouton du milieu) ne produit pas de clic :
+  // rien à ignorer, sinon le clic suivant (le prochain point du métré) serait perdu
+  if ((drag.moved || drag.mid) && drag.btn === 0) st._skipClick = Date.now();
   if (drag.move && drag.moved) { st.sel = drag.move.m.id; persist(); refresh(); }
   if (drag.symEdit && drag.moved) { persist(); refresh(); }
   drag = null; cv.style.cursor = st.tool === 'pan' ? 'default' : st.tool === 'erase' ? 'none' : 'crosshair';
 });
 cv.addEventListener('click', e => {
-  if (st._skipClick) { st._skipClick = false; return; }
+  if (st._skipClick) { const t = st._skipClick; st._skipClick = false; if (Date.now() - t < 400) return; }
   if (st.tool === 'erase' || st.tool === 'free' || st.tool === 'draw') return;
   if (st.tool === 'text' && st.img) {   // outil Texte : nouvelle zone de texte, ou modification d'un texte existant
     const r = cv.getBoundingClientRect(), p = toWorld(e.clientX - r.left, e.clientY - r.top), h = hitTest(p);
