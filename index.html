@@ -772,6 +772,16 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   .text-ed.nobg { background:rgba(255,255,255,.5); }
   .text-ed[hidden] { display:none; }
   html.dark .notebar { background:rgba(36,41,49,.97); }
+  .legbar { position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:7; display:flex; align-items:center; gap:8px; padding:7px 8px 7px 14px; border-radius:10px; background:rgba(255,255,255,.97); border:1px solid var(--line); box-shadow:0 4px 16px rgba(20,30,50,.22); width:max-content; max-width:calc(100% - 20px); }
+  .legbar[hidden] { display:none; }
+  .legbar span { font-size:12.5px; color:#333; }
+  .legbar button { padding:5px 11px; border-radius:6px; border:1px solid #9aa4b2; background:#fff; cursor:pointer; font:inherit; font-size:12.5px; white-space:nowrap; }
+  .legbar button.go { background:#2b579a; border-color:#2b579a; color:#fff; font-weight:600; }
+  html.dark .legbar { background:rgba(36,41,49,.97); }
+  html.dark .legbar span { color:#d8dee8; }
+  html.dark .legbar button:not(.go) { background:#2a2f38; color:#ddd; border-color:#555; }
+  .pdfsel-leg { display:flex; align-items:center; gap:8px; margin-top:10px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; cursor:pointer; }
+  .pdfsel-leg small { display:block; color:var(--muted); font-size:11.5px; }
   html.dark .notebar .nb-c { border-color:#2c323b; }
   @media (max-width: 1000px) { .notebar { left:60px; } }
   /* ---------- écran tactile et petits écrans (iPhone, iPad) ---------- */
@@ -1167,6 +1177,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   <div id="stage">
     <canvas id="cv"></canvas>
     <div class="notebar" id="noteBar" hidden></div>
+    <div class="legbar" id="legBar" hidden><span id="legTxt"></span><button id="legSmall" title="Réduire la légende">A−</button><button id="legBig" title="Agrandir la légende">A+</button><button id="legCancel">Annuler</button><button class="go" id="legGo">Enregistrer le PDF</button></div>
     <textarea class="text-ed" id="textEd" hidden spellcheck="true" rows="1"></textarea>
     <div class="scalehint" id="scaleHint" hidden></div>
     <button class="sidebtn" id="openLeft" title="Propriétés et pages"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 8h12M2 13h12"/></svg></button>
@@ -1454,7 +1465,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.46';
+const METRIX_VERSION = '3.47';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2260,6 +2271,16 @@ addTr([
   ["Nouveau projet…","New project…","Novo projeto…","Nuevo proyecto…"],
   ["Ouvrir un projet…","Open a project…","Abrir um projeto…","Abrir un proyecto…"],
   ["Fermer le projet","Close the project","Fechar o projeto","Cerrar el proyecto"],
+  ["Ajouter une légende","Add a legend","Adicionar uma legenda","Añadir una leyenda"],
+  ["Résumé des métrés (couleur, nom, quantité) que vous placez vous-même sur le plan avant l’enregistrement.","Summary of the takeoffs (colour, name, quantity) that you place yourself on the plan before saving.","Resumo das medições (cor, nome, quantidade) que coloca na planta antes de guardar.","Resumen de las mediciones (color, nombre, cantidad) que usted coloca en el plano antes de guardar."],
+  ["Légende des métrés","Takeoff legend","Legenda das medições","Leyenda de las mediciones"],
+  ["Échelle non définie","Scale not set","Escala não definida","Escala no definida"],
+  ["Faites glisser la légende à l’endroit voulu (même place sur toutes les pages).","Drag the legend where you want it (same place on every page).","Arraste a legenda para o lugar pretendido (mesmo lugar em todas as páginas).","Arrastre la leyenda al lugar deseado (mismo lugar en todas las páginas)."],
+  ["Faites glisser la légende à l’endroit voulu.","Drag the legend where you want it.","Arraste a legenda para o lugar pretendido.","Arrastre la leyenda al lugar deseado."],
+  ["Aucun métré coché sur cette page : la légende apparaît sur les pages qui en ont.","No ticked takeoff on this page: the legend appears on the pages that have some.","Nenhuma medição marcada nesta página: a legenda aparece nas páginas que as têm.","Ninguna medición marcada en esta página: la leyenda aparece en las páginas que las tienen."],
+  ["Enregistrer le PDF","Save the PDF","Guardar o PDF","Guardar el PDF"],
+  ["Réduire la légende","Make the legend smaller","Reduzir a legenda","Reducir la leyenda"],
+  ["Agrandir la légende","Make the legend larger","Aumentar a legenda","Agrandar la leyenda"],
   ["Groupes de l'onglet Accueil","Home tab groups","Grupos do separador Início","Grupos de la pestaña Inicio"],
   ["Décochez un groupe pour le retirer complètement du ruban. Vous pouvez le remettre ici à tout moment.","Untick a group to remove it completely from the ribbon. You can bring it back here at any time.","Desmarque um grupo para o retirar completamente do friso. Pode repô-lo aqui a qualquer momento.","Desmarque un grupo para quitarlo por completo de la cinta. Puede volver a ponerlo aquí en cualquier momento."],
   ["{n} sur {t} affichés","{n} of {t} shown","{n} de {t} visíveis","{n} de {t} visibles"],
@@ -3185,6 +3206,16 @@ addTr2([
   ["Nouveau projet…","Neues Projekt…","Nieuw project…","新建项目…","مشروع جديد…","Nuovo progetto…","Новый проект…"],
   ["Ouvrir un projet…","Projekt öffnen…","Project openen…","打开项目…","فتح مشروع…","Apri un progetto…","Открыть проект…"],
   ["Fermer le projet","Projekt schließen","Project sluiten","关闭项目","إغلاق المشروع","Chiudi il progetto","Закрыть проект"],
+  ["Ajouter une légende","Legende hinzufügen","Legenda toevoegen","添加图例","إضافة وسيلة إيضاح","Aggiungi una legenda","Добавить легенду"],
+  ["Résumé des métrés (couleur, nom, quantité) que vous placez vous-même sur le plan avant l’enregistrement.","Übersicht der Aufmaße (Farbe, Name, Menge), die Sie vor dem Speichern selbst auf dem Plan platzieren.","Overzicht van de metingen (kleur, naam, hoeveelheid) dat u vóór het opslaan zelf op de tekening plaatst.","测量汇总（颜色、名称、数量），保存前由您放置在图纸上。","ملخص القياسات (اللون، الاسم، الكمية) تضعه بنفسك على المخطط قبل الحفظ.","Riepilogo delle misure (colore, nome, quantità) che posizioni tu sul disegno prima del salvataggio.","Сводка замеров (цвет, название, количество), которую вы сами размещаете на чертеже перед сохранением."],
+  ["Légende des métrés","Legende der Aufmaße","Legenda van de metingen","测量图例","وسيلة إيضاح القياسات","Legenda delle misure","Легенда замеров"],
+  ["Échelle non définie","Maßstab nicht festgelegt","Schaal niet ingesteld","未设置比例","المقياس غير محدد","Scala non definita","Масштаб не задан"],
+  ["Faites glisser la légende à l’endroit voulu (même place sur toutes les pages).","Ziehen Sie die Legende an die gewünschte Stelle (gleiche Stelle auf allen Seiten).","Sleep de legenda naar de gewenste plek (zelfde plek op alle pagina's).","将图例拖到所需位置（所有页面位置相同）。","اسحب وسيلة الإيضاح إلى المكان المطلوب (نفس المكان في كل الصفحات).","Trascina la legenda dove vuoi (stessa posizione su tutte le pagine).","Перетащите легенду в нужное место (одинаково на всех страницах)."],
+  ["Faites glisser la légende à l’endroit voulu.","Ziehen Sie die Legende an die gewünschte Stelle.","Sleep de legenda naar de gewenste plek.","将图例拖到所需位置。","اسحب وسيلة الإيضاح إلى المكان المطلوب.","Trascina la legenda dove vuoi.","Перетащите легенду в нужное место."],
+  ["Aucun métré coché sur cette page : la légende apparaît sur les pages qui en ont.","Auf dieser Seite ist kein Aufmaß angehakt: Die Legende erscheint auf den Seiten mit Aufmaßen.","Geen aangevinkte meting op deze pagina: de legenda verschijnt op de pagina's die er wel hebben.","此页没有勾选的测量：图例显示在有测量的页面上。","لا يوجد قياس محدد في هذه الصفحة: تظهر وسيلة الإيضاح في الصفحات التي تحتوي على قياسات.","Nessuna misura spuntata in questa pagina: la legenda compare nelle pagine che ne hanno.","На этой странице нет отмеченных замеров: легенда появится на страницах, где они есть."],
+  ["Enregistrer le PDF","PDF speichern","Pdf opslaan","保存 PDF","حفظ ملف PDF","Salva il PDF","Сохранить PDF"],
+  ["Réduire la légende","Legende verkleinern","Legenda verkleinen","缩小图例","تصغير وسيلة الإيضاح","Riduci la legenda","Уменьшить легенду"],
+  ["Agrandir la légende","Legende vergrößern","Legenda vergroten","放大图例","تكبير وسيلة الإيضاح","Ingrandisci la legenda","Увеличить легенду"],
   ["Groupes de l'onglet Accueil","Gruppen der Registerkarte Start","Groepen van het tabblad Start","“开始”选项卡中的组","مجموعات تبويب الرئيسية","Gruppi della scheda Home","Группы вкладки «Главная»"],
   ["Décochez un groupe pour le retirer complètement du ruban. Vous pouvez le remettre ici à tout moment.","Wählen Sie eine Gruppe ab, um sie ganz aus dem Menüband zu entfernen. Sie können sie hier jederzeit wieder einblenden.","Vink een groep uit om die helemaal uit het lint te halen. U kunt ze hier altijd terugzetten.","取消勾选某个组即可将其从功能区完全移除。可随时在此恢复。","ألغِ تحديد مجموعة لإزالتها تمامًا من الشريط. يمكنك إعادتها من هنا في أي وقت.","Togli la spunta a un gruppo per rimuoverlo del tutto dalla barra. Puoi rimetterlo qui in qualsiasi momento.","Снимите отметку с группы, чтобы полностью убрать её с ленты. Вернуть её можно здесь в любой момент."],
   ["{n} sur {t} affichés","{n} von {t} angezeigt","{n} van {t} getoond","显示 {n}/{t}","{n} من {t} ظاهرة","{n} su {t} visibili","показано {n} из {t}"],
@@ -4129,6 +4160,7 @@ function draw() {
     ctx.strokeStyle = '#e0a800'; ctx.lineWidth = 2.5 * px; ctx.setLineDash([6*px, 4*px]); ctx.strokeRect(b.x - m, b.y - m, b.w + 2*m, b.h + 2*m); ctx.restore();
   }
   if (st.tool === 'pan' && st.hover && st.hover.page === st.page && st.measures.includes(st.hover)) drawHover(st.hover, px);
+  if (st.legend && ctx.canvas === cv) { ctx.save(); drawLegend(st.page, st.legend.only, st.legend, imgW(), imgH(), legendPx(), true); ctx.restore(); }
   if (st.tool === 'erase' && st.mouse && !st.erasing) { const h = eraseTargets(st.mouse); for (const t of h) drawDoomed(t, px); }
   if (st.tool === 'sym' && st.mouse && SYMS[st.symSel]) drawSym(symNew(st.symSel, st.mouse), false, px, true);   // aperçu sous la souris
 
@@ -8038,6 +8070,7 @@ function finish() {
 let drag = null;
 cv.addEventListener('mousedown', e => {
   if (st.editing) commitText();
+  if (e.button === 0 && !st.space) { const h = legendHit(e); if (h) { legDrag = { ox: h.p.x - h.b.x, oy: h.p.y - h.b.y, W: imgW() - h.b.L.w, H: imgH() - h.b.L.h }; cv.style.cursor = 'grabbing'; e.preventDefault(); return; } }
   if (st.tool === 'pan' || e.button === 1 || st.space) {
     drag = { x: e.clientX, y: e.clientY, vx: st.view.x, vy: st.view.y, moved:false, mid: e.button === 1 || st.space, btn: e.button };
     if (st.tool === 'pan' && e.button === 0 && !st.space && st.img) {   // un dessin ou un texte sous la souris : on le déplace
@@ -8064,6 +8097,13 @@ cv.addEventListener('mousedown', e => {
 });
 window.addEventListener('mousemove', e => {
   const r = cv.getBoundingClientRect();
+  if (legDrag && st.legend) {   // déplacement de la légende du PDF
+    const p = toWorld(e.clientX - r.left, e.clientY - r.top);
+    st.legend.fx = legDrag.W > 0 ? Math.min(1, Math.max(0, (p.x - legDrag.ox) / legDrag.W)) : 0;
+    st.legend.fy = legDrag.H > 0 ? Math.min(1, Math.max(0, (p.y - legDrag.oy) / legDrag.H)) : 0;
+    drawSoon(); return;
+  }
+  if (st.legend && e.target === cv && !drag) cv.style.cursor = legendHit(e) ? 'grab' : 'default';
   if (drag) {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 3) { drag.moved = true; cv.style.cursor = 'grabbing'; }
     if (drag.symEdit) { if (drag.moved) { symEditMove(drag.symEdit, toWorld(e.clientX - r.left, e.clientY - r.top), e.shiftKey); cv.style.cursor = drag.symEdit.kind === 'rot' ? 'grabbing' : 'nwse-resize'; draw(); } return; }
@@ -8108,6 +8148,7 @@ window.addEventListener('mousemove', e => {
   if (st.cur || st.tool === 'erase' || st.tool === 'sym' || (st.snap && SNAP_TOOLS.includes(st.tool))) drawSoon();
 });
 window.addEventListener('mouseup', () => {
+  if (legDrag) { legDrag = null; st._skipClick = Date.now(); cv.style.cursor = 'grab'; return; }
   if (st.shape) { finishShape(); return; }
   if (st.drawing) { const pts = st.drawing; st.drawing = null; finishStroke(pts); return; }
   if (st.erasing) {
@@ -8250,6 +8291,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Escape') {
     // Échap : abandonne le tracé en cours (sans l'enregistrer) et repasse au Pointeur
     st.cur = null; st.drawing = null; $('fileMenu').hidden = true;
+    if (st.legend) legendEnd();
     setTool('pan');
   }
   else if ((e.metaKey || e.ctrlKey) && ((e.key.toLowerCase() === 'z' && e.shiftKey) || e.key.toLowerCase() === 'y')) { e.preventDefault(); histRedo(); }
@@ -8805,7 +8847,7 @@ function pdfFromJpegs(pages) {   // pages : [{ jpg (octets JPEG), w, h (pixels),
   return out;
 }
 let pdfExporting = false;
-async function exportPlanPdf(only) {   // only : Set des identifiants de métrés à dessiner (sinon tous)
+async function exportPlanPdf(only, legend) {   // only : Set des identifiants de métrés à dessiner (sinon tous) ; legend : { fx, fy } position de la légende
   if (!st.img || !activeDoc) return notify('Ouvrez d\'abord un plan.');
   if (pdfExporting) return; pdfExporting = true;
   persist(); saveDoc();
@@ -8832,7 +8874,8 @@ async function exportPlanPdf(only) {   // only : Set des identifiants de métré
       }
       // métrés de la page, dessinés comme à l'écran (sans sélection)
       ctx = c.getContext('2d'); st.page = n;
-      try { ctx.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); for (const m of st.measures) if (m.page === n && (!only || only.has(m.id))) { ctx.save(); drawMeasure(m, false, px); ctx.restore(); } }
+      try { ctx.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); for (const m of st.measures) if (m.page === n && (!only || only.has(m.id))) { ctx.save(); drawMeasure(m, false, px); ctx.restore(); }
+        if (legend) { ctx.save(); drawLegend(n, only, legend, W, H, px); ctx.restore(); } }
       finally { ctx = screenCtx; st.page = page0; }
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .88));
       pages.push({ jpg: new Uint8Array(await blob.arrayBuffer()), w: c.width, h: c.height, pw: W * ptPerWorld, ph: H * ptPerWorld });
@@ -8848,6 +8891,92 @@ async function exportPlanPdf(only) {   // only : Set des identifiants de métré
   } catch (e) { notify('Enregistrement en PDF impossible : ' + (e.message || e)); }
   finally { ctx = screenCtx; st.page = page0; pdfExporting = false; draw(); }
 }
+/* ---------- légende du PDF : résumé des métrés de la page (couleur, nom, quantité, totaux) ----------
+   Avant l'enregistrement, la légende s'affiche sur le plan et se déplace à la souris ; sa position (fraction de la page)
+   est la même sur toutes les pages et gardée pour la prochaine fois. Taille : en unités du plan, comme dans le PDF. */
+const legendPref = () => { try { return Object.assign({ on: false, fx: 1, fy: 1, k: 1.6 }, JSON.parse(localStorage.getItem('metrix:pdfLegend')) || {}); } catch { return { on: false, fx: 1, fy: 1, k: 1.6 }; } };
+const legendSave = o => { try { localStorage.setItem('metrix:pdfLegend', JSON.stringify(Object.assign(legendPref(), o))); } catch {} };
+const legendPx = () => .7 / (st.isPdf ? 1 / PDF_RENDER : 72 / 150);   // même échelle que les métrés du PDF
+function legendItems(n, only) {
+  return st.measures.filter(m => m.page === n && (!only || only.has(m.id)) && ['area', 'line', 'count'].includes(m.type));
+}
+function legendLayout(items, px, k) {
+  const s = px * (k || 1.6), fs = 10 * s, pad = 8 * s, row = 15 * s, sw = 9 * s, gap = 6 * s;
+  const title = trText('Légende des métrés'), sub = st.fileName.replace(/\.[^.]+$/, '');
+  const rows = items.map(m => ({ m, name: m.name + (m.qty > 1 && m.type !== 'count' ? ` (× ${m.qty})` : ''), val: totalText(m) }));
+  let A = 0, L = 0, C = 0, miss = false;
+  for (const m of items) { const t = rowValues(m).total; if (t == null) { miss = true; continue; } if (m.type === 'area') A += t; else if (m.type === 'line') L += t; else C += t; }
+  const tot = [];
+  if (items.some(m => m.type === 'area')) tot.push([trText('Total surfaces'), fmt(A) + ' m²']);
+  if (items.some(m => m.type === 'line')) tot.push([trText('Total longueurs'), fmt(L) + ' m']);
+  if (items.some(m => m.type === 'count')) tot.push([trText('Total compteurs'), C + ' u']);
+  if (miss) tot.push([trText('Échelle non définie'), '—']);
+  ctx.font = `700 ${fs * 1.15}px "Segoe UI",system-ui,sans-serif`; let w = Math.max(ctx.measureText(title).width, 0);
+  ctx.font = `400 ${fs * .9}px "Segoe UI",system-ui,sans-serif`; w = Math.max(w, ctx.measureText(sub).width);
+  ctx.font = `600 ${fs}px "Segoe UI",system-ui,sans-serif`;
+  let nameW = 0, valW = 0;
+  for (const r of rows) { nameW = Math.max(nameW, ctx.measureText(r.name).width); valW = Math.max(valW, ctx.measureText(r.val).width); }
+  for (const [a, b] of tot) { nameW = Math.max(nameW, ctx.measureText(a).width - sw - gap); valW = Math.max(valW, ctx.measureText(b).width); }
+  nameW = Math.min(nameW, 260 * s);
+  w = Math.max(w, sw + gap + nameW + 14 * s + valW) + 2 * pad;
+  const h = pad + fs * 1.4 + fs * 1.2 + 4 * s + rows.length * row + (tot.length ? 6 * s + tot.length * row : 0) + pad;
+  return { s, fs, pad, row, sw, gap, title, sub, rows, tot, nameW, w, h };
+}
+function legendBox(n, only, pos, W, H, px) {
+  const items = legendItems(n, only); if (!items.length) return null;
+  const L = legendLayout(items, px, pos.k);
+  return { L, x: Math.max(0, W - L.w) * Math.min(1, Math.max(0, pos.fx)), y: Math.max(0, H - L.h) * Math.min(1, Math.max(0, pos.fy)) };
+}
+function drawLegend(n, only, pos, W, H, px, preview) {
+  const b = legendBox(n, only, pos, W, H, px); if (!b) return null;
+  const { L, x, y } = b, { s, fs, pad, row, sw, gap } = L;
+  ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.fillRect(x, y, L.w, L.h);
+  ctx.strokeStyle = preview ? '#2b579a' : '#555'; ctx.lineWidth = (preview ? 2 : 1) * s; ctx.setLineDash(preview ? [6 * s, 4 * s] : []); ctx.strokeRect(x, y, L.w, L.h); ctx.setLineDash([]);
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  let cy = y + pad + fs * .7;
+  ctx.fillStyle = '#111'; ctx.font = `700 ${fs * 1.15}px "Segoe UI",system-ui,sans-serif`; ctx.fillText(L.title, x + pad, cy);
+  cy += fs * 1.25; ctx.fillStyle = '#666'; ctx.font = `400 ${fs * .9}px "Segoe UI",system-ui,sans-serif`; ctx.fillText(L.sub, x + pad, cy);
+  cy += fs * .6 + 4 * s; ctx.strokeStyle = '#bbb'; ctx.lineWidth = s * .8; ctx.beginPath(); ctx.moveTo(x + pad, cy); ctx.lineTo(x + L.w - pad, cy); ctx.stroke();
+  cy += row / 2 + 2 * s;
+  const fit = t => { if (ctx.measureText(t).width <= L.nameW) return t; while (t.length > 1 && ctx.measureText(t + '…').width > L.nameW) t = t.slice(0, -1); return t + '…'; };
+  ctx.font = `600 ${fs}px "Segoe UI",system-ui,sans-serif`;
+  for (const r of L.rows) {
+    ctx.fillStyle = r.m.color; ctx.fillRect(x + pad, cy - sw / 2, sw, sw); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = .6 * s; ctx.strokeRect(x + pad, cy - sw / 2, sw, sw);
+    ctx.fillStyle = '#222'; ctx.textAlign = 'left'; ctx.fillText(fit(r.name), x + pad + sw + gap, cy);
+    ctx.textAlign = 'right'; ctx.fillText(r.val, x + L.w - pad, cy);
+    cy += row;
+  }
+  if (L.tot.length) {
+    cy += 6 * s - row / 2; ctx.strokeStyle = '#bbb'; ctx.lineWidth = s * .8; ctx.beginPath(); ctx.moveTo(x + pad, cy - 3 * s); ctx.lineTo(x + L.w - pad, cy - 3 * s); ctx.stroke();
+    cy += row / 2; ctx.font = `700 ${fs}px "Segoe UI",system-ui,sans-serif`; ctx.fillStyle = '#111';
+    for (const [a, v] of L.tot) { ctx.textAlign = 'left'; ctx.fillText(a, x + pad, cy); ctx.textAlign = 'right'; ctx.fillText(v, x + L.w - pad, cy); cy += row; }
+  }
+  return { x, y, w: L.w, h: L.h };
+}
+// mode placement : la légende est dessinée sur le plan (draw) et se déplace à la souris
+let legDrag = null;
+function legendStart(only) {
+  if (!st.img) return;
+  const p = legendPref();
+  st.legend = { only, fx: p.fx, fy: p.fy, k: p.k };
+  setTool('pan');
+  const n = (activeDoc && activeDoc.isPdf ? activeDoc.pdf.numPages : 1);
+  $('legTxt').textContent = trText(n > 1 ? 'Faites glisser la légende à l’endroit voulu (même place sur toutes les pages).' : 'Faites glisser la légende à l’endroit voulu.');
+  $('legBar').hidden = false;
+  if (!legendItems(st.page, only).length) toast(trText('Aucun métré coché sur cette page : la légende apparaît sur les pages qui en ont.'));
+  draw();
+}
+function legendEnd() { st.legend = null; legDrag = null; $('legBar').hidden = true; cv.style.cursor = 'default'; draw(); }
+function legendHit(e) {
+  if (!st.legend || !st.img) return null;
+  const r = cv.getBoundingClientRect(), p = toWorld(e.clientX - r.left, e.clientY - r.top);
+  const b = legendBox(st.page, st.legend.only, st.legend, imgW(), imgH(), legendPx());
+  return b && p.x >= b.x && p.x <= b.x + b.L.w && p.y >= b.y && p.y <= b.y + b.L.h ? { b, p } : null;
+}
+$('legCancel').onclick = () => legendEnd();
+$('legSmall').onclick = () => { if (st.legend) { st.legend.k = Math.max(.6, st.legend.k / 1.2); legendSave({ k: st.legend.k }); draw(); } };
+$('legBig').onclick = () => { if (st.legend) { st.legend.k = Math.min(8, st.legend.k * 1.2); legendSave({ k: st.legend.k }); draw(); } };
+$('legGo').onclick = () => { const L = st.legend; if (!L) return; legendSave({ fx: L.fx, fy: L.fy, k: L.k }); const pos = { fx: L.fx, fy: L.fy, k: L.k }; legendEnd(); exportPlanPdf(L.only, pos); };
 // avant l'enregistrement en PDF : cases à cocher pour choisir les métrés à mettre dans le PDF
 // (cochés au départ : ceux affichés sur le plan)
 function pdfSelectDialog() {
@@ -8860,10 +8989,11 @@ function pdfSelectDialog() {
     h += `<label class="pdfsel-g"><input type="checkbox" data-grp="${type}">${esc(trText(GROUPS[type]))} (${items.length})</label>`;
     for (const m of items) h += `<label class="pdfsel-i"><input type="checkbox" data-id="${m.id}" data-g="${type}"${m.hidden ? '' : ' checked'}><span class="sw" style="background:${m.color}"></span><span class="nm">${esc(m.name)}</span>${st.isPdf ? `<span class="pg">p.${m.page}</span>` : ''}</label>`;
   }
-  h += '</div><div class="pdfsel-n"></div></div>';
+  h += `</div><div class="pdfsel-n"></div><label class="pdfsel-leg"><input type="checkbox" id="pdfLeg"${legendPref().on ? ' checked' : ''}><span><b>${esc(trText('Ajouter une légende'))}</b><small>${esc(trText('Résumé des métrés (couleur, nom, quantité) que vous placez vous-même sur le plan avant l’enregistrement.'))}</small></span></label></div>`;
   dialog(trText('Métrés à mettre dans le PDF'), h, () => {
     const only = new Set([...$('dlgBody').querySelectorAll('input[data-id]:checked')].map(c => +c.dataset.id));
-    setTimeout(() => exportPlanPdf(only), 0);
+    const leg = $('pdfLeg').checked; legendSave({ on: leg });
+    setTimeout(() => leg ? legendStart(only) : exportPlanPdf(only), 0);
   });
   const body = $('dlgBody'), boxes = [...body.querySelectorAll('input[data-id]')];
   const sync = () => {
