@@ -1454,7 +1454,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.45';
+const METRIX_VERSION = '3.46';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -4097,8 +4097,18 @@ function drawSoon() {
   const go = () => { if (!drawQueued) return; drawQueued = false; draw(); };
   requestAnimationFrame(go); setTimeout(go, 50);   // setTimeout : au cas où la fenêtre est en arrière-plan
 }
+// Le plan ne peut pas sortir de la fenêtre : plus grand qu'elle, ses bords ne s'en écartent pas de plus de
+// PAN_MARGIN pixels (on voit le bord du plan sans laisser une grande zone vide) ; plus petit, il reste centré.
+const PAN_MARGIN = 60;
+function clampView() {
+  if (!st.img || !cv.clientWidth) return;
+  const W = cv.clientWidth, H = cv.clientHeight, v = st.view, pw = imgW() * v.z, ph = imgH() * v.z;
+  const lim = (p, size, win) => size + 2 * PAN_MARGIN <= win ? (win - size) / 2 : Math.min(PAN_MARGIN, Math.max(win - PAN_MARGIN - size, p));
+  v.x = lim(v.x, pw, W); v.y = lim(v.y, ph, H);
+}
 function draw() {
   drawQueued = false;
+  if (ctx.canvas === cv) clampView();
   if ((st.scaleHint && scale()) || (!st.img && st.scaleHint)) { st.scaleHint = null; $('scaleHint').hidden = true; }
   if (IS_TOUCH) { $('tbUndo').disabled = !(st.cur || H.undo.some(histLive)); $('tbDone').disabled = !st.cur; $('tbCancel').disabled = !st.cur && st.tool === 'pan'; $('tbDel').disabled = !st.sel || !!st.cur; }
   if (ctx.canvas === cv) fitCanvas();
@@ -8062,7 +8072,11 @@ window.addEventListener('mousemove', e => {
       if (m.type !== 'draw') { m.x = o.x + dx; m.y = o.y + dy; } else m.points = o.map(q => ({ x: q.x + dx, y: q.y + dy }));
       draw(); return;
     }
-    if (drag.moved) { st.view.x = drag.vx + e.clientX - drag.x; st.view.y = drag.vy + e.clientY - drag.y; drawSoon(); }
+    if (drag.moved) {
+      st.view.x = drag.vx + e.clientX - drag.x; st.view.y = drag.vy + e.clientY - drag.y; clampView();
+      drag.vx = st.view.x - (e.clientX - drag.x); drag.vy = st.view.y - (e.clientY - drag.y);   // au-delà du bord : rien n'est « en réserve », le retour est immédiat
+      drawSoon();
+    }
     return;
   }
   if (st.shape) {   // outil Dessin : forme en cours
@@ -8146,7 +8160,7 @@ cv.addEventListener('wheel', e => {
   } else {
     let dx = e.deltaX * k, dy = e.deltaY * k;
     if (e.shiftKey && !dx) { dx = dy; dy = 0; }   // Maj + molette = défilement horizontal
-    st.view.x -= dx; st.view.y -= dy;
+    st.view.x -= dx; st.view.y -= dy; clampView();
     drawSoon();
   }
 }, { passive:false });
@@ -8194,7 +8208,11 @@ cv.addEventListener('touchmove', e => {
   const p = tPt(e.touches[0]); tc.last = p;
   if (Math.hypot(p.x - tc.start.x, p.y - tc.start.y) > 8) tc.moved = true;
   if (tc.mouse) { fireMouse('mousemove', p, window); return; }
-  if (tc.moved && st.img) { st.view.x = tc.vx + p.x - tc.start.x; st.view.y = tc.vy + p.y - tc.start.y; drawSoon(); }
+  if (tc.moved && st.img) {
+    st.view.x = tc.vx + p.x - tc.start.x; st.view.y = tc.vy + p.y - tc.start.y; clampView();
+    tc.vx = st.view.x - (p.x - tc.start.x); tc.vy = st.view.y - (p.y - tc.start.y);
+    drawSoon();
+  }
 }, { passive: false });
 function touchEnd(e, cancel) {
   e.preventDefault(); if (!tc) return;
