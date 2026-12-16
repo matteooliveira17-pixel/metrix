@@ -1499,7 +1499,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.50';
+const METRIX_VERSION = '3.51';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2539,6 +2539,7 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan", "Click: continue this takeoff on the current plan (quantities add up) · double-click: go to its plan", "Clique: continuar esta medição na planta atual (as quantidades somam-se) · duplo clique: ir para a sua planta", "Clic: continuar esta medición en el plano actual (las cantidades se suman) · doble clic: ir a su plano"],
   ["Autres plans", "Other plans", "Outras plantas", "Otros planos"],
   ["Afficher aussi dans cette liste les métrés d'autres plans du projet", "Also show the takeoffs of other plans of the project in this list", "Mostrar também nesta lista as medições de outras plantas do projeto", "Mostrar también en esta lista las mediciones de otros planos del proyecto"],
   ["Choisir les plans affichés", "Choose the plans shown", "Escolher as plantas mostradas", "Elegir los planos mostrados"],
@@ -3518,6 +3519,7 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan","Klick: dieses Aufmaß auf dem aktuellen Plan fortsetzen (Mengen werden addiert) · Doppelklick: zu seinem Plan gehen","Klik: deze meting voortzetten op de huidige tekening (hoeveelheden tellen op) · dubbelklik: naar haar tekening gaan","单击：在当前图纸上继续此测量（数量累加）· 双击：转到其图纸","نقرة: متابعة هذا القياس على المخطط الحالي (تُجمع الكميات) · نقرة مزدوجة: الانتقال إلى مخططه","Clic: prosegui questa misura sul disegno attuale (le quantità si sommano) · doppio clic: vai al suo disegno","Щелчок: продолжить этот замер на текущем чертеже (количества суммируются) · двойной щелчок: перейти к его чертежу"],
   ["Autres plans","Andere Pläne","Andere tekeningen","其他图纸","مخططات أخرى","Altri disegni","Другие чертежи"],
   ["Afficher aussi dans cette liste les métrés d'autres plans du projet","Auch die Aufmaße anderer Pläne des Projekts in dieser Liste anzeigen","Ook de metingen van andere tekeningen van het project in deze lijst tonen","在此列表中同时显示项目中其他图纸的测量","عرض قياسات مخططات أخرى من المشروع في هذه القائمة أيضاً","Mostra in questo elenco anche le misure di altri disegni del progetto","Показывать в этом списке и замеры других чертежей проекта"],
   ["Choisir les plans affichés","Angezeigte Pläne wählen","Getoonde tekeningen kiezen","选择显示的图纸","اختيار المخططات المعروضة","Scegli i disegni mostrati","Выбрать показываемые чертежи"],
@@ -7772,6 +7774,8 @@ function othersHtml() {
   const ds = docs.filter(d => d !== activeDoc && otherPlans.has(d.fileKey));
   if (!ds.length) return `<div class="oth-title">${esc(trText('Autres plans'))}</div><div class="tree-empty">${esc(trText('Aucun autre plan choisi : cliquez ✎ pour en choisir.'))}</div>`;
   let h = ''; const keep = st.scales;
+  const cs = st.measures.find(x => x.id === st.sel);
+  const curLink = st.extend && st.extend.doc === activeDoc ? st.extend.t.link : cs ? cs.link : null;
   try {
     for (const d of ds) {
       st.scales = d.scales || {};
@@ -7783,7 +7787,7 @@ function othersHtml() {
         const items = ms.filter(m => m.type === type); if (!items.length) continue;
         const u = type === 'count' ? 'u' : type === 'line' ? 'm' : 'm²', sum = items.reduce((t, m) => t + (rowValues(m).total ?? 0), 0);
         h += `<div class="leaf oth-grp"><span class="nm"><b>${esc(trText(GROUPS[type]))}</b> (${items.length})</span><span class="v">${type === 'count' ? sum : fmt(sum)} ${u}</span></div>`;
-        for (const m of items) h += `<div class="leaf oth${m.hidden ? ' off' : ''}" data-d="${d.id}" data-p="${m.page}" data-id="${m.id}" title="${esc(trText('Aller à ce métré sur son plan'))}"><span class="sw" style="background:${m.color}"></span><span class="nm">${esc(m.name)}${d.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}</span><span class="v">${totalText(m)}</span></div>`;
+        for (const m of items) h += `<div class="leaf oth${m.hidden ? ' off' : ''}${m.link && m.link === curLink ? ' sel' : ''}" data-d="${d.id}" data-p="${m.page}" data-id="${m.id}" title="${esc(trText('Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan'))}"><span class="sw" style="background:${m.color}"></span><span class="nm">${esc(m.name)}${d.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}</span><span class="v">${totalText(m)}</span></div>`;
       }
     }
   } finally { st.scales = keep; }
@@ -7791,7 +7795,11 @@ function othersHtml() {
 }
 function bindOthers(list) {
   list.querySelectorAll('.node.oth-plan').forEach(n => n.onclick = () => { othersCollapsed[n.dataset.ok] = !othersCollapsed[n.dataset.ok]; renderTree(); });
-  list.querySelectorAll('.leaf.oth[data-id]').forEach(l => l.onclick = () => linkGo(l.dataset.d, +l.dataset.p, +l.dataset.id));
+  list.querySelectorAll('.leaf.oth[data-id]').forEach(l => {
+    let tm = null;   // clic : continuer ce métré sur le plan en cours ; double-clic : aller sur son plan
+    l.onclick = () => { clearTimeout(tm); tm = setTimeout(() => extendHere(l.dataset.d, +l.dataset.id), 250); };
+    l.ondblclick = () => { clearTimeout(tm); linkGo(l.dataset.d, +l.dataset.p, +l.dataset.id); };
+  });
 }
 function othersPick() {
   syncOthersUI();   // la case reste comme avant tant que le choix n'est pas validé
@@ -7832,7 +7840,7 @@ function setHidden(ids, hide) {
 }
 
 function select(id) {
-  st.sel = id;
+  st.sel = id; st.extend = null;
   const m = st.measures.find(x => x.id === id);
   if (m && m.type === 'area') st.addZone = m.id;   // choisir une surface en fait la surface en cours
   if (m && m.type === 'line') st.addLine = m.id;   // idem pour une longueur
@@ -8080,6 +8088,20 @@ function extendDialog(m) {
     setTimeout(() => extendGo(o.d, o.p, t), 0);
   });
 }
+// enregistre les métrés d'un plan qui n'est pas l'onglet affiché
+function persistOther(d) {
+  if (d === activeDoc) return persist();
+  if (d.fileKey) try { localStorage.setItem(d.fileKey, JSON.stringify({ fileName: d.fileName, scales: d.scales || {}, rots: d.rots || {}, measures: d.measures, nextId: d.nextId,
+    ouvrages: library.filter(o => (d.measures || []).some(m => m.ouvrage === o.id)) })); } catch {}
+}
+// clic sur un métré d'un autre plan (liste « Autres plans ») : les prochains tracés sur le plan en cours le prolongent
+function extendHere(docId, id) {
+  const d = docs.find(x => x.id === +docId), m = d && (d.measures || []).find(x => x.id === id);
+  if (!m || !activeDoc || !st.img) return;
+  if (!m.link) { m.link = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); persistOther(d); }
+  const t = {}; for (const k of LINK_KEYS) if (m[k] != null) t[k] = m[k];
+  extendGo(activeDoc, st.page, t);
+}
 async function extendGo(d, page, t) {
   switchDoc(d);
   if (st.page !== page) await goToPage(page);
@@ -8198,6 +8220,7 @@ function updateHelp() {
 // « Nouvelle surface » / « Nouvelle longueur » (N) : le prochain tracé démarre un nouveau métré
 function newSurface() {
   if (st.cur) finish();
+  st.extend = null;
   if (st.tool === 'line' || st.tool === 'arc') { st.addLine = null; updateHelp(); }
   else if (st.tool === 'free') { st.addLine = null; st.addZone = null; updateHelp(); }
   else { st.addZone = null; if (st.tool !== 'area' && st.tool !== 'rect' && st.tool !== 'circle') setTool('area'); else updateHelp(); }
