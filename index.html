@@ -628,6 +628,16 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   .ic-look { background:linear-gradient(180deg, #55555b 0%, #1c1c1f 100%); }
   .ic-keys { background:linear-gradient(180deg, #a6abb3 0%, #6b7079 100%); }
   .ic-upd  { background:linear-gradient(180deg, #ae86ff 0%, #6e45d8 100%); }
+  .ic-hist { background:linear-gradient(180deg, #5fd0c4 0%, #1f8f86 100%); }
+  .hist-list { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .hist-it { display:flex; align-items:center; gap:12px; padding:9px 12px; border-top:1px solid var(--line); }
+  .hist-it:first-child { border-top:none; }
+  .hist-it .ht { flex:1; min-width:0; }
+  .hist-it .ht b { display:block; font-size:13px; color:var(--txt); }
+  .hist-it .ht small { display:block; color:var(--muted); font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hist-it .pbtn { margin:0; white-space:nowrap; }
+  .hist-it.cur { background:rgba(43,87,154,.07); }
+  .hist-empty { color:var(--muted); padding:10px 2px; }
   .set-card-h .ci.ic svg { width:22px; height:22px; }
   .set-nav .ci.ic svg { width:17px; height:17px; }
   .set-nav button.on .ci { box-shadow:0 0 0 1.5px rgba(255,255,255,.75); }
@@ -1359,6 +1369,15 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
       <p class="hint rvt-note">Format produit : IFC4 (le seul que propose DDC 2.0). Convertisseur DDC : gratuit pour un usage non commercial seulement ; un usage professionnel demande une licence DDC. Il se télécharge sur la page officielle de DDC (il ne peut pas être fourni avec Métrix).</p>
     </div>
 
+    <div class="set-card" id="setHistCard">
+      <div class="set-card-h">
+        <div class="ci ic ic-hist"><svg viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.4 4.6v3.6H8"/><path d="M12 8v4.4l3 1.8"/></svg></div>
+        <div><h3>Historique du projet</h3><p>Revenir à une version précédente</p></div>
+      </div>
+      <p class="hint" style="margin:0 0 12px">Métrix garde une version du projet ouvert à chaque enregistrement, à l'ouverture, avant la fermeture et toutes les 3 minutes quand des métrés changent (les 60 dernières). « Revenir à cette version » remet les métrés, échelles et rotations de ce moment-là ; la version actuelle est gardée dans l'historique, vous pouvez donc toujours y revenir.</p>
+      <div id="histBox"></div>
+    </div>
+
     <p class="set-foot">Le changement s'applique immédiatement. Les noms de vos métrés, de vos ouvrages et vos formules ne sont pas traduits : ce sont vos données.</p>
   </div>
 </section>
@@ -1465,7 +1484,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.47';
+const METRIX_VERSION = '3.48';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2271,6 +2290,27 @@ addTr([
   ["Nouveau projet…","New project…","Novo projeto…","Nuevo proyecto…"],
   ["Ouvrir un projet…","Open a project…","Abrir um projeto…","Abrir un proyecto…"],
   ["Fermer le projet","Close the project","Fechar o projeto","Cerrar el proyecto"],
+  ["Historique du projet", "Project history", "Histórico do projeto", "Historial del proyecto"],
+  ["Revenir à une version précédente", "Go back to an earlier version", "Voltar a uma versão anterior", "Volver a una versión anterior"],
+  ["Métrix garde une version du projet ouvert à chaque enregistrement, à l'ouverture, avant la fermeture et toutes les 3 minutes quand des métrés changent (les 60 dernières). « Revenir à cette version » remet les métrés, échelles et rotations de ce moment-là ; la version actuelle est gardée dans l'historique, vous pouvez donc toujours y revenir.", "Métrix keeps a version of the open project at every save, when it is opened, before it is closed and every 3 minutes when takeoffs change (the last 60). “Go back to this version” restores the takeoffs, scales and rotations of that moment; the current version is kept in the history, so you can always come back to it.", "O Métrix guarda uma versão do projeto aberto a cada gravação, ao abrir, antes de fechar e a cada 3 minutos quando as medições mudam (as 60 últimas). « Voltar a esta versão » repõe as medições, escalas e rotações desse momento; a versão atual fica no histórico, por isso pode sempre voltar a ela.", "Métrix guarda una versión del proyecto abierto en cada guardado, al abrirlo, antes de cerrarlo y cada 3 minutos cuando cambian las mediciones (las 60 últimas). « Volver a esta versión » restablece las mediciones, escalas y rotaciones de ese momento; la versión actual se guarda en el historial, así que siempre puede volver a ella."],
+  ["Enregistrement", "Save", "Gravação", "Guardado"],
+  ["Ouverture", "Opened", "Abertura", "Apertura"],
+  ["Automatique", "Automatic", "Automático", "Automático"],
+  ["Avant fermeture", "Before closing", "Antes de fechar", "Antes de cerrar"],
+  ["Avant retour en arrière", "Before going back", "Antes de voltar atrás", "Antes de volver atrás"],
+  ["Après retour en arrière", "After going back", "Depois de voltar atrás", "Después de volver atrás"],
+  ["Ouvrez un projet pour voir son historique.", "Open a project to see its history.", "Abra um projeto para ver o histórico.", "Abra un proyecto para ver su historial."],
+  ["Historique indisponible sur cet appareil.", "History not available on this device.", "Histórico indisponível neste dispositivo.", "Historial no disponible en este dispositivo."],
+  ["Pas encore de version enregistrée pour ce projet.", "No version saved for this project yet.", "Ainda não há versões guardadas deste projeto.", "Todavía no hay versiones guardadas de este proyecto."],
+  ["{n} métré(s) au total", "{n} takeoff(s) in total", "{n} medição(ões) no total", "{n} medición(es) en total"],
+  ["Version actuelle", "Current version", "Versão atual", "Versión actual"],
+  ["Revenir à cette version", "Go back to this version", "Voltar a esta versão", "Volver a esta versión"],
+  ["Remettre les métrés du projet tels qu'ils étaient le {n} ?", "Restore the project's takeoffs as they were on {n}?", "Repor as medições do projeto como estavam em {n}?", "¿Restablecer las mediciones del proyecto como estaban el {n}?"],
+  ["La version actuelle est gardée dans l’historique : vous pourrez y revenir.", "The current version is kept in the history: you can come back to it.", "A versão atual fica no histórico: poderá voltar a ela.", "La versión actual se guarda en el historial: podrá volver a ella."],
+  ["Retour à la version précédente…", "Going back to the earlier version…", "A voltar à versão anterior…", "Volviendo a la versión anterior…"],
+  ["Projet remis à la version choisie et enregistré", "Project restored to the chosen version and saved", "Projeto reposto na versão escolhida e guardado", "Proyecto restablecido a la versión elegida y guardado"],
+  ["Projet remis à la version choisie (pensez à l’enregistrer)", "Project restored to the chosen version (remember to save it)", "Projeto reposto na versão escolhida (lembre-se de o guardar)", "Proyecto restablecido a la versión elegida (recuerde guardarlo)"],
+  ["{n} plan(s) ajouté(s) après cette version : leurs métrés actuels sont gardés.", "{n} plan(s) added after this version: their current takeoffs are kept.", "{n} planta(s) adicionada(s) depois desta versão: as medições atuais são mantidas.", "{n} plano(s) añadido(s) después de esta versión: se conservan sus mediciones actuales."],
   ["Ajouter une légende","Add a legend","Adicionar uma legenda","Añadir una leyenda"],
   ["Résumé des métrés (couleur, nom, quantité) que vous placez vous-même sur le plan avant l’enregistrement.","Summary of the takeoffs (colour, name, quantity) that you place yourself on the plan before saving.","Resumo das medições (cor, nome, quantidade) que coloca na planta antes de guardar.","Resumen de las mediciones (color, nombre, cantidad) que usted coloca en el plano antes de guardar."],
   ["Légende des métrés","Takeoff legend","Legenda das medições","Leyenda de las mediciones"],
@@ -3206,6 +3246,27 @@ addTr2([
   ["Nouveau projet…","Neues Projekt…","Nieuw project…","新建项目…","مشروع جديد…","Nuovo progetto…","Новый проект…"],
   ["Ouvrir un projet…","Projekt öffnen…","Project openen…","打开项目…","فتح مشروع…","Apri un progetto…","Открыть проект…"],
   ["Fermer le projet","Projekt schließen","Project sluiten","关闭项目","إغلاق المشروع","Chiudi il progetto","Закрыть проект"],
+  ["Historique du projet","Projektverlauf","Projectgeschiedenis","项目历史","سجل المشروع","Cronologia del progetto","История проекта"],
+  ["Revenir à une version précédente","Zu einer früheren Version zurückkehren","Terug naar een eerdere versie","恢复到以前的版本","الرجوع إلى إصدار سابق","Torna a una versione precedente","Вернуться к предыдущей версии"],
+  ["Métrix garde une version du projet ouvert à chaque enregistrement, à l'ouverture, avant la fermeture et toutes les 3 minutes quand des métrés changent (les 60 dernières). « Revenir à cette version » remet les métrés, échelles et rotations de ce moment-là ; la version actuelle est gardée dans l'historique, vous pouvez donc toujours y revenir.","Métrix speichert eine Version des geöffneten Projekts bei jedem Speichern, beim Öffnen, vor dem Schließen und alle 3 Minuten, wenn sich Aufmaße ändern (die letzten 60). „Zu dieser Version zurückkehren“ stellt Aufmaße, Maßstäbe und Drehungen dieses Zeitpunkts wieder her; die aktuelle Version bleibt im Verlauf, Sie können also jederzeit zu ihr zurück.","Métrix bewaart een versie van het geopende project bij elke keer opslaan, bij het openen, vóór het sluiten en elke 3 minuten als metingen veranderen (de laatste 60). ‘Terug naar deze versie’ zet de metingen, schalen en rotaties van dat moment terug; de huidige versie blijft in de geschiedenis, u kunt er dus altijd naar terug.","Métrix 会在每次保存、打开、关闭前以及测量变化时每 3 分钟保存一个项目版本（最近 60 个）。“恢复到此版本”会还原当时的测量、比例和旋转；当前版本会保留在历史中，可随时返回。","يحتفظ Métrix بإصدار من المشروع المفتوح عند كل حفظ، وعند الفتح، وقبل الإغلاق، وكل 3 دقائق عند تغيّر القياسات (آخر 60). «الرجوع إلى هذا الإصدار» يعيد القياسات والمقاييس والتدويرات في تلك اللحظة؛ ويُحفظ الإصدار الحالي في السجل لتعود إليه متى شئت.","Métrix conserva una versione del progetto aperto a ogni salvataggio, all'apertura, prima della chiusura e ogni 3 minuti quando le misure cambiano (le ultime 60). «Torna a questa versione» ripristina misure, scale e rotazioni di quel momento; la versione attuale resta nella cronologia, quindi puoi sempre tornarci.","Métrix сохраняет версию открытого проекта при каждом сохранении, при открытии, перед закрытием и каждые 3 минуты при изменении замеров (последние 60). «Вернуться к этой версии» восстанавливает замеры, масштабы и повороты того момента; текущая версия остаётся в истории, к ней всегда можно вернуться."],
+  ["Enregistrement","Speichern","Opslaan","保存","حفظ","Salvataggio","Сохранение"],
+  ["Ouverture","Geöffnet","Geopend","打开","فتح","Apertura","Открытие"],
+  ["Automatique","Automatisch","Automatisch","自动","تلقائي","Automatico","Автоматически"],
+  ["Avant fermeture","Vor dem Schließen","Vóór sluiten","关闭前","قبل الإغلاق","Prima della chiusura","Перед закрытием"],
+  ["Avant retour en arrière","Vor dem Zurückgehen","Vóór teruggaan","恢复前","قبل الرجوع","Prima del ripristino","Перед возвратом"],
+  ["Après retour en arrière","Nach dem Zurückgehen","Na teruggaan","恢复后","بعد الرجوع","Dopo il ripristino","После возврата"],
+  ["Ouvrez un projet pour voir son historique.","Öffnen Sie ein Projekt, um seinen Verlauf zu sehen.","Open een project om de geschiedenis te zien.","打开项目以查看其历史。","افتح مشروعًا لعرض سجله.","Apri un progetto per vederne la cronologia.","Откройте проект, чтобы увидеть его историю."],
+  ["Historique indisponible sur cet appareil.","Verlauf auf diesem Gerät nicht verfügbar.","Geschiedenis niet beschikbaar op dit apparaat.","此设备上无法使用历史。","السجل غير متاح على هذا الجهاز.","Cronologia non disponibile su questo dispositivo.","История недоступна на этом устройстве."],
+  ["Pas encore de version enregistrée pour ce projet.","Noch keine gespeicherte Version für dieses Projekt.","Nog geen versie opgeslagen voor dit project.","此项目还没有保存的版本。","لا يوجد إصدار محفوظ لهذا المشروع بعد.","Ancora nessuna versione salvata per questo progetto.","Для этого проекта ещё нет сохранённых версий."],
+  ["{n} métré(s) au total","{n} Aufmaß(e) insgesamt","{n} meting(en) in totaal","共 {n} 项测量","{n} قياس(ات) إجمالًا","{n} misura/e in totale","всего замеров: {n}"],
+  ["Version actuelle","Aktuelle Version","Huidige versie","当前版本","الإصدار الحالي","Versione attuale","Текущая версия"],
+  ["Revenir à cette version","Zu dieser Version zurückkehren","Terug naar deze versie","恢复到此版本","الرجوع إلى هذا الإصدار","Torna a questa versione","Вернуться к этой версии"],
+  ["Remettre les métrés du projet tels qu'ils étaient le {n} ?","Die Aufmaße des Projekts auf den Stand vom {n} zurücksetzen?","De metingen van het project terugzetten zoals ze waren op {n}?","将项目测量恢复到 {n} 时的状态？","إعادة قياسات المشروع كما كانت في {n}؟","Ripristinare le misure del progetto com'erano il {n}?","Вернуть замеры проекта к состоянию на {n}?"],
+  ["La version actuelle est gardée dans l’historique : vous pourrez y revenir.","Die aktuelle Version bleibt im Verlauf: Sie können zu ihr zurückkehren.","De huidige versie blijft in de geschiedenis: u kunt ernaar terug.","当前版本会保留在历史中：您可以返回。","يُحفظ الإصدار الحالي في السجل: يمكنك الرجوع إليه.","La versione attuale resta nella cronologia: potrai tornarci.","Текущая версия сохранится в истории: к ней можно будет вернуться."],
+  ["Retour à la version précédente…","Zurück zur früheren Version…","Terug naar de eerdere versie…","正在恢复到以前的版本…","جارٍ الرجوع إلى الإصدار السابق…","Ritorno alla versione precedente…","Возврат к предыдущей версии…"],
+  ["Projet remis à la version choisie et enregistré","Projekt auf die gewählte Version zurückgesetzt und gespeichert","Project teruggezet naar de gekozen versie en opgeslagen","项目已恢复到所选版本并已保存","أُعيد المشروع إلى الإصدار المختار وحُفظ","Progetto riportato alla versione scelta e salvato","Проект возвращён к выбранной версии и сохранён"],
+  ["Projet remis à la version choisie (pensez à l’enregistrer)","Projekt auf die gewählte Version zurückgesetzt (bitte speichern)","Project teruggezet naar de gekozen versie (vergeet niet op te slaan)","项目已恢复到所选版本（请记得保存）","أُعيد المشروع إلى الإصدار المختار (لا تنسَ حفظه)","Progetto riportato alla versione scelta (ricorda di salvarlo)","Проект возвращён к выбранной версии (не забудьте сохранить)"],
+  ["{n} plan(s) ajouté(s) après cette version : leurs métrés actuels sont gardés.","{n} Plan/Pläne nach dieser Version hinzugefügt: ihre aktuellen Aufmaße bleiben erhalten.","{n} tekening(en) toegevoegd na deze versie: hun huidige metingen blijven behouden.","此版本之后添加了 {n} 张图纸：保留其当前测量。","أُضيف {n} مخطط(ات) بعد هذا الإصدار: تُحفظ قياساتها الحالية.","{n} disegno/i aggiunto/i dopo questa versione: le loro misure attuali sono conservate.","После этой версии добавлено чертежей: {n}; их текущие замеры сохранены."],
   ["Ajouter une légende","Legende hinzufügen","Legenda toevoegen","添加图例","إضافة وسيلة إيضاح","Aggiungi una legenda","Добавить легенду"],
   ["Résumé des métrés (couleur, nom, quantité) que vous placez vous-même sur le plan avant l’enregistrement.","Übersicht der Aufmaße (Farbe, Name, Menge), die Sie vor dem Speichern selbst auf dem Plan platzieren.","Overzicht van de metingen (kleur, naam, hoeveelheid) dat u vóór het opslaan zelf op de tekening plaatst.","测量汇总（颜色、名称、数量），保存前由您放置在图纸上。","ملخص القياسات (اللون، الاسم، الكمية) تضعه بنفسك على المخطط قبل الحفظ.","Riepilogo delle misure (colore, nome, quantità) che posizioni tu sul disegno prima del salvataggio.","Сводка замеров (цвет, название, количество), которую вы сами размещаете на чертеже перед сохранением."],
   ["Légende des métrés","Legende der Aufmaße","Legenda van de metingen","测量图例","وسيلة إيضاح القياسات","Legenda delle misure","Легенда замеров"],
@@ -7493,6 +7554,7 @@ function renderSettings() {
     [M + 'Z', 'Annuler la dernière modification'], [IS_MAC ? '⇧⌘Z' : 'Ctrl+Y', 'Rétablir la modification'], [M + 'O', 'Ouvrir un plan'], ['Maj', 'Angles à 45° pendant le tracé'], ['Espace + glisser', 'Déplacer le plan'],
   ];
   $('setKeys').innerHTML = keys.map(([k, d]) => `<div><span>${esc(d)}</span><kbd>${esc(k)}</kbd></div>`).join('');
+  renderHistory();
 }
 // change la langue de toute l'interface, immédiatement
 function setLang(l) {
@@ -8540,6 +8602,7 @@ async function createProject() {
   finally { prjSaving = false; $('stGo').disabled = !stFiles.length; }
   if (!t) return notify('Choisissez où enregistrer le fichier du projet pour le créer.');
   stFiles = [];
+  if (curProject) await histSave('Avant fermeture');
   closeAllDocs();
   curProject = { name, created, path: t.path || null, handle: t.handle || null };
   startHide(); setDocName();
@@ -8619,6 +8682,7 @@ async function saveProject() {
       if (t.path) P.path = t.path; if (t.handle) P.handle = t.handle;
     }
     toast(`Projet enregistré : ${plans.length} plan(s) dans le fichier`);
+    histSave('Enregistrement');
     return true;
   } catch (e) { notify('Enregistrement du projet impossible : ' + (e.message || e)); return false; }
   finally { prjSaving = false; }
@@ -9034,6 +9098,7 @@ function askProjectName() {
 }
 async function openProject(p, where) {
   if (!Array.isArray(p.plans) || !p.plans.length) return notify('Fichier de projet invalide.');
+  if (curProject) await histSave('Avant fermeture');   // un autre projet était ouvert : on garde sa dernière version
   startHide(); closeAllDocs();
   curProject = { name: p.name || 'Projet', created: p.created || null, path: where && where.path || null, handle: where && where.handle || null }; setDocName();
   busyShow(trText(`Ouverture du projet « ${curProject.name} »…`));
@@ -9053,6 +9118,95 @@ async function openProject(p, where) {
   } finally { busyHide(); }
   setDocName();
   if (docs.length) toast(`Projet « ${curProject.name} » ouvert : ${docs.length} plan(s)`);
+  histSave('Ouverture');
+}
+/* ---------- historique du projet : versions des métrés, pour revenir en arrière ----------
+   Base locale à part (IndexedDB « metrix-historique ») : pour chaque version, les métrés, échelles et rotations de
+   chaque plan du projet (pas les PDF eux-mêmes, qui restent dans le fichier du projet). */
+const HIST_MAX = 60;
+const histPrjId = P => (P.name || 'Projet') + '|' + (P.created || '');
+let histDbP = null;
+function histDb() {
+  return histDbP || (histDbP = new Promise((res, rej) => {
+    const q = indexedDB.open('metrix-historique', 1);
+    q.onupgradeneeded = () => { const s = q.result.createObjectStore('versions', { keyPath: 'id', autoIncrement: true }); s.createIndex('prj', 'prj'); };
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  }));
+}
+async function histList(prj) {
+  const db = await histDb();
+  return new Promise((res, rej) => { const q = db.transaction('versions').objectStore('versions').index('prj').getAll(prj); q.onsuccess = () => res(q.result.sort((a, b) => b.t - a.t)); q.onerror = () => rej(q.error); });
+}
+function histState() {   // état actuel des plans du projet ouvert
+  persist(); saveDoc();
+  return docs.map(d => ({ name: d.fileName, size: d.file.size, metres: { fileName: d.fileName, scales: d.scales, rots: d.rots || {}, measures: d.measures, nextId: d.nextId } }));
+}
+const histSig = plans => JSON.stringify(plans.map(p => [p.name, p.size, p.metres.scales, p.metres.rots, p.metres.measures]));
+let histLastSig = null, histBusy = Promise.resolve();
+function histSave(why) {   // enregistre une version si quelque chose a changé depuis la dernière ; n'échoue jamais bruyamment
+  if (!curProject || !docs.length) return histBusy;
+  const P = curProject, plans = histState(), sig = histSig(plans), prj = histPrjId(P);
+  histBusy = histBusy.then(async () => {
+    try {
+      const list = await histList(prj);
+      if (list.length && histSig(list[0].plans) === sig) { histLastSig = sig; return; }
+      const db = await histDb(), tx = db.transaction('versions', 'readwrite'), st2 = tx.objectStore('versions');
+      st2.add({ prj, name: P.name, t: Date.now(), why, plans: JSON.parse(JSON.stringify(plans)), n: plans.reduce((a, p) => a + p.metres.measures.length, 0) });
+      for (const old of list.slice(HIST_MAX - 1)) st2.delete(old.id);
+      await new Promise(r => { tx.oncomplete = tx.onerror = r; });
+      histLastSig = sig;
+      if (document.body.classList.contains('set-mode')) renderHistory();
+    } catch (e) { console.warn('historique', e); }
+  });
+  return histBusy;
+}
+setInterval(() => { if (curProject && docs.length && !pdfExporting) { const sig = histSig(histState()); if (sig !== histLastSig) histSave('Automatique'); } }, 180000);
+const histWhy = w => trText(w);
+async function renderHistory() {
+  const box = $('histBox'); if (!box) return;
+  if (!curProject) { box.innerHTML = `<p class="hist-empty">${esc(trText('Ouvrez un projet pour voir son historique.'))}</p>`; return; }
+  let list = [];
+  try { list = await histList(histPrjId(curProject)); } catch { box.innerHTML = `<p class="hist-empty">${esc(trText('Historique indisponible sur cet appareil.'))}</p>`; return; }
+  if (!list.length) { box.innerHTML = `<p class="hist-empty">${esc(trText('Pas encore de version enregistrée pour ce projet.'))}</p>`; return; }
+  const cur = histSig(histState()), fmtD = t => new Date(t).toLocaleString(LANG === 'fr' ? 'fr-FR' : undefined, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  box.innerHTML = `<div class="hist-list">${list.map(v => {
+    const same = histSig(v.plans) === cur;
+    const detail = v.plans.map(p => `${p.name.replace(/\.[^.]+$/, '')} : ${p.metres.measures.length}`).join(' · ');
+    return `<div class="hist-it${same ? ' cur' : ''}"><div class="ht"><b>${esc(fmtD(v.t))} — ${esc(histWhy(v.why))}</b><small title="${esc(detail)}">${esc(trText(`${v.n} métré(s) au total`))} · ${esc(detail)}</small></div>`
+      + (same ? `<small style="color:var(--muted)">${esc(trText('Version actuelle'))}</small>` : `<button class="pbtn" data-id="${v.id}">${esc(trText('Revenir à cette version'))}</button>`) + '</div>';
+  }).join('')}</div>`;
+  box.querySelectorAll('button[data-id]').forEach(b => b.onclick = () => histRestoreAsk(list.find(v => v.id === +b.dataset.id)));
+}
+function histRestoreAsk(v) {
+  if (!v || !curProject) return;
+  const when = new Date(v.t).toLocaleString(LANG === 'fr' ? 'fr-FR' : undefined, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  dialog(trText('Revenir à une version précédente'), `<p style="margin:14px 16px;text-align:left">${esc(trText(`Remettre les métrés du projet tels qu'ils étaient le ${when} ?`))}</p><p style="margin:0 16px 12px;text-align:left;color:#6b7686;font-size:12px">${esc(trText('La version actuelle est gardée dans l’historique : vous pourrez y revenir.'))}</p>`, () => { setTimeout(() => histRestore(v), 0); });
+  $('dlgOk').textContent = trText('Revenir à cette version');
+}
+async function histRestore(v) {
+  if (!curProject) return;
+  await histSave('Avant retour en arrière');
+  const files = docs.map(d => d.file), active = Math.max(0, docs.indexOf(activeDoc));
+  const find = f => v.plans.find(p => p.name === f.name && p.size === f.size) || v.plans.find(p => p.size === f.size) || null;
+  busyShow(trText('Retour à la version précédente…'));
+  let kept = 0;
+  try {
+    closeAllDocs();
+    for (const [i, f] of files.entries()) {
+      busyStep(i + 1, files.length, f.name);
+      const p = find(f);
+      if (p) { try { localStorage.setItem('metre:' + f.name + ':' + f.size, JSON.stringify({ ...p.metres, fileName: f.name })); } catch {} }
+      else kept++;
+      await openFile(f, null);
+    }
+    if (docs[active]) switchDoc(docs[active]);
+    setDocName();
+  } finally { busyHide(); }
+  const ok = await saveProject();
+  await histSave('Après retour en arrière');
+  showTab('home');
+  toast(trText(ok ? 'Projet remis à la version choisie et enregistré' : 'Projet remis à la version choisie (pensez à l’enregistrer)'));
+  if (kept) notify(trText(`${kept} plan(s) ajouté(s) après cette version : leurs métrés actuels sont gardés.`));
 }
 // Fermer le projet : on demande toujours s'il faut l'enregistrer. « Annuler » (ou une fenêtre d'enregistrement
 // annulée) laisse le projet ouvert ; il n'est fermé sans enregistrer que sur « Ne pas enregistrer ».
@@ -9072,7 +9226,7 @@ function closeProject(err) {
   };
   setTimeout(() => $('dlgOk').focus(), 0);
 }
-function closeProjectNow() { closeAllDocs(); curProject = null; setDocName(); startShow(); }
+function closeProjectNow() { histSave('Avant fermeture'); closeAllDocs(); curProject = null; setDocName(); startShow(); }
 // liste des plans du projet : nombre de pages et de métrés, clic = aller sur le plan
 /* ---------- renommer un plan du projet ----------
    Le nouveau nom (l'extension .pdf / .png… est gardée) devient le nom du plan dans le projet, dans les onglets,
