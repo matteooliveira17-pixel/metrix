@@ -629,9 +629,9 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   .ss-seg button { border:0; background:none; font:inherit; font-size:12.5px; padding:5px 12px; border-radius:7px; color:var(--txt); cursor:pointer; white-space:nowrap; }
   .ss-seg button.on { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18); font-weight:600; }
   html.dark .ss-seg button.on { background:#3a404b; }
-  body.set-emoji .ci.ic, body.set-emoji .set-side-h .set-ico { background:none !important; box-shadow:none !important; }
-  body.set-emoji .ci.ic svg, body.set-emoji .set-side-h .set-ico svg { display:none; }
-  body.set-emoji .ci.ic::before, body.set-emoji .set-side-h .set-ico::before { content:attr(data-emoji); font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; line-height:1; }
+  body.set-emoji .ci.ic[data-emoji], body.set-emoji .set-side-h .set-ico { background:none !important; box-shadow:none !important; }
+  body.set-emoji .ci.ic[data-emoji] svg, body.set-emoji .set-side-h .set-ico svg { display:none; }
+  body.set-emoji .ci.ic[data-emoji]::before, body.set-emoji .set-side-h .set-ico::before { content:attr(data-emoji); font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; line-height:1; }
   body.set-emoji .set-side-h .set-ico { display:grid; place-items:center; }
   body.set-emoji .set-side-h .set-ico::before { font-size:30px; }
   body.set-emoji .set-side-h b { font-size:20px; font-weight:700; letter-spacing:-.01em; }
@@ -645,8 +645,17 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   body.set-emoji .set-nav button.on .ci { box-shadow:none; }
   body.set-emoji .set-card { border-radius:18px; padding:20px 22px 22px; border-color:transparent; box-shadow:0 1px 2px rgba(20,30,50,.06), 0 6px 20px rgba(20,30,50,.06); }
   body.set-emoji .set-card-h { gap:14px; margin-bottom:18px; }
-  body.set-emoji .set-card-h .ci { width:48px; height:48px; border-radius:14px; background:rgba(120,130,150,.12) !important; }
-  html.dark body.set-emoji .set-card-h .ci { background:rgba(255,255,255,.07) !important; }
+  body.set-emoji .set-card-h .ci { width:48px; height:48px; border-radius:14px; }
+  body.set-emoji .set-card-h .ci[data-emoji] { background:rgba(120,130,150,.12) !important; }
+  html.dark body.set-emoji .set-card-h .ci[data-emoji] { background:rgba(255,255,255,.07) !important; }
+  body.set-emoji .set-card-h .ci.ic:not([data-emoji]) svg { width:28px; height:28px; }
+  .keys button.kbd { font:600 11.5px -apple-system, "Segoe UI", system-ui, sans-serif; background:#f3f5f9; color:var(--txt); border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:2px 7px; white-space:nowrap; cursor:pointer; min-width:26px; }
+  .keys button.kbd:hover { border-color:#2b6fd6; }
+  .keys button.kbd.wait { background:#2b6fd6; color:#fff; border-color:#1f56ab; animation:kbdPulse 1s infinite; }
+  @keyframes kbdPulse { 50% { opacity:.65; } }
+  html.dark .keys button.kbd { background:#2a2f38; }
+  .keys-foot { display:flex; align-items:center; gap:12px; margin-top:12px; color:var(--muted); font-size:11.5px; line-height:1.4; }
+  .keys-foot .pbtn { margin:0 0 0 auto; white-space:nowrap; }
   body.set-emoji .set-card-h .ci::before { font-size:30px; }
   body.set-emoji .set-card-h h3 { font-size:19px; font-weight:700; letter-spacing:-.01em; }
   body.set-emoji .set-card-h p { font-size:12.5px; }
@@ -1356,7 +1365,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card">
       <div class="set-card-h">
-        <div class="ci ic ic-look" data-emoji="🎨"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path class="fill" d="M12 4.4a7.6 7.6 0 0 1 0 15.2z"/></svg></div>
+        <div class="ci ic ic-look"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path class="fill" d="M12 4.4a7.6 7.6 0 0 1 0 15.2z"/></svg></div>
         <div><h3>Apparence</h3><p>Thème de l'interface</p></div>
       </div>
       <div class="theme-grid">
@@ -1385,7 +1394,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card">
       <div class="set-card-h">
-        <div class="ci ic ic-upd" data-emoji="🚀"><svg viewBox="0 0 24 24"><path d="M19 12.2a7 7 0 1 1-2.1-5"/><path d="M17.6 3.6v3.9h-3.9"/><path d="M12 8.6v6.2M9.4 12.4 12 15l2.6-2.6"/></svg></div>
+        <div class="ci ic ic-upd"><svg viewBox="0 0 24 24"><path d="M19 12.2a7 7 0 1 1-2.1-5"/><path d="M17.6 3.6v3.9h-3.9"/><path d="M12 8.6v6.2M9.4 12.4 12 15l2.6-2.6"/></svg></div>
         <div><h3>Mise à jour</h3><p id="setVersion">Version installée</p></div>
       </div>
       <p class="hint" id="updHint" style="margin:0 0 12px">Installez un fichier de mise à jour Métrix (Metrix-mise-a-jour-….cmd) reçu par e-mail ou sur une clé USB. Vos métrés, ouvrages et réglages sont conservés.</p>
@@ -1403,7 +1412,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card" id="setRvtCard">
       <div class="set-card-h">
-        <div class="ci ic ic-rvt" data-emoji="🏗️"><svg viewBox="0 0 24 24"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6z"/><path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8"/></svg></div>
+        <div class="ci ic ic-rvt"><svg viewBox="0 0 24 24"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6z"/><path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8"/></svg></div>
         <div><h3>Revit (.rvt)</h3><p>Conversion des maquettes Revit en IFC</p></div>
       </div>
       <p class="hint" id="rvtHint" style="margin:0 0 12px"></p>
@@ -1546,7 +1555,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.56';
+const METRIX_VERSION = '3.57';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2586,6 +2595,12 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Appuyez sur une touche…", "Press a key…", "Prima uma tecla…", "Pulse una tecla…"],
+  ["Choisissez une lettre ou un chiffre (Échap pour annuler)", "Choose a letter or a digit (Esc to cancel)", "Escolha uma letra ou um algarismo (Esc para cancelar)", "Elija una letra o un número (Esc para cancelar)"],
+  ["« {a} » et « {b} » ont échangé leurs touches", "“{a}” and “{b}” swapped their keys", "« {a} » e « {b} » trocaram de tecla", "« {a} » y « {b} » han intercambiado sus teclas"],
+  ["Cliquez puis appuyez sur la nouvelle touche", "Click, then press the new key", "Clique e prima a nova tecla", "Haga clic y pulse la nueva tecla"],
+  ["Cliquez sur une touche puis appuyez sur la nouvelle lettre pour changer un raccourci. Échap pour annuler.", "Click a key, then press the new letter to change a shortcut. Esc to cancel.", "Clique numa tecla e prima a nova letra para mudar um atalho. Esc para cancelar.", "Haga clic en una tecla y pulse la nueva letra para cambiar un atajo. Esc para cancelar."],
+  ["Touches par défaut", "Default keys", "Teclas predefinidas", "Teclas predeterminadas"],
   ["Style des Paramètres", "Settings style", "Estilo das Definições", "Estilo de los Ajustes"],
   ["Icônes emoji d'Apple ou ancien style. Vous pouvez revenir en arrière à tout moment.", "Apple emoji icons or the previous style. You can switch back at any time.", "Ícones emoji da Apple ou o estilo anterior. Pode voltar atrás a qualquer momento.", "Iconos emoji de Apple o el estilo anterior. Puede volver atrás en cualquier momento."],
   ["😀 Emojis", "😀 Emojis", "😀 Emojis", "😀 Emojis"],
@@ -3588,6 +3603,12 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Appuyez sur une touche…","Taste drücken…","Druk op een toets…","请按一个键…","اضغط على مفتاح…","Premi un tasto…","Нажмите клавишу…"],
+  ["Choisissez une lettre ou un chiffre (Échap pour annuler)","Wählen Sie einen Buchstaben oder eine Ziffer (Esc zum Abbrechen)","Kies een letter of cijfer (Esc om te annuleren)","请选择一个字母或数字（Esc 取消）","اختر حرفاً أو رقماً (Esc للإلغاء)","Scegli una lettera o una cifra (Esc per annullare)","Выберите букву или цифру (Esc — отмена)"],
+  ["« {a} » et « {b} » ont échangé leurs touches","„{a}“ und „{b}“ haben ihre Tasten getauscht","„{a}” en „{b}” hebben hun toetsen geruild","「{a}」与「{b}」已互换按键","تبادل « {a} » و« {b} » مفاتيحهما","« {a} » e « {b} » si sono scambiati i tasti","«{a}» и «{b}» поменялись клавишами"],
+  ["Cliquez puis appuyez sur la nouvelle touche","Klicken, dann die neue Taste drücken","Klik en druk op de nieuwe toets","单击后按新键","انقر ثم اضغط المفتاح الجديد","Clicca e premi il nuovo tasto","Щёлкните и нажмите новую клавишу"],
+  ["Cliquez sur une touche puis appuyez sur la nouvelle lettre pour changer un raccourci. Échap pour annuler.","Klicken Sie auf eine Taste und drücken Sie den neuen Buchstaben, um ein Kürzel zu ändern. Esc zum Abbrechen.","Klik op een toets en druk op de nieuwe letter om een sneltoets te wijzigen. Esc om te annuleren.","单击某个按键，然后按新字母即可更改快捷键。Esc 取消。","انقر على مفتاح ثم اضغط الحرف الجديد لتغيير الاختصار. Esc للإلغاء.","Clicca su un tasto e premi la nuova lettera per cambiare una scorciatoia. Esc per annullare.","Щёлкните клавишу и нажмите новую букву, чтобы изменить сочетание. Esc — отмена."],
+  ["Touches par défaut","Standardtasten","Standaardtoetsen","默认按键","المفاتيح الافتراضية","Tasti predefiniti","Клавиши по умолчанию"],
   ["Style des Paramètres","Stil der Einstellungen","Stijl van Instellingen","设置样式","نمط الإعدادات","Stile delle Impostazioni","Стиль настроек"],
   ["Icônes emoji d'Apple ou ancien style. Vous pouvez revenir en arrière à tout moment.","Apple-Emoji-Symbole oder der bisherige Stil. Sie können jederzeit zurückwechseln.","Apple-emoji-pictogrammen of de vorige stijl. U kunt altijd terugschakelen.","Apple 表情图标或旧样式。可随时切换回来。","أيقونات إيموجي من Apple أو النمط السابق. يمكنك العودة في أي وقت.","Icone emoji di Apple o lo stile precedente. Puoi tornare indietro in qualsiasi momento.","Значки эмодзи Apple или прежний стиль. Вернуться можно в любой момент."],
   ["😀 Emojis","😀 Emojis","😀 Emoji's","😀 表情","😀 إيموجي","😀 Emoji","😀 Эмодзи"],
@@ -7737,6 +7758,32 @@ if (NATIVE) $('ifcCmpFile').addEventListener('click', async e => {
   const x = new XMLHttpRequest(); x.open('GET', fileUrl(r.path)); x.responseType = 'blob';
   x.onload = () => ifcCompareFile(new File([x.response], r.name)); x.send();
 });
+/* ---------- raccourcis clavier modifiables (Paramètres → Raccourcis clavier) ----------
+   Une lettre (ou un chiffre) par action ; clic sur la touche dans les Paramètres puis appui sur la nouvelle. */
+const KEY_DEFAULTS = { pan: 'v', area: 's', rect: 'r', line: 'l', count: 'c', erase: 'g', circle: 'o', arc: 'a', voidrect: 'd', lvoid: 'j', free: 'p', draw: 'b', text: 't', new: 'n', calib: 'e', fit: 'f' };
+const KEY_LABELS = { pan: 'Pointeur', area: 'Surface', rect: 'Rectangle', line: 'Longueur', count: 'Compteur', erase: 'Gomme', circle: 'Cercle', arc: 'Arc', voidrect: 'Vide rectangle', lvoid: 'Vide longueur', free: 'Main levée', draw: 'Dessin', text: 'Texte', new: 'Nouvelle surface / longueur', calib: 'Ajustement manuel de l\'échelle', fit: 'Ajuster à la fenêtre' };
+let keyBind = (() => { try { const o = JSON.parse(localStorage.getItem('metrix:keys') || '{}'); return { ...KEY_DEFAULTS, ...o }; } catch { return { ...KEY_DEFAULTS }; } })();
+const keyAction = k => Object.keys(keyBind).find(a => keyBind[a] === k) || null;
+function keySave() { try { localStorage.setItem('metrix:keys', JSON.stringify(keyBind)); } catch {} }
+let keyWait = null;   // bouton en attente d'une nouvelle touche
+function keyListen(btn) {
+  if (keyWait) keyWait.classList.remove('wait');
+  if (keyWait === btn) { keyWait = null; btn.textContent = keyBind[btn.dataset.act].toUpperCase(); return; }
+  keyWait = btn; btn.classList.add('wait'); btn.textContent = trText('Appuyez sur une touche…');
+}
+window.addEventListener('keydown', e => {
+  if (!keyWait) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const btn = keyWait, act = btn.dataset.act;
+  if (e.key === 'Escape') { keyWait = null; renderSettings(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (!/^[a-z0-9]$/.test(k)) { toast(trText('Choisissez une lettre ou un chiffre (Échap pour annuler)')); return; }
+  keyWait = null;
+  const other = keyAction(k);
+  if (other && other !== act) { keyBind[other] = keyBind[act]; toast(trText('« {a} » et « {b} » ont échangé leurs touches').replace('{a}', trText(KEY_LABELS[act])).replace('{b}', trText(KEY_LABELS[other]))); }
+  keyBind[act] = k; keySave(); renderSettings();
+}, true);
 function renderSettings() {
   $('updUrlIn').value = updUrl(); $('updAutoIn').checked = updAuto(); renderUpdState(); renderRvtSettings();
   $('setVersion').textContent = 'Version installée : ' + METRIX_VERSION;
@@ -7750,12 +7797,17 @@ function renderSettings() {
   // raccourcis clavier (⌘ sur Mac, Ctrl sur Windows)
   const M = IS_MAC ? '⌘' : 'Ctrl+', DEL = IS_MAC ? '⌫' : 'Suppr', BACK = IS_MAC ? '⌫' : 'Retour arrière';
   const keys = [
-    ['V', 'Pointeur'], ['S', 'Surface'], ['R', 'Rectangle'], ['L', 'Longueur'], ['C', 'Compteur'], ['G', 'Gomme'],
-    ['O', 'Cercle'], ['A', 'Arc'], ['D', 'Vide rectangle'], ['P', 'Main levée'], ['N', 'Nouvelle surface / longueur'], ['E', 'Ajustement manuel de l\'échelle'], ['F', 'Ajuster à la fenêtre'],
     ['Entrée', 'Terminer le tracé'], [BACK + ' / Tab', 'Annuler le dernier point'], ['Échap', 'Retour au Pointeur'], [DEL, 'Supprimer le métré sélectionné'],
     [M + 'Z', 'Annuler la dernière modification'], [IS_MAC ? '⇧⌘Z' : 'Ctrl+Y', 'Rétablir la modification'], [M + 'O', 'Ouvrir un plan'], ['Maj', 'Angles à 45° pendant le tracé'], ['Espace + glisser', 'Déplacer le plan'],
   ];
-  $('setKeys').innerHTML = keys.map(([k, d]) => `<div><span>${esc(d)}</span><kbd>${esc(k)}</kbd></div>`).join('');
+  const edit = Object.keys(KEY_DEFAULTS).map(a => `<div><span>${esc(trText(KEY_LABELS[a]))}</span><button type="button" class="kbd" data-act="${a}" title="${esc(trText('Cliquez puis appuyez sur la nouvelle touche'))}">${esc(keyBind[a].toUpperCase())}</button></div>`).join('');
+  $('setKeys').innerHTML = edit + keys.map(([k, d]) => `<div><span>${esc(d)}</span><kbd>${esc(k)}</kbd></div>`).join('');
+  $('setKeys').querySelectorAll('button.kbd').forEach(b => b.onclick = () => keyListen(b));
+  let kf = $('keysFoot');
+  if (!kf) { kf = document.createElement('div'); kf.id = 'keysFoot'; kf.className = 'keys-foot'; $('setKeys').after(kf); }
+  const changed = Object.keys(KEY_DEFAULTS).some(a => keyBind[a] !== KEY_DEFAULTS[a]);
+  kf.innerHTML = `<span>${esc(trText('Cliquez sur une touche puis appuyez sur la nouvelle lettre pour changer un raccourci. Échap pour annuler.'))}</span>${changed ? `<button class="pbtn" id="keysReset" type="button">${esc(trText('Touches par défaut'))}</button>` : ''}`;
+  if ($('keysReset')) $('keysReset').onclick = () => { keyBind = { ...KEY_DEFAULTS }; keySave(); renderSettings(); };
   renderHistory();
 }
 // change la langue de toute l'interface, immédiatement
@@ -8821,11 +8873,10 @@ window.addEventListener('keydown', e => {
   }
   else if (e.key === 'Delete' && st.sel) deleteSelected();   // touche Suppr (Windows)
   else if (!e.metaKey && !e.ctrlKey) {
-    const map = { v:'pan', e:'calib', l:'line', s:'area', r:'rect', c:'count', g:'erase', d:'voidrect', j:'lvoid', p:'free', o:'circle', a:'arc', b:'draw', t:'text' };
-    const k = e.key.toLowerCase();
-    if (k === 'n') newSurface();
-    if (map[k]) setTool(map[k]);
-    if (k === 'f') fit();
+    const k = e.key.toLowerCase(), act = keyAction(k);
+    if (act === 'new') newSurface();
+    else if (act === 'fit') fit();
+    else if (act) setTool(act);
     if (k === '+' || k === '=') zoomTo(st.view.z * 1.25);
     if (k === '-') zoomTo(st.view.z / 1.25);
   }
