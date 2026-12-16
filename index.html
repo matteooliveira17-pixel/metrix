@@ -1507,7 +1507,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.54';
+const METRIX_VERSION = '3.55';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -5202,7 +5202,25 @@ const ERASER_R = 12;   // rayon de la gomme, en pixels à l'écran
 const CLOSE_SNAP = 30;  // rayon de l'aimant vers le 1er point d'une surface, en pixels à l'écran
 const END_SNAP = 14;    // longueur : recliquer sur le dernier point (à moins de 14 px) termine la longueur
 // métrés touchés par la gomme : traits, points, contours… et l'intérieur des surfaces
+// Gomme : si un métré est sélectionné et que la gomme le touche, seul ce métré est effacé (priorité
+// à la sélection quand plusieurs métrés se superposent) ; sinon, tout ce qui est touché.
 function eraseTargets(p) {
+  const all = eraseTargetsAll(p), sel = st.sel != null && all.filter(h => h.m.id === st.sel);
+  if (sel && sel.length) return sel;
+  if (st.sel != null && !all.some(h => !h.inner)) {   // gomme à l'intérieur d'une surface : la surface sélectionnée d'abord
+    const m = st.measures.find(x => x.id === st.sel && x.type === 'area' && x.page === st.page && !x.hidden);
+    if (m) {
+      const zs = zonesOf(m);
+      for (let zone = zs.length - 1; zone >= 0; zone--) {
+        const z = zs[zone]; if (!inPoly(p, z.points) || (st.erasing && st.erasing.protect.has(z))) continue;
+        const vi = (z.voids || []).findIndex(v => inPoly(p, v.points));
+        return [vi >= 0 ? { m, zone, voidIdx: [vi], inner: true } : { m, zone, inner: true }];
+      }
+    }
+  }
+  return all;
+}
+function eraseTargetsAll(p) {
   const tol = ERASER_R / st.view.z, out = [];
   for (const m of st.measures) {
     if (m.page !== st.page || m.hidden) continue;
