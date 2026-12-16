@@ -1116,6 +1116,9 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
       <button class="rb sm tool" data-tool="void" title="Vide de forme libre à déduire d'une surface (clic pour chaque sommet)">
         <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" fill="#5cc35a" stroke="#1e7a1c" stroke-width="1.5"/><path d="M9 21l4-11 10 3-2 9z" fill="#fff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="3 2" stroke-linejoin="round"/><path d="M11 21l7-7M15 22l6-6" stroke="#b42318" stroke-width="1"/></svg>
         Vide libre</button>
+      <button class="rb sm tool" data-tool="lvoid" title="Vide sur une longueur : cliquez 2 points sur une longueur déjà mesurée (porte, passage…) ; ce bout est déduit de la longueur (J)">
+        <svg viewBox="0 0 32 32"><path d="M3 16h26" stroke="#1f5fbf" stroke-width="3"/><path d="M11 16h10" stroke="#fff" stroke-width="5"/><path d="M11 16h10" stroke="#b42318" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M11 10v12M21 10v12" stroke="#b42318" stroke-width="1.5"/></svg>
+        Vide longueur</button>
     </div>
   </div><div class="cap">Déductions</div></div>
 
@@ -1472,7 +1475,7 @@ const PDF_RENDER = 2;            // résolution de rendu des PDF (px par point P
 const COLORS = ['#e5484d','#1f6feb','#30a46c','#f76b15','#8e4ec6','#0d9488','#d6409f','#a18072'];
 const TYPES = { line:'Longueur', area:'Surface', count:'Compteur', sketch:'Annotation', draw:'Dessin', text:'Texte' };
 const GROUPS = { area:'Surfaces', line:'Longueurs', count:'Compteurs', sketch:'Annotations', sym:'Mode opératoire' };
-const TOOL_NAMES = { draw:'Dessin', text:'Texte', pan:'Pointeur', calib:'Ajustement manuel de l\'échelle', line:'Longueur', area:'Surface', rect:'Rectangle', circle:'Cercle', arc:'Arc', count:'Compteur', erase:'Gomme', voidrect:'Vide rectangle', void:'Vide libre' };
+const TOOL_NAMES = { draw:'Dessin', text:'Texte', pan:'Pointeur', calib:'Ajustement manuel de l\'échelle', line:'Longueur', area:'Surface', rect:'Rectangle', circle:'Cercle', arc:'Arc', count:'Compteur', erase:'Gomme', voidrect:'Vide rectangle', lvoid:'Vide longueur', void:'Vide libre' };
 const HELP = {
   pan:   'Pointeur — cliquez un métré pour le sélectionner (touche effacer pour le supprimer) · 2 doigts pour déplacer le plan · pincer (ou ' + MOD + ' + molette) pour zoomer',
   calib: 'Ajustement manuel — cliquez les 2 extrémités d\'une cote connue',
@@ -1489,6 +1492,7 @@ const HELP = {
   erase: 'Gomme — maintenez le clic et passez sur un métré (n\'importe où dessus) pour le supprimer · ' + MOD + ' + Z pour annuler · Échap : retour au Pointeur',
   voidrect: 'Vide rectangle — cliquez 2 coins opposés à l\'intérieur d\'une surface : l\'aire est déduite de cette surface',
   void: 'Vide libre — clic pour chaque sommet à l\'intérieur d\'une surface · cliquez le 1er point, double-clic ou Entrée pour fermer',
+  lvoid: 'Vide longueur — cliquez le début puis la fin de l\'ouverture sur une longueur déjà mesurée : ce bout est déduit de la longueur',
 };
 const ICON = {
   area:  '<svg viewBox="0 0 16 16"><path d="M2 14V6h4V2h8v12z" fill="#5cc35a" stroke="#1e7a1c"/></svg>',
@@ -1503,7 +1507,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.53';
+const METRIX_VERSION = '3.54';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2543,6 +2547,20 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Vide longueur", "Length void", "Vazio em comprimento", "Hueco en longitud"],
+  ["Vide sur une longueur : cliquez 2 points sur une longueur déjà mesurée (porte, passage…) ; ce bout est déduit de la longueur (J)", "Void on a length: click 2 points on a length already measured (door, passage…); that part is deducted from the length (J)", "Vazio num comprimento: clique 2 pontos num comprimento já medido (porta, passagem…); esse troço é deduzido do comprimento (J)", "Hueco en una longitud: haga clic en 2 puntos de una longitud ya medida (puerta, paso…); ese tramo se deduce de la longitud (J)"],
+  ["Vide longueur — cliquez le début puis la fin de l'ouverture sur une longueur déjà mesurée : ce bout est déduit de la longueur", "Length void — click the start then the end of the opening on a length already measured: that part is deducted from the length", "Vazio em comprimento — clique o início e depois o fim da abertura num comprimento já medido: esse troço é deduzido", "Hueco en longitud — haga clic en el inicio y luego en el final de la abertura en una longitud ya medida: ese tramo se deduce"],
+  ["Cliquez le début et la fin du vide sur une longueur déjà mesurée : il sera déduit de cette longueur.", "Click the start and end of the void on a length already measured: it will be deducted from that length.", "Clique o início e o fim do vazio num comprimento já medido: será deduzido desse comprimento.", "Haga clic en el inicio y el final del hueco en una longitud ya medida: se deducirá de esa longitud."],
+  ["Les vides dont la longueur est inférieure ou égale à ce seuil ne sont pas déduits (vide pour plein). Laisser vide pour tout déduire.", "Voids whose length is less than or equal to this threshold are not deducted. Leave empty to deduct all.", "Os vazios cujo comprimento é inferior ou igual a este limiar não são deduzidos (vazio por cheio). Deixar vazio para deduzir tudo.", "Los huecos cuya longitud es menor o igual a este umbral no se deducen (hueco por macizo). Dejar vacío para deducir todo."],
+  ["Vide pour plein ≤ (m)", "Do not deduct voids ≤ (m)", "Vazio por cheio ≤ (m)", "Hueco por macizo ≤ (m)"],
+  ["Longueur brute", "Gross length", "Comprimento bruto", "Longitud bruta"],
+  ["Longueur nette", "Net length", "Comprimento líquido", "Longitud neta"],
+  ["Pour déduire une porte, un passage… : outil Vide longueur (J), cliquez le début et la fin de l’ouverture sur cette longueur.", "To deduct a door, a passage…: Length void tool (J), click the start and end of the opening on this length.", "Para deduzir uma porta, uma passagem…: ferramenta Vazio em comprimento (J), clique o início e o fim da abertura neste comprimento.", "Para deducir una puerta, un paso…: herramienta Hueco en longitud (J), haga clic en el inicio y el final de la abertura en esta longitud."],
+  ["vide −{a} m", "void −{a} m", "vazio −{a} m", "hueco −{a} m"],
+  ["vide pour plein {a} m", "not deducted {a} m", "vazio por cheio {a} m", "hueco por macizo {a} m"],
+  ["vide {n} × {a} = −{t} m", "void {n} × {a} = −{t} m", "vazio {n} × {a} = −{t} m", "hueco {n} × {a} = −{t} m"],
+  ["vide pour plein {n} × {a} m", "not deducted {n} × {a} m", "vazio por cheio {n} × {a} m", "hueco por macizo {n} × {a} m"],
+  ["{a} m non déduits", "{a} m not deducted", "{a} m não deduzidos", "{a} m no deducidos"],
   ["Déplier", "Expand", "Expandir", "Expandir"],
   ["Ce plan : {a} · tous les plans : {b}", "This plan: {a} · all plans: {b}", "Esta planta: {a} · todas as plantas: {b}", "Este plano: {a} · todos los planos: {b}"],
   ["Tous les plans ({n})", "All plans ({n})", "Todas as plantas ({n})", "Todos los planos ({n})"],
@@ -3527,6 +3545,20 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Vide longueur","Längen-Aussparung","Lengte-uitsparing","长度洞口","فتحة طولية","Vuoto su lunghezza","Проём на длине"],
+  ["Vide sur une longueur : cliquez 2 points sur une longueur déjà mesurée (porte, passage…) ; ce bout est déduit de la longueur (J)","Aussparung auf einer Länge: 2 Punkte auf einer bereits gemessenen Länge klicken (Tür, Durchgang…); dieses Stück wird von der Länge abgezogen (J)","Uitsparing op een lengte: klik 2 punten op een al gemeten lengte (deur, doorgang…); dat stuk wordt van de lengte afgetrokken (J)","长度上的洞口：在已测量的长度上点击 2 个点（门、通道…）；该段从长度中扣除 (J)","فتحة على طول: انقر نقطتين على طول مُقاس (باب، ممر…)؛ يُخصم هذا الجزء من الطول (J)","Vuoto su una lunghezza: clicca 2 punti su una lunghezza già misurata (porta, passaggio…); quel tratto è detratto dalla lunghezza (J)","Проём на длине: щёлкните 2 точки на уже измеренной длине (дверь, проход…); этот участок вычитается из длины (J)"],
+  ["Vide longueur — cliquez le début puis la fin de l'ouverture sur une longueur déjà mesurée : ce bout est déduit de la longueur","Längen-Aussparung — Anfang und dann Ende der Öffnung auf einer bereits gemessenen Länge klicken: dieses Stück wird abgezogen","Lengte-uitsparing — klik het begin en dan het einde van de opening op een al gemeten lengte: dat stuk wordt afgetrokken","长度洞口 — 在已测量的长度上依次点击开口的起点和终点：该段被扣除","فتحة طولية — انقر بداية الفتحة ثم نهايتها على طول مُقاس: يُخصم هذا الجزء","Vuoto su lunghezza — clicca l'inizio e poi la fine dell'apertura su una lunghezza già misurata: quel tratto è detratto","Проём на длине — щёлкните начало, затем конец проёма на уже измеренной длине: этот участок вычитается"],
+  ["Cliquez le début et la fin du vide sur une longueur déjà mesurée : il sera déduit de cette longueur.","Klicken Sie Anfang und Ende der Aussparung auf einer bereits gemessenen Länge: sie wird von dieser Länge abgezogen.","Klik begin en einde van de uitsparing op een al gemeten lengte: ze wordt van die lengte afgetrokken.","请在已测量的长度上点击洞口的起点和终点：它将从该长度中扣除。","انقر بداية الفتحة ونهايتها على طول مُقاس: ستُخصم من هذا الطول.","Clicca l'inizio e la fine del vuoto su una lunghezza già misurata: sarà detratto da quella lunghezza.","Щёлкните начало и конец проёма на уже измеренной длине: он будет вычтен из этой длины."],
+  ["Les vides dont la longueur est inférieure ou égale à ce seuil ne sont pas déduits (vide pour plein). Laisser vide pour tout déduire.","Aussparungen, deren Länge kleiner oder gleich diesem Grenzwert ist, werden nicht abgezogen. Leer lassen, um alle abzuziehen.","Uitsparingen met een lengte kleiner dan of gelijk aan deze drempel worden niet afgetrokken. Leeg laten om alles af te trekken.","长度小于或等于此阈值的洞口不扣除。留空则全部扣除。","لا تُخصم الفتحات التي يكون طولها أقل من هذا الحد أو مساوياً له. اتركه فارغاً لخصم الكل.","I vuoti di lunghezza minore o uguale a questa soglia non sono detratti (vuoto per pieno). Lasciare vuoto per detrarre tutto.","Проёмы длиной не больше этого порога не вычитаются. Оставьте пустым, чтобы вычитать все."],
+  ["Vide pour plein ≤ (m)","Nicht abziehen ≤ (m)","Niet aftrekken ≤ (m)","不扣除 ≤ (m)","عدم الخصم ≤ (م)","Vuoto per pieno ≤ (m)","Не вычитать ≤ (м)"],
+  ["Longueur brute","Bruttolänge","Brutolengte","总长度","الطول الإجمالي","Lunghezza lorda","Длина брутто"],
+  ["Longueur nette","Nettolänge","Nettolengte","净长度","الطول الصافي","Lunghezza netta","Длина нетто"],
+  ["Pour déduire une porte, un passage… : outil Vide longueur (J), cliquez le début et la fin de l’ouverture sur cette longueur.","Um eine Tür, einen Durchgang… abzuziehen: Werkzeug Längen-Aussparung (J), Anfang und Ende der Öffnung auf dieser Länge klicken.","Om een deur, een doorgang… af te trekken: gereedschap Lengte-uitsparing (J), klik begin en einde van de opening op deze lengte.","要扣除门、通道…：使用长度洞口工具 (J)，在此长度上点击开口的起点和终点。","لخصم باب أو ممر…: أداة الفتحة الطولية (J)، انقر بداية الفتحة ونهايتها على هذا الطول.","Per detrarre una porta, un passaggio…: strumento Vuoto su lunghezza (J), clicca l'inizio e la fine dell'apertura su questa lunghezza.","Чтобы вычесть дверь, проход…: инструмент «Проём на длине» (J), щёлкните начало и конец проёма на этой длине."],
+  ["vide −{a} m","Aussparung −{a} m","uitsparing −{a} m","洞口 −{a} m","فتحة −{a} م","vuoto −{a} m","проём −{a} м"],
+  ["vide pour plein {a} m","nicht abgezogen {a} m","niet afgetrokken {a} m","不扣除 {a} m","غير مخصوم {a} م","vuoto per pieno {a} m","не вычтено {a} м"],
+  ["vide {n} × {a} = −{t} m","Aussparung {n} × {a} = −{t} m","uitsparing {n} × {a} = −{t} m","洞口 {n} × {a} = −{t} m","فتحة {n} × {a} = −{t} م","vuoto {n} × {a} = −{t} m","проём {n} × {a} = −{t} м"],
+  ["vide pour plein {n} × {a} m","nicht abgezogen {n} × {a} m","niet afgetrokken {n} × {a} m","不扣除 {n} × {a} m","غير مخصوم {n} × {a} م","vuoto per pieno {n} × {a} m","не вычтено {n} × {a} м"],
+  ["{a} m non déduits","{a} m nicht abgezogen","{a} m niet afgetrokken","{a} m 未扣除","{a} م غير مخصومة","{a} m non detratti","{a} м не вычтено"],
   ["Déplier","Aufklappen","Uitklappen","展开","توسيع","Espandi","Развернуть"],
   ["Ce plan : {a} · tous les plans : {b}","Dieser Plan: {a} · alle Pläne: {b}","Deze tekening: {a} · alle tekeningen: {b}","此图纸：{a} · 所有图纸：{b}","هذا المخطط: {a} · كل المخططات: {b}","Questo disegno: {a} · tutti i disegni: {b}","Этот чертёж: {a} · все чертежи: {b}"],
   ["Tous les plans ({n})","Alle Pläne ({n})","Alle tekeningen ({n})","所有图纸（{n}）","كل المخططات ({n})","Tutti i disegni ({n})","Все чертежи ({n})"],
@@ -3626,12 +3658,25 @@ function areaParts(m) {
   }
   return { gross, ded, kept, nDed, nKept, net: Math.max(0, gross - ded), list, zoneNet };
 }
+// Longueur : somme des tronçons − vides déduits (portes, passages…) = nette.
+// « Vide pour plein » des longueurs : un vide dont la longueur est ≤ au seuil (m.lvpp, en m) n'est pas déduit.
+function lineParts(m) {
+  const k = scale(m.page); if (!k) return null;
+  const thr = m.lvpp || 0, gross = lineLen(m) * k, list = [];
+  let ded = 0, kept = 0, nDed = 0, nKept = 0;
+  for (const v of m.lvoids || []) {
+    const n = voidMul(v), l1 = dist(v.a, v.b) * k, l = l1 * n, deducted = !(thr && l1 <= thr);
+    if (deducted) { ded += l; nDed += n; } else { kept += l; nKept += n; }
+    list.push({ l, l1, n, deducted });
+  }
+  return { gross, ded, kept, nDed, nKept, net: Math.max(0, gross - ded), list };
+}
 function value(m) {
   const k = scale(m.page);
   if (isNote(m)) return null;   // annotation (dessin, texte) : pas de quantité
   if (m.type === 'count') return { v: m.points.length, u: 'u' };
   if (!k) return null;
-  if (m.type === 'line') return { v: lineLen(m) * k, u: 'm' };
+  if (m.type === 'line') return { v: lineParts(m).net, u: 'm' };
   return { v: areaParts(m).net, u: 'm²' };
 }
 function rowValues(m) {
@@ -4310,8 +4355,8 @@ function draw() {
     }
     if (st.cur.type === 'circle' && pts.length >= 2) pts.splice(0, pts.length, ...circlePts(pts[0], pts[1]));
     if (st.cur.type === 'arc' && pts.length >= 3) pts.splice(0, pts.length, ...arcPts(pts[0], pts[2], pts[1]));   // départ, arrivée, point de courbe
-    const isVoid = st.cur.type === 'void' || st.cur.type === 'voidrect';
-    const t = st.cur.type === 'rect' || st.cur.type === 'circle' || isVoid ? 'area' : st.cur.type === 'calib' || st.cur.type === 'arc' ? 'line' : st.cur.type;
+    const isVoid = st.cur.type === 'void' || st.cur.type === 'voidrect' || st.cur.type === 'lvoid';
+    const t = st.cur.type === 'lvoid' ? 'line' : st.cur.type === 'rect' || st.cur.type === 'circle' || isVoid ? 'area' : st.cur.type === 'calib' || st.cur.type === 'arc' ? 'line' : st.cur.type;
     drawMeasure({ type:t, points:pts, color: st.cur.type === 'calib' ? '#d4a017' : st.cur.color, preview:true, isVoid }, true, px);
     if (mp && pts.length > 1) liveLabel(pts, t, mp, px);
     // longueur : à partir du 2e point, recliquer sur le dernier point termine la longueur
@@ -4438,6 +4483,22 @@ function drawLine(m, hi, px) {
     const c = mid(p);
     text(trText(`tronçon ${i + 1} : ${fmt(polyLen(p) * k)} m`), c.x, c.y + (p === big ? 18*px : 0), px, m.color, 10);
   });
+  if (m.lvoids && m.lvoids.length) {
+    const lp = lineParts(m);
+    m.lvoids.forEach((v, i) => {
+      const info = lp ? lp.list[i] : null, deducted = !info || info.deducted, col = deducted ? '#b42318' : '#6b7280';
+      const dx = v.b.x - v.a.x, dy = v.b.y - v.a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L * 7 * px, ny = dx / L * 7 * px;
+      ctx.beginPath(); ctx.moveTo(v.a.x, v.a.y); ctx.lineTo(v.b.x, v.b.y); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5*px; ctx.stroke();
+      ctx.setLineDash([5*px, 3*px]); ctx.strokeStyle = col; ctx.lineWidth = 2*px; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); for (const q of [v.a, v.b]) { ctx.moveTo(q.x - nx, q.y - ny); ctx.lineTo(q.x + nx, q.y + ny); } ctx.lineWidth = 1.6*px; ctx.stroke();
+      if (info) {
+        const s = info.n > 1
+          ? (deducted ? `vide ${info.n} × ${fmt(info.l1)} = −${fmt(info.l)} m` : `vide pour plein ${info.n} × ${fmt(info.l1)} m`)
+          : (deducted ? `vide −${fmt(info.l)} m` : `vide pour plein ${fmt(info.l)} m`);
+        text(trText(s), (v.a.x + v.b.x) / 2 + nx * 2.4, (v.a.y + v.b.y) / 2 + ny * 2.4, px, col, 10);
+      }
+    });
+  }
   const c = mid(big);
   text(`${m.name} : ${totalText(m)}`, c.x, c.y, px, m.color, 12);
 }
@@ -7956,6 +8017,10 @@ function renderProps() {
   }
   const { unit, total, wall } = rowValues(m);
   const ap = m.type === 'area' ? areaParts(m) : null, nVoids = m.type === 'area' ? allVoids(m).length : 0;
+  const lp = m.type === 'line' ? lineParts(m) : null, lvs = m.type === 'line' ? (m.lvoids || []) : [];
+  const lvoidRows = lvs.length ? `<tr class="grp-row"><th colspan="2" title="${esc(trText('Multiplicateur : nombre d’ouvertures identiques déduites avec ce vide (ex. 6 fenêtres de même taille : tracez-en une et mettez 6)'))}">${trText(`Vides (${lvs.length})`)}</th></tr>
+    ${lvs.map((v, i) => { const inf = lp ? lp.list[i] : null, n = voidMul(v);
+      return `<tr${inf && !inf.deducted ? ' style="color:#6b7280"' : ''}><th>${trText(`Vide ${i + 1}`)}</th><td><span style="display:flex;align-items:center;gap:4px">${inf ? fmt(inf.l1) + ' m' : '—'} ×<input class="lvmul" data-v="${i}" type="number" min="1" step="1" value="${n}" style="width:46px"><button class="zdel lvdel" data-v="${i}" title="${esc(trText('Retirer ce vide'))}">✕</button></span></td></tr>`; }).join('')}` : '';
   const zones = m.type === 'area' ? zonesOf(m) : [], adding = st.addZone === m.id;
   const kZ = scale(m.page);
   const zoneRows = m.type === 'area' ? `<tr class="grp-row"><th colspan="2">Zones (${zones.length})</th></tr>
@@ -7994,21 +8059,42 @@ function renderProps() {
     ${st.isPdf ? `<tr><th>Page</th><td>${m.page}</td></tr>` : ''}
     ${m.type === 'count' ? '' : `<tr><th>Multiplicateur</th><td><input id="pQty" type="number" min="1" step="1" value="${m.qty || 1}"></td></tr>`}
     ${m.type === 'line' ? `<tr><th>Hauteur (m)</th><td><input id="pH" type="text" inputmode="decimal" value="${m.height == null ? '' : String(m.height).replace('.', ',')}" placeholder="—"></td></tr>` : ''}
+    ${m.type === 'line' ? `<tr><th title="${esc(trText('Les vides dont la longueur est inférieure ou égale à ce seuil ne sont pas déduits (vide pour plein). Laisser vide pour tout déduire.'))}">${esc(trText('Vide pour plein ≤ (m)'))}</th><td><input id="pLvpp" type="text" inputmode="decimal" value="${m.lvpp == null ? '' : String(m.lvpp).replace('.', ',')}" placeholder="${esc(trText('tout déduire'))}"></td></tr>` : ''}
     ${m.type === 'area' ? `<tr><th title="Les vides dont l'aire est inférieure ou égale à ce seuil ne sont pas déduits (vide pour plein). Laisser vide pour tout déduire.">Vide pour plein ≤ (m²)</th><td><input id="pVpp" type="text" inputmode="decimal" value="${m.vpp == null ? '' : String(m.vpp).replace('.', ',')}" placeholder="tout déduire"></td></tr>` : ''}
     ${ouvSelect}
     <tr class="grp-row"><th colspan="2">Résultats</th></tr>
     ${ap && nVoids ? `<tr><th>Surface brute</th><td>${fmt(ap.gross)} m²</td></tr>
       <tr><th>Vides déduits (${ap.nDed})</th><td class="neg">− ${fmt(ap.ded)} m²</td></tr>
       ${ap.nKept ? `<tr><th>Vide pour plein (${ap.nKept})</th><td style="color:#6b7280">${fmt(ap.kept)} m² non déduits</td></tr>` : ''}` : ''}
-    ${m.type === 'count' ? '' : `<tr><th>${ap && nVoids ? 'Surface nette' : 'Valeur unitaire'}</th><td>${unit ? fmt(unit.v) + ' ' + unit.u : '—'}</td></tr>`}
+    ${lp && lvs.length ? `<tr><th>${esc(trText('Longueur brute'))}</th><td>${fmt(lp.gross)} m</td></tr>
+      <tr><th>Vides déduits (${lp.nDed})</th><td class="neg">− ${fmt(lp.ded)} m</td></tr>
+      ${lp.nKept ? `<tr><th>Vide pour plein (${lp.nKept})</th><td style="color:#6b7280">${fmt(lp.kept)} m non déduits</td></tr>` : ''}` : ''}
+    ${m.type === 'count' ? '' : `<tr><th>${ap && nVoids ? 'Surface nette' : lp && lvs.length ? esc(trText('Longueur nette')) : 'Valeur unitaire'}</th><td>${unit ? fmt(unit.v) + ' ' + unit.u : '—'}</td></tr>`}
     <tr><th>Total</th><td><b>${totalText(m)}</b></td></tr>
     ${m.type === 'line' ? `<tr><th>Surface verticale</th><td>${wall ? fmt(wall) + ' m²' : '—'}</td></tr>` : ''}
     ${m.type === 'area' && unit ? `<tr><th>Périmètre${zones.length > 1 ? ' (total)' : ''}</th><td>${fmt(zones.reduce((s, z) => s + polyLen(closed(z.points)), 0) * scale(m.page))} m</td></tr>` : ''}
-    ${ouvRows}${linkRows(m)}${zoneRows}${voidRows}${lineRows}
+    ${ouvRows}${linkRows(m)}${zoneRows}${voidRows}${lineRows}${lvoidRows}
     </table>
     ${m.type === 'area' ? `<p style="margin:8px 10px 0;color:var(--muted);line-height:1.4">Pour déduire une ouverture, une trémie… : outils Vide rectangle ou Vide libre, tracés à l'intérieur de cette surface.</p>` : ''}
+    ${m.type === 'line' ? `<p style="margin:8px 10px 0;color:var(--muted);line-height:1.4">${esc(trText('Pour déduire une porte, un passage… : outil Vide longueur (J), cliquez le début et la fin de l’ouverture sur cette longueur.'))}</p>` : ''}
     <button class="pbtn" id="pExtend" title="${esc(trText('Continuer ce métré sur un autre plan du projet : même désignation, couleur et ouvrage, total cumulé'))}">${esc(trText('Prolonger sur un autre plan…'))}</button>
     <button class="pbtn" id="pDel">Supprimer ce métré</button>${nVoids ? ' <button class="pbtn" id="pVoids" style="margin-left:0">Retirer les vides</button>' : ''}`;
+  if ($('pLvpp')) $('pLvpp').onchange = e => { const v = num(e.target.value); m.lvpp = v > 0 ? v : null; persist(); refresh(); };
+  box.querySelectorAll('input.lvmul').forEach(inp => {
+    inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') inp.blur(); };
+    inp.onchange = () => {
+      const v = (m.lvoids || [])[+inp.dataset.v]; if (!v) return;
+      const n = Math.max(1, Math.round(num(inp.value) || 1));
+      if (n === voidMul(v)) { inp.value = n; return; }
+      st.undo.push(JSON.stringify(st.measures)); if (st.undo.length > 50) st.undo.shift();
+      if (n > 1) v.n = n; else delete v.n;
+      persist(); refresh();
+    };
+  });
+  box.querySelectorAll('.lvdel').forEach(b => b.onclick = () => {
+    st.undo.push(JSON.stringify(st.measures)); if (st.undo.length > 50) st.undo.shift();
+    m.lvoids.splice(+b.dataset.v, 1); if (!m.lvoids.length) delete m.lvoids; persist(); refresh();
+  });
   if ($('pVpp')) $('pVpp').onchange = e => { const v = num(e.target.value); m.vpp = v > 0 ? v : null; persist(); refresh(); };
   if ($('pVoids')) $('pVoids').onclick = () => { zonesOf(m).forEach(z => z.voids = []); persist(); refresh(); };
   // ajouter des zones à cette surface : les prochains tracés Rectangle / Surface s'y ajoutent
@@ -8049,7 +8135,7 @@ function renderProps() {
 /* ---------- prolonger un métré sur un autre plan ----------
    Les morceaux d'un même métré (un par plan / page) partagent m.link ; le tracé suivant sur le plan
    choisi crée la suite avec la même désignation, couleur, ouvrage, hauteur et quantité. */
-const LINK_KEYS = ['type', 'name', 'color', 'ouvrage', 'height', 'qty', 'vpp', 'link'];
+const LINK_KEYS = ['type', 'name', 'color', 'ouvrage', 'height', 'qty', 'vpp', 'lvpp', 'link'];
 function linkParts(link) {
   const out = [], keep = st.scales;
   try {
@@ -8282,7 +8368,7 @@ function newSurface() {
 // Aimant (case à cocher de la barre d'état) : le curseur se colle aux points des métrés existants
 // (coins, extrémités, sommets), sinon à leurs traits. Il passe avant Ortho, comme dans les logiciels de DAO.
 const SNAP_PT = 12, SNAP_EDGE = 8;                       // rayons en pixels à l'écran
-const SNAP_TOOLS = ['area', 'rect', 'line', 'void', 'voidrect', 'calib', 'circle', 'arc'];
+const SNAP_TOOLS = ['area', 'rect', 'line', 'void', 'voidrect', 'lvoid', 'calib', 'circle', 'arc'];
 function objectSnap(p) {
   const shapes = [];                                     // [points, fermé ?]
   for (const m of st.measures) {
@@ -8331,11 +8417,11 @@ function addPoint(raw) {
   if (!st.img) return;
   const t = st.tool;
   const zoneTarget = st.addZone && (t === 'area' || t === 'rect' || t === 'circle') ? st.measures.find(x => x.id === st.addZone) : t === 'line' || t === 'arc' ? currentLine() : null;
-  if (!st.cur) st.cur = { type: t, points: [], color: zoneTarget ? zoneTarget.color : t === 'void' || t === 'voidrect' ? '#334155' : COLORS[st.measures.length % COLORS.length] };
+  if (!st.cur) st.cur = { type: t, points: [], color: zoneTarget ? zoneTarget.color : t === 'void' || t === 'voidrect' || t === 'lvoid' ? '#334155' : COLORS[st.measures.length % COLORS.length] };
   const p = snapPoint(raw);
   if (p.close || p.end) return finish();   // clic sur le 1er point (surface) ou sur le dernier (longueur) : on valide
   st.cur.points.push({ x: p.x, y: p.y });
-  if ((t === 'calib' || t === 'rect' || t === 'voidrect' || t === 'circle') && st.cur.points.length === 2) finish();
+  if ((t === 'calib' || t === 'rect' || t === 'voidrect' || t === 'lvoid' || t === 'circle') && st.cur.points.length === 2) finish();
   else if (t === 'arc' && st.cur.points.length === 3) finish();
   draw();
 }
@@ -8359,6 +8445,29 @@ function finish() {
     return draw();
   }
   let type = c.type, circ = null;
+  if (type === 'lvoid') {   // vide sur une longueur : les 2 points sont ramenés sur la longueur la plus proche
+    if (p.length < 2 || !(dist(p[0], p[1]) > 0)) return draw();
+    const tol = 14 / st.view.z, near = (q, m) => {
+      let best = null;
+      for (const path of pathsOf(m)) for (let i = 1; i < path.length; i++) {
+        const a = path[i - 1], b = path[i], dx = b.x - a.x, dy = b.y - a.y, l = dx*dx + dy*dy;
+        const t = l ? Math.max(0, Math.min(1, ((q.x - a.x)*dx + (q.y - a.y)*dy) / l)) : 0, r = { x: a.x + t*dx, y: a.y + t*dy };
+        const d = dist(q, r); if (!best || d < best.d) best = { d, r };
+      }
+      return best;
+    };
+    let host = null;
+    for (const m of st.measures) if (m.type === 'line' && m.page === st.page && !m.hidden) {
+      const A = near(p[0], m), B = near(p[1], m); if (!A || !B) continue;
+      const d = Math.max(A.d, B.d) - (m.id === st.sel ? tol / 2 : 0);
+      if (d < tol && (!host || d < host.d)) host = { m, d, a: A.r, b: B.r };
+    }
+    if (!host) { notify('Cliquez le début et la fin du vide sur une longueur déjà mesurée : il sera déduit de cette longueur.'); return draw(); }
+    if (!(dist(host.a, host.b) > 0)) return draw();
+    st.undo.push(JSON.stringify(st.measures)); if (st.undo.length > 50) st.undo.shift();
+    (host.m.lvoids ||= []).push({ a: host.a, b: host.b });
+    st.sel = host.m.id; persist(); refresh(); return;
+  }
   if (type === 'circle') {   // cercle : 2 extrémités du diamètre -> zone de surface ronde
     if (p.length < 2 || !(dist(p[0], p[1]) > 0)) return draw();
     circ = { a: { ...p[0] }, b: { ...p[1] } }; p = circlePts(p[0], p[1]); type = 'area';
@@ -8647,7 +8756,7 @@ window.addEventListener('keydown', e => {
   }
   else if (e.key === 'Delete' && st.sel) deleteSelected();   // touche Suppr (Windows)
   else if (!e.metaKey && !e.ctrlKey) {
-    const map = { v:'pan', e:'calib', l:'line', s:'area', r:'rect', c:'count', g:'erase', d:'voidrect', p:'free', o:'circle', a:'arc', b:'draw', t:'text' };
+    const map = { v:'pan', e:'calib', l:'line', s:'area', r:'rect', c:'count', g:'erase', d:'voidrect', j:'lvoid', p:'free', o:'circle', a:'arc', b:'draw', t:'text' };
     const k = e.key.toLowerCase();
     if (k === 'n') newSurface();
     if (map[k]) setTool(map[k]);
