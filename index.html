@@ -115,6 +115,7 @@
   .node.oth-plan .ic-doc.img { background:#2b7a3d; }
   .node.oth-plan .nm { overflow:hidden; text-overflow:ellipsis; }
   .leaf.oth { cursor:pointer; }
+  .lsum { color:var(--blue); font-weight:600; margin-left:4px; }
   .leaf.oth-grp { padding-left:18px; color:var(--muted); }
   .leaf.oth-grp b { font-weight:600; }
   .tree input.vis { width:13px; height:13px; margin:0; flex:none; cursor:pointer; accent-color:#2b579a; }
@@ -1499,7 +1500,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.51';
+const METRIX_VERSION = '3.52';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2539,6 +2540,9 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Ce plan : {a} · tous les plans : {b}", "This plan: {a} · all plans: {b}", "Esta planta: {a} · todas as plantas: {b}", "Este plano: {a} · todos los planos: {b}"],
+  ["Tous les plans ({n})", "All plans ({n})", "Todas as plantas ({n})", "Todos los planos ({n})"],
+  ["Métré prolongé sur {n} plans", "Takeoff extended over {n} plans", "Medição prolongada em {n} plantas", "Medición prolongada en {n} planos"],
   ["Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan", "Click: continue this takeoff on the current plan (quantities add up) · double-click: go to its plan", "Clique: continuar esta medição na planta atual (as quantidades somam-se) · duplo clique: ir para a sua planta", "Clic: continuar esta medición en el plano actual (las cantidades se suman) · doble clic: ir a su plano"],
   ["Autres plans", "Other plans", "Outras plantas", "Otros planos"],
   ["Afficher aussi dans cette liste les métrés d'autres plans du projet", "Also show the takeoffs of other plans of the project in this list", "Mostrar também nesta lista as medições de outras plantas do projeto", "Mostrar también en esta lista las mediciones de otros planos del proyecto"],
@@ -3519,6 +3523,9 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Ce plan : {a} · tous les plans : {b}","Dieser Plan: {a} · alle Pläne: {b}","Deze tekening: {a} · alle tekeningen: {b}","此图纸：{a} · 所有图纸：{b}","هذا المخطط: {a} · كل المخططات: {b}","Questo disegno: {a} · tutti i disegni: {b}","Этот чертёж: {a} · все чертежи: {b}"],
+  ["Tous les plans ({n})","Alle Pläne ({n})","Alle tekeningen ({n})","所有图纸（{n}）","كل المخططات ({n})","Tutti i disegni ({n})","Все чертежи ({n})"],
+  ["Métré prolongé sur {n} plans","Aufmaß über {n} Pläne fortgesetzt","Meting voortgezet over {n} tekeningen","延续到 {n} 张图纸的测量","قياس ممتد على {n} مخططات","Misura proseguita su {n} disegni","Замер продолжен на {n} чертежах"],
   ["Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan","Klick: dieses Aufmaß auf dem aktuellen Plan fortsetzen (Mengen werden addiert) · Doppelklick: zu seinem Plan gehen","Klik: deze meting voortzetten op de huidige tekening (hoeveelheden tellen op) · dubbelklik: naar haar tekening gaan","单击：在当前图纸上继续此测量（数量累加）· 双击：转到其图纸","نقرة: متابعة هذا القياس على المخطط الحالي (تُجمع الكميات) · نقرة مزدوجة: الانتقال إلى مخططه","Clic: prosegui questa misura sul disegno attuale (le quantità si sommano) · doppio clic: vai al suo disegno","Щелчок: продолжить этот замер на текущем чертеже (количества суммируются) · двойной щелчок: перейти к его чертежу"],
   ["Autres plans","Andere Pläne","Andere tekeningen","其他图纸","مخططات أخرى","Altri disegni","Другие чертежи"],
   ["Afficher aussi dans cette liste les métrés d'autres plans du projet","Auch die Aufmaße anderer Pläne des Projekts in dieser Liste anzeigen","Ook de metingen van andere tekeningen van het project in deze lijst tonen","在此列表中同时显示项目中其他图纸的测量","عرض قياسات مخططات أخرى من المشروع في هذه القائمة أيضاً","Mostra in questo elenco anche le misure di altri disegni del progetto","Показывать в этом списке и замеры других чертежей проекта"],
@@ -7729,7 +7736,7 @@ function renderTree() {
   const list = $('list');
   syncOthersUI();
   if (!st.measures.length) { list.innerHTML = '<div class="tree-empty">' + esc(trText('Aucun métré. Choisissez un outil dans le groupe « Mesurer » du ruban.')) + '</div>' + othersHtml(); bindOthers(list); return; }
-  let h = '<div class="tree">';
+  let h = '<div class="tree">'; const LT = linkTotals();
   for (const type of ['area','line','count','sym','sketch']) {
     const items = st.measures.filter(m => m.type === type || (type === 'sketch' && isNote(m) && m.type !== 'sym'));
     if (!items.length) continue;
@@ -7739,7 +7746,7 @@ function renderTree() {
     const nOff = items.filter(m => m.hidden).length;
     h += `<div class="node" data-type="${type}"><span class="tw">${closed ? '+' : '−'}</span><input type="checkbox" class="vis" data-grp="${type}" title="${esc(trText('Afficher ou masquer tous les métrés de ce groupe sur le plan'))}"${nOff < items.length ? ' checked' : ''}${nOff && nOff < items.length ? ' data-mixed="1"' : ''}>${ICON[type]}<b>${GROUPS[type]}</b> (${items.length})<span class="v">${type === 'sketch' || type === 'sym' ? '' : type === 'count' ? sum + ' ' + u : fmt(sum) + ' ' + u}</span></div>`;
     if (!closed) for (const m of items)
-      h += `<div class="leaf${m.id === st.sel ? ' sel' : ''}${m.hidden ? ' off' : ''}" data-id="${m.id}"><input type="checkbox" class="vis" title="${esc(trText(m.hidden ? 'Masqué sur le plan : cocher pour l’afficher' : 'Affiché sur le plan : décocher pour le masquer'))}"${m.hidden ? '' : ' checked'}><span class="sw" style="background:${m.color}"></span><span class="nm">${(m.id === st.addZone || m.id === st.addLine || m.id === st.addSketch) && m.page === st.page ? '<span title="Surface en cours : les prochains tracés s’y ajoutent" style="color:var(--blue)">✎ </span>' : ''}${esc(m.name)}${st.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}${m.type === 'area' && zonesOf(m).length > 1 ? ` <span style="color:var(--blue)" title="zones regroupées dans ce métré">· ${zonesOf(m).length} zones</span>` : ''}${m.type === 'line' && pathsOf(m).length > 1 ? ` <span style="color:var(--blue)" title="tronçons additionnés dans ce métré">· ${pathsOf(m).length} tronçons</span>` : ''}${m.type === 'area' && allVoids(m).length ? (nv => ` <span class="neg" title="vides tracés dans cette surface">− ${nv} vide${nv > 1 ? 's' : ''}</span>`)(allVoids(m).reduce((t, v) => t + voidMul(v), 0)) : ''}</span><span class="v">${totalText(m)}</span></div>`;
+      h += `<div class="leaf${m.id === st.sel ? ' sel' : ''}${m.hidden ? ' off' : ''}" data-id="${m.id}"><input type="checkbox" class="vis" title="${esc(trText(m.hidden ? 'Masqué sur le plan : cocher pour l’afficher' : 'Affiché sur le plan : décocher pour le masquer'))}"${m.hidden ? '' : ' checked'}><span class="sw" style="background:${m.color}"></span><span class="nm">${(m.id === st.addZone || m.id === st.addLine || m.id === st.addSketch) && m.page === st.page ? '<span title="Surface en cours : les prochains tracés s’y ajoutent" style="color:var(--blue)">✎ </span>' : ''}${esc(m.name)}${st.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}${m.type === 'area' && zonesOf(m).length > 1 ? ` <span style="color:var(--blue)" title="zones regroupées dans ce métré">· ${zonesOf(m).length} zones</span>` : ''}${m.type === 'line' && pathsOf(m).length > 1 ? ` <span style="color:var(--blue)" title="tronçons additionnés dans ce métré">· ${pathsOf(m).length} tronçons</span>` : ''}${m.type === 'area' && allVoids(m).length ? (nv => ` <span class="neg" title="vides tracés dans cette surface">− ${nv} vide${nv > 1 ? 's' : ''}</span>`)(allVoids(m).reduce((t, v) => t + voidMul(v), 0)) : ''}</span>${linkVal(m, LT)}</div>`;
   }
   list.innerHTML = h + '</div>' + othersHtml();
   list.querySelectorAll('.node[data-type]').forEach(n => n.onclick = () => { st.collapsed[n.dataset.type] = !st.collapsed[n.dataset.type]; renderTree(); });
@@ -7773,7 +7780,7 @@ function othersHtml() {
   if (!othersOn) return '';
   const ds = docs.filter(d => d !== activeDoc && otherPlans.has(d.fileKey));
   if (!ds.length) return `<div class="oth-title">${esc(trText('Autres plans'))}</div><div class="tree-empty">${esc(trText('Aucun autre plan choisi : cliquez ✎ pour en choisir.'))}</div>`;
-  let h = ''; const keep = st.scales;
+  let h = ''; const LT = linkTotals(), keep = st.scales;
   const cs = st.measures.find(x => x.id === st.sel);
   const curLink = st.extend && st.extend.doc === activeDoc ? st.extend.t.link : cs ? cs.link : null;
   try {
@@ -7787,7 +7794,7 @@ function othersHtml() {
         const items = ms.filter(m => m.type === type); if (!items.length) continue;
         const u = type === 'count' ? 'u' : type === 'line' ? 'm' : 'm²', sum = items.reduce((t, m) => t + (rowValues(m).total ?? 0), 0);
         h += `<div class="leaf oth-grp"><span class="nm"><b>${esc(trText(GROUPS[type]))}</b> (${items.length})</span><span class="v">${type === 'count' ? sum : fmt(sum)} ${u}</span></div>`;
-        for (const m of items) h += `<div class="leaf oth${m.hidden ? ' off' : ''}${m.link && m.link === curLink ? ' sel' : ''}" data-d="${d.id}" data-p="${m.page}" data-id="${m.id}" title="${esc(trText('Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan'))}"><span class="sw" style="background:${m.color}"></span><span class="nm">${esc(m.name)}${d.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}</span><span class="v">${totalText(m)}</span></div>`;
+        for (const m of items) h += `<div class="leaf oth${m.hidden ? ' off' : ''}${m.link && m.link === curLink ? ' sel' : ''}" data-d="${d.id}" data-p="${m.page}" data-id="${m.id}" title="${esc(trText('Clic : continuer ce métré sur le plan en cours (les quantités s’additionnent) · double-clic : aller sur son plan'))}"><span class="sw" style="background:${m.color}"></span><span class="nm">${esc(m.name)}${d.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}</span>${linkVal(m, LT)}</div>`;
       }
     }
   } finally { st.scales = keep; }
@@ -8058,6 +8065,28 @@ function linkRows(m) {
       <td>${x.total == null ? `<span class="neg">${esc(trText('échelle non réglée'))}</span>` : x.m.type === 'count' ? x.total + ' u' : fmt(x.total) + ' ' + x.u}</td></tr>`).join('')
     + `<tr><th>${esc(trText('Total tous plans'))}</th><td><b>${m.type === 'count' ? sum + ' u' : fmt(sum) + ' ' + u}</b>${known.length < parts.length ? ' <span class="neg">*</span>' : ''}</td></tr>`;
 }
+// total de chaque métré prolongé sur plusieurs plans : Map link -> { sum, n, u, type, name, missing }
+function linkTotals() {
+  const T = new Map(), keep = st.scales;
+  try {
+    for (const d of docs) {
+      const ms = d === activeDoc ? st.measures : (d.measures || []);
+      st.scales = d === activeDoc ? keep : (d.scales || {});
+      for (const m of ms) if (m.link && ['area', 'line', 'count'].includes(m.type)) {
+        const r = rowValues(m), t = T.get(m.link) || { sum: 0, n: 0, u: m.type === 'count' ? 'u' : m.type === 'line' ? 'm' : 'm²', type: m.type, name: m.name, missing: false };
+        t.n++; if (r.total == null) t.missing = true; else t.sum += r.total; T.set(m.link, t);
+      }
+    }
+  } finally { st.scales = keep; }
+  return T;
+}
+const linkFmt = t => (t.type === 'count' ? t.sum : fmt(t.sum)) + ' ' + t.u;
+// valeur affichée dans la liste : celle du plan, et le total de tous les plans (Σ) pour un métré prolongé
+function linkVal(m, LT) {
+  const t = m.link && LT.get(m.link);
+  if (!t || t.n < 2) return `<span class="v">${totalText(m)}</span>`;
+  return `<span class="v" title="${esc(trText('Ce plan : {a} · tous les plans : {b}').replace('{a}', totalText(m)).replace('{b}', linkFmt(t)))}">${totalText(m)} <b class="lsum">Σ ${linkFmt(t)}${t.missing ? '*' : ''}</b></span>`;
+}
 async function linkGo(docId, page, id) {
   const d = docs.find(x => x.id === +docId); if (!d) return;
   switchDoc(d);
@@ -8156,6 +8185,22 @@ function renderTotals() {
     if (m.type === 'line') L += total; else if (m.type === 'area') A += total; else C += total;
     if (wall) W += wall;
   }
+  // tous les plans ouverts : totaux et métrés prolongés sur plusieurs plans
+  let all = '';
+  if (docs.length > 1) {
+    let A2 = 0, L2 = 0, C2 = 0; const keep = st.scales;
+    try {
+      for (const d of docs) {
+        const ms = d === activeDoc ? st.measures : (d.measures || []);
+        st.scales = d === activeDoc ? keep : (d.scales || {});
+        for (const m of ms) { if (!['area', 'line', 'count'].includes(m.type)) continue; const t = rowValues(m).total; if (t == null) continue; if (m.type === 'area') A2 += t; else if (m.type === 'line') L2 += t; else C2 += t; }
+      }
+    } finally { st.scales = keep; }
+    const LT = [...linkTotals().values()].filter(t => t.n > 1);
+    all = `<tr class="grp-row"><th colspan="2">${esc(trText('Tous les plans ({n})').replace('{n}', docs.length))}</th></tr>
+    <tr><th>Total surfaces</th><td>${fmt(A2)} m²</td></tr><tr><th>Total longueurs</th><td>${fmt(L2)} m</td></tr><tr><th>Total compteurs</th><td>${C2} u</td></tr>
+    ${LT.map(t => `<tr><th title="${esc(trText('Métré prolongé sur {n} plans').replace('{n}', t.n))}">Σ ${esc(t.name)}</th><td>${linkFmt(t)}${t.missing ? ' <span class="neg">*</span>' : ''}</td></tr>`).join('')}`;
+  }
   $('totals').innerHTML = `<table class="pg">
     <tr><th>Total surfaces</th><td>${fmt(A)} m²</td></tr>
     <tr><th>Total longueurs</th><td>${fmt(L)} m</td></tr>
@@ -8163,6 +8208,7 @@ function renderTotals() {
     <tr><th>Total compteurs</th><td>${C} u</td></tr>
     ${ouvTotals().map((t, i) => `${i ? '' : '<tr class="grp-row ouv-row"><th colspan="2">Ouvrages</th></tr>'}<tr><th>${esc(t.label)}</th><td>${fmtQ(t.v, t.u)}</td></tr>`).join('')}
     ${missing ? '<tr><td colspan="2" class="neg" style="font-weight:400;text-align:left">Certaines pages n\'ont pas d\'échelle.</td></tr>' : ''}
+    ${all}
   </table>`;
 }
 // total de chaque quantité d'ouvrage (Béton m³, Coffrage m², Aciers kg…) sur les métrés du plan
