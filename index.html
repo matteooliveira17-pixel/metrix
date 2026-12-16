@@ -1559,7 +1559,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.58';
+const METRIX_VERSION = '3.59';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2599,6 +2599,8 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Clic droit + glisser", "Right-click + drag", "Clique direito + arrastar", "Clic derecho + arrastrar"],
+  ["Déplacer le plan pendant un métré", "Move the plan while measuring", "Mover a planta durante uma medição", "Mover el plano durante una medición"],
   ["Raccourcis", "Shortcuts", "Atalhos", "Atajos"],
   ["Ajouter", "Add", "Adicionar", "Añadir"],
   ["Toutes les actions ont déjà un raccourci.", "Every action already has a shortcut.", "Todas as ações já têm um atalho.", "Todas las acciones ya tienen un atajo."],
@@ -3615,6 +3617,8 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Clic droit + glisser","Rechtsklick + ziehen","Rechtsklik + slepen","右键 + 拖动","نقر يمين + سحب","Clic destro + trascina","Правый щелчок + перетаскивание"],
+  ["Déplacer le plan pendant un métré","Plan beim Aufmaß verschieben","Tekening verplaatsen tijdens het meten","测量时移动图纸","تحريك المخطط أثناء القياس","Spostare il disegno durante una misura","Перемещать чертёж во время замера"],
   ["Raccourcis","Tastenkürzel","Sneltoetsen","快捷键","الاختصارات","Scorciatoie","Сочетания"],
   ["Ajouter","Hinzufügen","Toevoegen","添加","إضافة","Aggiungi","Добавить"],
   ["Toutes les actions ont déjà un raccourci.","Alle Aktionen haben bereits ein Tastenkürzel.","Alle acties hebben al een sneltoets.","所有操作都已有快捷键。","كل الإجراءات لها اختصار بالفعل.","Tutte le azioni hanno già una scorciatoia.","У всех действий уже есть сочетание."],
@@ -7825,7 +7829,7 @@ function renderSettings() {
   const M = IS_MAC ? '⌘' : 'Ctrl+', DEL = IS_MAC ? '⌫' : 'Suppr', BACK = IS_MAC ? '⌫' : 'Retour arrière';
   const keys = [
     ['Entrée', 'Terminer le tracé'], [BACK + ' / Tab', 'Annuler le dernier point'], ['Échap', 'Retour au Pointeur'], [DEL, 'Supprimer le métré sélectionné'],
-    [M + 'Z', 'Annuler la dernière modification'], [IS_MAC ? '⇧⌘Z' : 'Ctrl+Y', 'Rétablir la modification'], [M + 'O', 'Ouvrir un plan'], ['Maj', 'Angles à 45° pendant le tracé'], ['Espace + glisser', 'Déplacer le plan'],
+    [M + 'Z', 'Annuler la dernière modification'], [IS_MAC ? '⇧⌘Z' : 'Ctrl+Y', 'Rétablir la modification'], [M + 'O', 'Ouvrir un plan'], ['Maj', 'Angles à 45° pendant le tracé'], ['Espace + glisser', 'Déplacer le plan'], ['Clic droit + glisser', 'Déplacer le plan pendant un métré'],
   ];
   const acts = Object.keys(KEY_DEFAULTS), on = acts.filter(a => keyBind[a]), off = acts.filter(a => !keyBind[a]);
   let kt = $('keysTabs');
@@ -8679,8 +8683,9 @@ let drag = null;
 cv.addEventListener('mousedown', e => {
   if (st.editing) commitText();
   if (e.button === 0 && !st.space) { const h = legendHit(e); if (h) { legDrag = { ox: h.p.x - h.b.x, oy: h.p.y - h.b.y, W: imgW() - h.b.L.w, H: imgH() - h.b.L.h }; cv.style.cursor = 'grabbing'; e.preventDefault(); return; } }
-  if (st.tool === 'pan' || e.button === 1 || st.space) {
-    drag = { x: e.clientX, y: e.clientY, vx: st.view.x, vy: st.view.y, moved:false, mid: e.button === 1 || st.space, btn: e.button };
+  // clic droit maintenu (ou molette) : déplacer le plan, quel que soit l'outil — pratique pendant un métré
+  if (st.tool === 'pan' || e.button === 1 || e.button === 2 || st.space) {
+    drag = { x: e.clientX, y: e.clientY, vx: st.view.x, vy: st.view.y, moved:false, mid: e.button === 1 || e.button === 2 || st.space, btn: e.button };
     if (st.tool === 'pan' && e.button === 0 && !st.space && st.img) {   // un dessin ou un texte sous la souris : on le déplace
       const r = cv.getBoundingClientRect(), w = toWorld(e.clientX - r.left, e.clientY - r.top), sh = symHandleAt(e.clientX - r.left, e.clientY - r.top), h = sh ? null : hitTest(w);
       if (sh) drag.symEdit = sh;   // poignée d'un symbole : taille ou rotation
@@ -8765,6 +8770,8 @@ window.addEventListener('mouseup', () => {
     return;
   }
   if (!drag) return;
+  // clic droit sans glisser : termine le tracé en cours (comme avant) ; avec glisser : simple déplacement du plan
+  if (drag.btn === 2 && !drag.moved && st.cur) { drag = null; finish(); cv.style.cursor = st.tool === 'pan' ? 'default' : 'crosshair'; return; }
   // le clic qui suit un glissé du bouton gauche est ignoré ; un appui sur la molette (bouton du milieu) ne produit pas de clic :
   // rien à ignorer, sinon le clic suivant (le prochain point du métré) serait perdu
   if ((drag.moved || drag.mid) && drag.btn === 0) st._skipClick = Date.now();
@@ -8822,7 +8829,7 @@ cv.addEventListener('gesturechange', e => {
   zoomTo(gest * e.scale, e.clientX - r.left, e.clientY - r.top, true);
 });
 cv.addEventListener('gestureend', e => { e.preventDefault(); gest = null; });
-cv.addEventListener('contextmenu', e => { e.preventDefault(); if (st.cur) finish(); });
+cv.addEventListener('contextmenu', e => e.preventDefault());   // clic droit : géré au relâchement (déplacer le plan ou terminer le tracé)
 /* ---------- écran tactile (iPhone, iPad) ----------
    1 doigt : outil Pointeur, Main levée et Gomme comme à la souris ; outils à points : toucher = poser un point,
    glisser = déplacer le plan, toucher deux fois = terminer. 2 doigts : déplacer et pincer pour zoomer. */
