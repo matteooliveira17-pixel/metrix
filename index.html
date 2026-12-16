@@ -654,6 +654,10 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   .keys button.kbd.wait { background:#2b6fd6; color:#fff; border-color:#1f56ab; animation:kbdPulse 1s infinite; }
   @keyframes kbdPulse { 50% { opacity:.65; } }
   html.dark .keys button.kbd { background:#2a2f38; }
+  .keys-tabs { margin:0 0 12px; }
+  .keys .kdel { display:flex; align-items:center; gap:8px; }
+  .keys .kdel .pbtn { margin:0; padding:2px 9px; font-size:12px; }
+  .keys-empty { grid-column:1 / -1; color:var(--muted); margin:6px 0; }
   .keys-foot { display:flex; align-items:center; gap:12px; margin-top:12px; color:var(--muted); font-size:11.5px; line-height:1.4; }
   .keys-foot .pbtn { margin:0 0 0 auto; white-space:nowrap; }
   body.set-emoji .set-card-h .ci::before { font-size:30px; }
@@ -1555,7 +1559,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.57';
+const METRIX_VERSION = '3.58';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2595,6 +2599,14 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Raccourcis", "Shortcuts", "Atalhos", "Atajos"],
+  ["Ajouter", "Add", "Adicionar", "Añadir"],
+  ["Toutes les actions ont déjà un raccourci.", "Every action already has a shortcut.", "Todas as ações já têm um atalho.", "Todas las acciones ya tienen un atajo."],
+  ["Aucun raccourci à supprimer.", "No shortcut to delete.", "Nenhum atalho para apagar.", "Ningún atajo que eliminar."],
+  ["Raccourci de « {a} » supprimé", "Shortcut for “{a}” deleted", "Atalho de « {a} » apagado", "Atajo de « {a} » eliminado"],
+  ["Cliquez sur ＋ puis appuyez sur la lettre choisie pour ajouter un raccourci. Échap pour annuler.", "Click ＋ then press the chosen letter to add a shortcut. Esc to cancel.", "Clique em ＋ e prima a letra escolhida para adicionar um atalho. Esc para cancelar.", "Haga clic en ＋ y pulse la letra elegida para añadir un atajo. Esc para cancelar."],
+  ["Supprimer retire le raccourci ; l’action revient dans « ＋ Ajouter ».", "Delete removes the shortcut; the action goes back to “＋ Add”.", "Apagar retira o atalho; a ação volta para « ＋ Adicionar ».", "Eliminar quita el atajo; la acción vuelve a « ＋ Añadir »."],
+  ["Enregistrer en PDF", "Save as PDF", "Guardar em PDF", "Guardar en PDF"],
   ["Appuyez sur une touche…", "Press a key…", "Prima uma tecla…", "Pulse una tecla…"],
   ["Choisissez une lettre ou un chiffre (Échap pour annuler)", "Choose a letter or a digit (Esc to cancel)", "Escolha uma letra ou um algarismo (Esc para cancelar)", "Elija una letra o un número (Esc para cancelar)"],
   ["« {a} » et « {b} » ont échangé leurs touches", "“{a}” and “{b}” swapped their keys", "« {a} » e « {b} » trocaram de tecla", "« {a} » y « {b} » han intercambiado sus teclas"],
@@ -3603,6 +3615,14 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Raccourcis","Tastenkürzel","Sneltoetsen","快捷键","الاختصارات","Scorciatoie","Сочетания"],
+  ["Ajouter","Hinzufügen","Toevoegen","添加","إضافة","Aggiungi","Добавить"],
+  ["Toutes les actions ont déjà un raccourci.","Alle Aktionen haben bereits ein Tastenkürzel.","Alle acties hebben al een sneltoets.","所有操作都已有快捷键。","كل الإجراءات لها اختصار بالفعل.","Tutte le azioni hanno già una scorciatoia.","У всех действий уже есть сочетание."],
+  ["Aucun raccourci à supprimer.","Kein Tastenkürzel zum Löschen.","Geen sneltoets om te verwijderen.","没有可删除的快捷键。","لا يوجد اختصار لحذفه.","Nessuna scorciatoia da eliminare.","Нет сочетаний для удаления."],
+  ["Raccourci de « {a} » supprimé","Tastenkürzel für „{a}“ gelöscht","Sneltoets voor „{a}” verwijderd","已删除「{a}」的快捷键","تم حذف اختصار « {a} »","Scorciatoia di « {a} » eliminata","Сочетание для «{a}» удалено"],
+  ["Cliquez sur ＋ puis appuyez sur la lettre choisie pour ajouter un raccourci. Échap pour annuler.","Klicken Sie auf ＋ und drücken Sie den gewünschten Buchstaben, um ein Tastenkürzel hinzuzufügen. Esc zum Abbrechen.","Klik op ＋ en druk op de gekozen letter om een sneltoets toe te voegen. Esc om te annuleren.","单击 ＋ 然后按所选字母即可添加快捷键。Esc 取消。","انقر ＋ ثم اضغط الحرف المختار لإضافة اختصار. Esc للإلغاء.","Clicca ＋ e premi la lettera scelta per aggiungere una scorciatoia. Esc per annullare.","Нажмите ＋, затем выбранную букву, чтобы добавить сочетание. Esc — отмена."],
+  ["Supprimer retire le raccourci ; l’action revient dans « ＋ Ajouter ».","Löschen entfernt das Tastenkürzel; die Aktion erscheint wieder unter „＋ Hinzufügen“.","Verwijderen haalt de sneltoets weg; de actie komt terug in „＋ Toevoegen”.","删除会移除快捷键；该操作回到「＋ 添加」。","الحذف يزيل الاختصار؛ ويعود الإجراء إلى « ＋ إضافة ».","Elimina rimuove la scorciatoia; l'azione torna in « ＋ Aggiungi ».","Удаление снимает сочетание; действие возвращается в «＋ Добавить»."],
+  ["Enregistrer en PDF","Als PDF speichern","Opslaan als PDF","保存为 PDF","حفظ بصيغة PDF","Salva in PDF","Сохранить в PDF"],
   ["Appuyez sur une touche…","Taste drücken…","Druk op een toets…","请按一个键…","اضغط على مفتاح…","Premi un tasto…","Нажмите клавишу…"],
   ["Choisissez une lettre ou un chiffre (Échap pour annuler)","Wählen Sie einen Buchstaben oder eine Ziffer (Esc zum Abbrechen)","Kies een letter of cijfer (Esc om te annuleren)","请选择一个字母或数字（Esc 取消）","اختر حرفاً أو رقماً (Esc للإلغاء)","Scegli una lettera o una cifra (Esc per annullare)","Выберите букву или цифру (Esc — отмена)"],
   ["« {a} » et « {b} » ont échangé leurs touches","„{a}“ und „{b}“ haben ihre Tasten getauscht","„{a}” en „{b}” hebben hun toetsen geruild","「{a}」与「{b}」已互换按键","تبادل « {a} » و« {b} » مفاتيحهما","« {a} » e « {b} » si sono scambiati i tasti","«{a}» и «{b}» поменялись клавишами"],
@@ -7760,15 +7780,22 @@ if (NATIVE) $('ifcCmpFile').addEventListener('click', async e => {
 });
 /* ---------- raccourcis clavier modifiables (Paramètres → Raccourcis clavier) ----------
    Une lettre (ou un chiffre) par action ; clic sur la touche dans les Paramètres puis appui sur la nouvelle. */
-const KEY_DEFAULTS = { pan: 'v', area: 's', rect: 'r', line: 'l', count: 'c', erase: 'g', circle: 'o', arc: 'a', voidrect: 'd', lvoid: 'j', free: 'p', draw: 'b', text: 't', new: 'n', calib: 'e', fit: 'f' };
-const KEY_LABELS = { pan: 'Pointeur', area: 'Surface', rect: 'Rectangle', line: 'Longueur', count: 'Compteur', erase: 'Gomme', circle: 'Cercle', arc: 'Arc', voidrect: 'Vide rectangle', lvoid: 'Vide longueur', free: 'Main levée', draw: 'Dessin', text: 'Texte', new: 'Nouvelle surface / longueur', calib: 'Ajustement manuel de l\'échelle', fit: 'Ajuster à la fenêtre' };
+// '' : action sans raccourci (à ajouter dans Paramètres → Raccourcis clavier → ＋ Ajouter)
+const KEY_DEFAULTS = { pan: 'v', area: 's', rect: 'r', line: 'l', count: 'c', erase: 'g', circle: 'o', arc: 'a', voidrect: 'd', lvoid: 'j', free: 'p', draw: 'b', text: 't', new: 'n', calib: 'e', fit: 'f',
+  void: '', sym: '', zin: '', zout: '', z100: '', rotL: '', rotR: '', scale: '', save: '', csv: '', pdf: '', plans: '' };
+const KEY_LABELS = { pan: 'Pointeur', area: 'Surface', rect: 'Rectangle', line: 'Longueur', count: 'Compteur', erase: 'Gomme', circle: 'Cercle', arc: 'Arc', voidrect: 'Vide rectangle', lvoid: 'Vide longueur', free: 'Main levée', draw: 'Dessin', text: 'Texte', new: 'Nouvelle surface / longueur', calib: 'Ajustement manuel de l\'échelle', fit: 'Ajuster à la fenêtre',
+  void: 'Vide libre', sym: 'Symboles', zin: 'Zoom avant', zout: 'Zoom arrière', z100: 'Taille normale (100 %)', rotL: 'Pivoter à gauche', rotR: 'Pivoter à droite', scale: 'Ajustement de l\'échelle', save: 'Enregistrer', csv: 'Export Excel', pdf: 'Enregistrer en PDF', plans: 'Plans du projet' };
+// actions qui ne sont pas un outil : on clique le bouton du ruban correspondant
+const KEY_RUN = { new: () => newSurface(), fit: () => fit(), sym: () => $('symBtn').click(), zin: () => $('zin').click(), zout: () => $('zout').click(), z100: () => $('z100').click(),
+  rotL: () => $('rotL').click(), rotR: () => $('rotR').click(), scale: () => $('scaleBtn').click(), save: () => $('save').click(), csv: () => $('csv').click(), pdf: () => pdfSelectDialog(), plans: () => $('prjPlans').click() };
 let keyBind = (() => { try { const o = JSON.parse(localStorage.getItem('metrix:keys') || '{}'); return { ...KEY_DEFAULTS, ...o }; } catch { return { ...KEY_DEFAULTS }; } })();
-const keyAction = k => Object.keys(keyBind).find(a => keyBind[a] === k) || null;
+const keyAction = k => (k && Object.keys(KEY_DEFAULTS).find(a => keyBind[a] === k)) || null;
+let keyTab = 'list';   // onglet de la rubrique : list (raccourcis actifs), add (＋ Ajouter), del (Supprimer)
 function keySave() { try { localStorage.setItem('metrix:keys', JSON.stringify(keyBind)); } catch {} }
 let keyWait = null;   // bouton en attente d'une nouvelle touche
 function keyListen(btn) {
   if (keyWait) keyWait.classList.remove('wait');
-  if (keyWait === btn) { keyWait = null; btn.textContent = keyBind[btn.dataset.act].toUpperCase(); return; }
+  if (keyWait === btn) { keyWait = null; btn.textContent = keyBind[btn.dataset.act] ? keyBind[btn.dataset.act].toUpperCase() : '＋'; return; }
   keyWait = btn; btn.classList.add('wait'); btn.textContent = trText('Appuyez sur une touche…');
 }
 window.addEventListener('keydown', e => {
@@ -7800,13 +7827,28 @@ function renderSettings() {
     ['Entrée', 'Terminer le tracé'], [BACK + ' / Tab', 'Annuler le dernier point'], ['Échap', 'Retour au Pointeur'], [DEL, 'Supprimer le métré sélectionné'],
     [M + 'Z', 'Annuler la dernière modification'], [IS_MAC ? '⇧⌘Z' : 'Ctrl+Y', 'Rétablir la modification'], [M + 'O', 'Ouvrir un plan'], ['Maj', 'Angles à 45° pendant le tracé'], ['Espace + glisser', 'Déplacer le plan'],
   ];
-  const edit = Object.keys(KEY_DEFAULTS).map(a => `<div><span>${esc(trText(KEY_LABELS[a]))}</span><button type="button" class="kbd" data-act="${a}" title="${esc(trText('Cliquez puis appuyez sur la nouvelle touche'))}">${esc(keyBind[a].toUpperCase())}</button></div>`).join('');
-  $('setKeys').innerHTML = edit + keys.map(([k, d]) => `<div><span>${esc(d)}</span><kbd>${esc(k)}</kbd></div>`).join('');
+  const acts = Object.keys(KEY_DEFAULTS), on = acts.filter(a => keyBind[a]), off = acts.filter(a => !keyBind[a]);
+  let kt = $('keysTabs');
+  if (!kt) { kt = document.createElement('div'); kt.id = 'keysTabs'; kt.className = 'ss-seg keys-tabs'; $('setKeys').before(kt); }
+  kt.innerHTML = [['list', trText('Raccourcis')], ['add', '＋ ' + trText('Ajouter') + (off.length ? ` (${off.length})` : '')], ['del', trText('Supprimer')]]
+    .map(([t, l]) => `<button type="button" data-kt="${t}"${keyTab === t ? ' class="on"' : ''}>${esc(l)}</button>`).join('');
+  kt.querySelectorAll('button').forEach(b => b.onclick = () => { keyTab = b.dataset.kt; if (keyWait) keyWait = null; renderSettings(); });
+  const lbl = a => `<span>${esc(trText(KEY_LABELS[a]))}</span>`, empty = t => `<p class="keys-empty">${esc(trText(t))}</p>`;
+  let html;
+  if (keyTab === 'add') html = off.length ? off.map(a => `<div>${lbl(a)}<button type="button" class="kbd" data-act="${a}" title="${esc(trText('Cliquez puis appuyez sur la nouvelle touche'))}">＋</button></div>`).join('') : empty('Toutes les actions ont déjà un raccourci.');
+  else if (keyTab === 'del') html = on.length ? on.map(a => `<div>${lbl(a)}<span class="kdel"><kbd>${esc(keyBind[a].toUpperCase())}</kbd><button type="button" class="pbtn kdel-b" data-act="${a}">${esc(trText('Supprimer'))}</button></span></div>`).join('') : empty('Aucun raccourci à supprimer.');
+  else html = on.map(a => `<div>${lbl(a)}<button type="button" class="kbd" data-act="${a}" title="${esc(trText('Cliquez puis appuyez sur la nouvelle touche'))}">${esc(keyBind[a].toUpperCase())}</button></div>`).join('')
+    + keys.map(([k, d]) => `<div><span>${esc(d)}</span><kbd>${esc(k)}</kbd></div>`).join('');
+  $('setKeys').innerHTML = html;
   $('setKeys').querySelectorAll('button.kbd').forEach(b => b.onclick = () => keyListen(b));
+  $('setKeys').querySelectorAll('.kdel-b').forEach(b => b.onclick = () => { const a = b.dataset.act; keyBind[a] = ''; keySave(); renderSettings(); toast(trText('Raccourci de « {a} » supprimé').replace('{a}', trText(KEY_LABELS[a]))); });
   let kf = $('keysFoot');
   if (!kf) { kf = document.createElement('div'); kf.id = 'keysFoot'; kf.className = 'keys-foot'; $('setKeys').after(kf); }
-  const changed = Object.keys(KEY_DEFAULTS).some(a => keyBind[a] !== KEY_DEFAULTS[a]);
-  kf.innerHTML = `<span>${esc(trText('Cliquez sur une touche puis appuyez sur la nouvelle lettre pour changer un raccourci. Échap pour annuler.'))}</span>${changed ? `<button class="pbtn" id="keysReset" type="button">${esc(trText('Touches par défaut'))}</button>` : ''}`;
+  const changed = acts.some(a => keyBind[a] !== KEY_DEFAULTS[a]);
+  const hint = keyTab === 'add' ? 'Cliquez sur ＋ puis appuyez sur la lettre choisie pour ajouter un raccourci. Échap pour annuler.'
+    : keyTab === 'del' ? 'Supprimer retire le raccourci ; l’action revient dans « ＋ Ajouter ».'
+    : 'Cliquez sur une touche puis appuyez sur la nouvelle lettre pour changer un raccourci. Échap pour annuler.';
+  kf.innerHTML = `<span>${esc(trText(hint))}</span>${changed ? `<button class="pbtn" id="keysReset" type="button">${esc(trText('Touches par défaut'))}</button>` : ''}`;
   if ($('keysReset')) $('keysReset').onclick = () => { keyBind = { ...KEY_DEFAULTS }; keySave(); renderSettings(); };
   renderHistory();
 }
@@ -8874,8 +8916,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Delete' && st.sel) deleteSelected();   // touche Suppr (Windows)
   else if (!e.metaKey && !e.ctrlKey) {
     const k = e.key.toLowerCase(), act = keyAction(k);
-    if (act === 'new') newSurface();
-    else if (act === 'fit') fit();
+    if (act && KEY_RUN[act]) KEY_RUN[act]();
     else if (act) setTool(act);
     if (k === '+' || k === '=') zoomTo(st.view.z * 1.25);
     if (k === '-') zoomTo(st.view.z / 1.25);
