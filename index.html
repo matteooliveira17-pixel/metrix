@@ -68,8 +68,8 @@
   .pane > h3 { margin:0; font-size:12px; font-weight:400; color:var(--ptxt); background:linear-gradient(var(--phead1),var(--phead2)); border-bottom:1px solid var(--line); padding:4px 6px; display:flex; justify-content:space-between; align-items:center; }
   .pane > h3 svg { width:10px; height:10px; opacity:.6; }
   .pane .body { overflow:auto; flex:1; min-height:0; }
-  .ptools { display:flex; gap:2px; padding:3px 4px; border-bottom:1px solid #e4e8ef; background:#f8f9fb; }
-  .ptools button { border:1px solid transparent; background:none; padding:2px 5px; border-radius:2px; cursor:pointer; font:inherit; color:#334; }
+  .ptools { display:flex; flex-wrap:wrap; align-items:center; gap:2px; padding:3px 4px; border-bottom:1px solid #e4e8ef; background:#f8f9fb; }
+  .ptools button { white-space:nowrap; border:1px solid transparent; background:none; padding:2px 5px; border-radius:2px; cursor:pointer; font:inherit; color:#334; }
   .ptools button:hover { background:var(--hover); border-color:#a9c6ea; }
 
   /* navigation */
@@ -106,6 +106,17 @@
   .leaf:hover, .node:hover { background:var(--hover); }
   .leaf.sel { background:var(--sel); border-color:var(--selb); }
   .tree-empty { color:var(--muted); padding:10px; }
+  .pt-chk { display:flex; align-items:center; gap:4px; padding:2px 5px; border:1px solid transparent; border-radius:2px; cursor:pointer; color:#334; margin-left:auto; white-space:nowrap; }
+  .pt-chk:hover { background:var(--hover); border-color:#a9c6ea; }
+  .pt-chk input { margin:0; width:13px; height:13px; accent-color:#2b579a; }
+  .oth-title { margin:8px 4px 0; padding:4px 6px; border-top:2px solid var(--line); font-weight:600; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .node.oth-plan { cursor:pointer; }
+  .node.oth-plan .ic-doc { font-size:9px; font-weight:700; color:#fff; background:#c0392b; border-radius:2px; padding:0 3px; flex:none; }
+  .node.oth-plan .ic-doc.img { background:#2b7a3d; }
+  .node.oth-plan .nm { overflow:hidden; text-overflow:ellipsis; }
+  .leaf.oth { cursor:pointer; }
+  .leaf.oth-grp { padding-left:18px; color:var(--muted); }
+  .leaf.oth-grp b { font-weight:600; }
   .tree input.vis { width:13px; height:13px; margin:0; flex:none; cursor:pointer; accent-color:#2b579a; }
   .leaf { position:relative; }
   .leaf input.vis { position:absolute; left:8px; }
@@ -880,6 +891,8 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   html.dark .ptools { background:#232830; border-color:#323946; }
   html.dark .ptools button { color:#c8d0dc; }
   html.dark .ptools button:hover { border-color:#4c6f9e; }
+  html.dark .pt-chk { color:#c8d0dc; }
+  html.dark .pt-chk:hover { border-color:#4c6f9e; }
   html.dark .thumb canvas { border-color:#444b57; }
   html.dark .pg th, html.dark .pg td { border-color:#2d333d; }
   html.dark .pg th { background:#242931; color:#b7c0cc; border-right-color:#2d333d; }
@@ -1210,6 +1223,8 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
       <div class="ptools">
         <button id="tDel" title="Supprimer le métré sélectionné">✕ Supprimer</button>
         <button id="tExpand" title="Tout déplier / replier">⊞ Déplier</button>
+        <label id="tOthersL" class="pt-chk" title="Afficher aussi dans cette liste les métrés d'autres plans du projet"><input type="checkbox" id="tOthers"> Autres plans</label>
+        <button id="tOthersPick" title="Choisir les plans affichés" hidden>✎</button>
       </div>
       <div class="body" id="list"></div></section>
   </div>
@@ -1484,7 +1499,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.49';
+const METRIX_VERSION = '3.50';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2524,6 +2539,15 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Autres plans", "Other plans", "Outras plantas", "Otros planos"],
+  ["Afficher aussi dans cette liste les métrés d'autres plans du projet", "Also show the takeoffs of other plans of the project in this list", "Mostrar também nesta lista as medições de outras plantas do projeto", "Mostrar también en esta lista las mediciones de otros planos del proyecto"],
+  ["Choisir les plans affichés", "Choose the plans shown", "Escolher as plantas mostradas", "Elegir los planos mostrados"],
+  ["Aucun autre plan choisi : cliquez ✎ pour en choisir.", "No other plan chosen: click ✎ to choose some.", "Nenhuma outra planta escolhida: clique em ✎ para escolher.", "Ningún otro plano elegido: haga clic en ✎ para elegir."],
+  ["Aucun métré", "No takeoff", "Nenhuma medição", "Ninguna medición"],
+  ["Aller à ce métré sur son plan", "Go to this takeoff on its plan", "Ir para esta medição na sua planta", "Ir a esta medición en su plano"],
+  ["Ouvrez d'abord d'autres plans (onglet ＋, ou Plans du projet → + Ajouter un plan…) pour afficher leurs métrés ici.", "First open other plans (＋ tab, or Project plans → + Add a plan…) to show their takeoffs here.", "Abra primeiro outras plantas (separador ＋, ou Plantas do projeto → + Adicionar uma planta…) para mostrar aqui as suas medições.", "Abra primero otros planos (pestaña ＋, o Planos del proyecto → + Añadir un plano…) para mostrar aquí sus mediciones."],
+  ["Cochez les plans dont les métrés s’affichent dans la liste, sous ceux du plan en cours.", "Tick the plans whose takeoffs are shown in the list, below those of the current plan.", "Marque as plantas cujas medições aparecem na lista, abaixo das da planta atual.", "Marque los planos cuyas mediciones aparecen en la lista, debajo de las del plano actual."],
+  ["Métrés des autres plans", "Takeoffs of other plans", "Medições de outras plantas", "Mediciones de otros planos"],
 ]);
 // --- langues ajoutées : allemand, néerlandais, chinois (mandarin), arabe, italien, russe (généré par i18n/construire.rb) ---
 addTr2([
@@ -3494,6 +3518,15 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Autres plans","Andere Pläne","Andere tekeningen","其他图纸","مخططات أخرى","Altri disegni","Другие чертежи"],
+  ["Afficher aussi dans cette liste les métrés d'autres plans du projet","Auch die Aufmaße anderer Pläne des Projekts in dieser Liste anzeigen","Ook de metingen van andere tekeningen van het project in deze lijst tonen","在此列表中同时显示项目中其他图纸的测量","عرض قياسات مخططات أخرى من المشروع في هذه القائمة أيضاً","Mostra in questo elenco anche le misure di altri disegni del progetto","Показывать в этом списке и замеры других чертежей проекта"],
+  ["Choisir les plans affichés","Angezeigte Pläne wählen","Getoonde tekeningen kiezen","选择显示的图纸","اختيار المخططات المعروضة","Scegli i disegni mostrati","Выбрать показываемые чертежи"],
+  ["Aucun autre plan choisi : cliquez ✎ pour en choisir.","Kein anderer Plan gewählt: klicken Sie auf ✎, um welche zu wählen.","Geen andere tekening gekozen: klik op ✎ om er te kiezen.","未选择其他图纸：点击 ✎ 进行选择。","لم يُختر أي مخطط آخر: انقر ✎ للاختيار.","Nessun altro disegno scelto: clicca ✎ per sceglierne.","Другие чертежи не выбраны: нажмите ✎, чтобы выбрать."],
+  ["Aucun métré","Kein Aufmaß","Geen meting","无测量","لا يوجد قياس","Nessuna misura","Нет замеров"],
+  ["Aller à ce métré sur son plan","Zu diesem Aufmaß auf seinem Plan gehen","Naar deze meting op haar tekening gaan","转到该测量所在的图纸","الانتقال إلى هذا القياس على مخططه","Vai a questa misura sul suo disegno","Перейти к этому замеру на его чертеже"],
+  ["Ouvrez d'abord d'autres plans (onglet ＋, ou Plans du projet → + Ajouter un plan…) pour afficher leurs métrés ici.","Öffnen Sie zuerst andere Pläne (Registerkarte ＋ oder Projektpläne → + Plan hinzufügen…), um ihre Aufmaße hier anzuzeigen.","Open eerst andere tekeningen (tabblad ＋, of Projecttekeningen → + Tekening toevoegen…) om hun metingen hier te tonen.","请先打开其他图纸（＋ 标签，或 项目图纸 → + 添加图纸…）以在此显示其测量。","افتح مخططات أخرى أولاً (علامة التبويب ＋، أو مخططات المشروع ← + إضافة مخطط…) لعرض قياساتها هنا.","Apri prima altri disegni (scheda ＋, oppure Disegni del progetto → + Aggiungi un disegno…) per mostrarne qui le misure.","Сначала откройте другие чертежи (вкладка ＋ или Чертежи проекта → + Добавить чертёж…), чтобы показать здесь их замеры."],
+  ["Cochez les plans dont les métrés s’affichent dans la liste, sous ceux du plan en cours.","Haken Sie die Pläne an, deren Aufmaße in der Liste unter denen des aktuellen Plans erscheinen.","Vink de tekeningen aan waarvan de metingen in de lijst verschijnen, onder die van de huidige tekening.","勾选其测量显示在列表中（位于当前图纸测量下方）的图纸。","حدّد المخططات التي تظهر قياساتها في القائمة، أسفل قياسات المخطط الحالي.","Spunta i disegni le cui misure compaiono nell'elenco, sotto quelle del disegno attuale.","Отметьте чертежи, замеры которых показываются в списке под замерами текущего чертежа."],
+  ["Métrés des autres plans","Aufmaße anderer Pläne","Metingen van andere tekeningen","其他图纸的测量","قياسات المخططات الأخرى","Misure di altri disegni","Замеры других чертежей"],
 ]);
 // --- fin des langues ajoutées ---
 
@@ -7692,7 +7725,8 @@ function refresh() {
 
 function renderTree() {
   const list = $('list');
-  if (!st.measures.length) { list.innerHTML = '<div class="tree-empty">Aucun métré. Choisissez un outil dans le groupe « Mesurer » du ruban.</div>'; return; }
+  syncOthersUI();
+  if (!st.measures.length) { list.innerHTML = '<div class="tree-empty">' + esc(trText('Aucun métré. Choisissez un outil dans le groupe « Mesurer » du ruban.')) + '</div>' + othersHtml(); bindOthers(list); return; }
   let h = '<div class="tree">';
   for (const type of ['area','line','count','sym','sketch']) {
     const items = st.measures.filter(m => m.type === type || (type === 'sketch' && isNote(m) && m.type !== 'sym'));
@@ -7705,9 +7739,10 @@ function renderTree() {
     if (!closed) for (const m of items)
       h += `<div class="leaf${m.id === st.sel ? ' sel' : ''}${m.hidden ? ' off' : ''}" data-id="${m.id}"><input type="checkbox" class="vis" title="${esc(trText(m.hidden ? 'Masqué sur le plan : cocher pour l’afficher' : 'Affiché sur le plan : décocher pour le masquer'))}"${m.hidden ? '' : ' checked'}><span class="sw" style="background:${m.color}"></span><span class="nm">${(m.id === st.addZone || m.id === st.addLine || m.id === st.addSketch) && m.page === st.page ? '<span title="Surface en cours : les prochains tracés s’y ajoutent" style="color:var(--blue)">✎ </span>' : ''}${esc(m.name)}${st.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}${m.type === 'area' && zonesOf(m).length > 1 ? ` <span style="color:var(--blue)" title="zones regroupées dans ce métré">· ${zonesOf(m).length} zones</span>` : ''}${m.type === 'line' && pathsOf(m).length > 1 ? ` <span style="color:var(--blue)" title="tronçons additionnés dans ce métré">· ${pathsOf(m).length} tronçons</span>` : ''}${m.type === 'area' && allVoids(m).length ? (nv => ` <span class="neg" title="vides tracés dans cette surface">− ${nv} vide${nv > 1 ? 's' : ''}</span>`)(allVoids(m).reduce((t, v) => t + voidMul(v), 0)) : ''}</span><span class="v">${totalText(m)}</span></div>`;
   }
-  list.innerHTML = h + '</div>';
-  list.querySelectorAll('.node').forEach(n => n.onclick = () => { st.collapsed[n.dataset.type] = !st.collapsed[n.dataset.type]; renderTree(); });
-  list.querySelectorAll('.leaf').forEach(l => l.onclick = () => select(+l.dataset.id));
+  list.innerHTML = h + '</div>' + othersHtml();
+  list.querySelectorAll('.node[data-type]').forEach(n => n.onclick = () => { st.collapsed[n.dataset.type] = !st.collapsed[n.dataset.type]; renderTree(); });
+  list.querySelectorAll('.leaf[data-id]:not(.oth)').forEach(l => l.onclick = () => select(+l.dataset.id));
+  bindOthers(list);
   list.querySelectorAll('input.vis').forEach(c => {
     if (c.dataset.mixed) c.indeterminate = true;
     c.onclick = e => e.stopPropagation();
@@ -7719,6 +7754,67 @@ function renderTree() {
     };
   });
 }
+/* ---------- métrés des autres plans dans la liste « Groupes » ----------
+   Case « Autres plans » : on choisit les plans (onglets ouverts / plans du projet) dont les métrés s'affichent
+   sous ceux du plan en cours ; un clic sur un métré emmène sur son plan. Choix gardé d'une session à l'autre. */
+let othersOn = localStorage.getItem('metrix:othersOn') === '1', othersCollapsed = {};
+let otherPlans = new Set((() => { try { return JSON.parse(localStorage.getItem('metrix:otherPlans') || '[]'); } catch { return []; } })());
+function othersSave() {
+  try { localStorage.setItem('metrix:othersOn', othersOn ? '1' : '0'); localStorage.setItem('metrix:otherPlans', JSON.stringify([...otherPlans].slice(-200))); } catch {}
+}
+function syncOthersUI() {
+  const c = $('tOthers'); if (!c) return;
+  c.checked = othersOn; $('tOthersPick').hidden = !othersOn;
+  $('tOthersL').hidden = docs.length < 2 && !othersOn;
+}
+function othersHtml() {
+  if (!othersOn) return '';
+  const ds = docs.filter(d => d !== activeDoc && otherPlans.has(d.fileKey));
+  if (!ds.length) return `<div class="oth-title">${esc(trText('Autres plans'))}</div><div class="tree-empty">${esc(trText('Aucun autre plan choisi : cliquez ✎ pour en choisir.'))}</div>`;
+  let h = ''; const keep = st.scales;
+  try {
+    for (const d of ds) {
+      st.scales = d.scales || {};
+      const ms = (d.measures || []).filter(m => ['area', 'line', 'count'].includes(m.type)), cl = othersCollapsed[d.fileKey];
+      h += `<div class="node oth-plan" data-ok="${esc(d.fileKey)}" title="${esc(d.fileName)}"><span class="tw">${cl ? '+' : '−'}</span><span class="ic-doc${d.isPdf ? '' : ' img'}">${d.isPdf ? 'PDF' : 'IMG'}</span><b class="nm">${esc(shortName(d.fileName, 26))}</b><span class="v">${ms.length}</span></div>`;
+      if (cl) continue;
+      if (!ms.length) { h += `<div class="leaf oth-grp"><span class="nm">${esc(trText('Aucun métré'))}</span></div>`; continue; }
+      for (const type of ['area', 'line', 'count']) {
+        const items = ms.filter(m => m.type === type); if (!items.length) continue;
+        const u = type === 'count' ? 'u' : type === 'line' ? 'm' : 'm²', sum = items.reduce((t, m) => t + (rowValues(m).total ?? 0), 0);
+        h += `<div class="leaf oth-grp"><span class="nm"><b>${esc(trText(GROUPS[type]))}</b> (${items.length})</span><span class="v">${type === 'count' ? sum : fmt(sum)} ${u}</span></div>`;
+        for (const m of items) h += `<div class="leaf oth${m.hidden ? ' off' : ''}" data-d="${d.id}" data-p="${m.page}" data-id="${m.id}" title="${esc(trText('Aller à ce métré sur son plan'))}"><span class="sw" style="background:${m.color}"></span><span class="nm">${esc(m.name)}${d.isPdf ? ` <span style="color:#999">p.${m.page}</span>` : ''}</span><span class="v">${totalText(m)}</span></div>`;
+      }
+    }
+  } finally { st.scales = keep; }
+  return `<div class="oth-title">${esc(trText('Autres plans'))}</div><div class="tree">${h}</div>`;
+}
+function bindOthers(list) {
+  list.querySelectorAll('.node.oth-plan').forEach(n => n.onclick = () => { othersCollapsed[n.dataset.ok] = !othersCollapsed[n.dataset.ok]; renderTree(); });
+  list.querySelectorAll('.leaf.oth[data-id]').forEach(l => l.onclick = () => linkGo(l.dataset.d, +l.dataset.p, +l.dataset.id));
+}
+function othersPick() {
+  syncOthersUI();   // la case reste comme avant tant que le choix n'est pas validé
+  const ds = docs.filter(d => d !== activeDoc);
+  if (!ds.length) { notify('Ouvrez d\'abord d\'autres plans (onglet ＋, ou Plans du projet → + Ajouter un plan…) pour afficher leurs métrés ici.'); return; }
+  const none = !ds.some(d => otherPlans.has(d.fileKey));   // premier choix : tout est coché
+  const nM = d => (d.measures || []).filter(m => ['area', 'line', 'count'].includes(m.type)).length;
+  const h = `<div class="pdfsel"><p style="margin:0 0 8px;line-height:1.4">${esc(trText('Cochez les plans dont les métrés s’affichent dans la liste, sous ceux du plan en cours.'))}</p>
+    <div class="pdfsel-b"><button type="button" data-a="all">${esc(trText('Tout cocher'))}</button><button type="button" data-a="none">${esc(trText('Tout décocher'))}</button></div>
+    <div class="pdfsel-l">${ds.map(d => `<label class="pdfsel-i" style="padding-left:10px" title="${esc(d.fileName)}"><input type="checkbox" data-k="${esc(d.fileKey)}"${none || otherPlans.has(d.fileKey) ? ' checked' : ''}><span class="nm" style="overflow:hidden;text-overflow:ellipsis">${esc(shortName(d.fileName, 44))}</span><span style="margin-left:auto;color:#999;padding-left:8px">${nM(d)}</span></label>`).join('')}</div></div>`;
+  dialog(trText('Métrés des autres plans'), h, () => {
+    for (const d of ds) otherPlans.delete(d.fileKey);   // les plans non ouverts gardent leur choix
+    $('dlgBody').querySelectorAll('input[data-k]:checked').forEach(c => otherPlans.add(c.dataset.k));
+    othersOn = true; othersSave(); renderTree();
+  });
+  $('dlgBody').querySelectorAll('.pdfsel-b button').forEach(b => b.onclick = () => $('dlgBody').querySelectorAll('input[data-k]').forEach(c => c.checked = b.dataset.a === 'all'));
+}
+$('tOthers').onchange = e => {
+  if (e.target.checked) othersPick();
+  else { othersOn = false; othersSave(); renderTree(); }
+};
+$('tOthersPick').onclick = othersPick;
+
 // masquer / afficher des métrés sur le plan (ils restent dans les totaux et les exports Excel) ; ⌘Z annule
 function setHidden(ids, hide) {
   const list = st.measures.filter(m => ids.includes(m.id) && !!m.hidden !== hide); if (!list.length) return;
