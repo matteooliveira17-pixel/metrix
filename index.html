@@ -68,7 +68,7 @@
   .pane > h3 { margin:0; font-size:12px; font-weight:400; color:var(--ptxt); background:linear-gradient(var(--phead1),var(--phead2)); border-bottom:1px solid var(--line); padding:4px 6px; display:flex; justify-content:space-between; align-items:center; }
   .pane > h3 svg { width:10px; height:10px; opacity:.6; }
   .pane .body { overflow:auto; flex:1; min-height:0; }
-  .ptools { display:flex; flex-wrap:wrap; align-items:center; gap:2px; padding:3px 4px; border-bottom:1px solid #e4e8ef; background:#f8f9fb; }
+  .ptools { display:flex; flex-wrap:nowrap; align-items:center; gap:1px; overflow:hidden; padding:3px 4px; border-bottom:1px solid #e4e8ef; background:#f8f9fb; }
   .ptools button { white-space:nowrap; border:1px solid transparent; background:none; padding:2px 5px; border-radius:2px; cursor:pointer; font:inherit; color:#334; }
   .ptools button:hover { background:var(--hover); border-color:#a9c6ea; }
 
@@ -106,7 +106,10 @@
   .leaf:hover, .node:hover { background:var(--hover); }
   .leaf.sel { background:var(--sel); border-color:var(--selb); }
   .tree-empty { color:var(--muted); padding:10px; }
-  .pt-chk { display:flex; align-items:center; gap:4px; padding:2px 5px; border:1px solid transparent; border-radius:2px; cursor:pointer; color:#334; margin-left:auto; white-space:nowrap; }
+  .ptools { container-type:inline-size; }
+  @container (max-width: 290px) { .ptools .pt-lbl { display:none; } }
+  @container (max-width: 212px) { .ptools .pt-lbl2 { display:none; } }
+  .pt-chk { display:flex; align-items:center; gap:4px; padding:2px 4px; border:1px solid transparent; border-radius:2px; cursor:pointer; color:#334; white-space:nowrap; flex:none; }
   .pt-chk:hover { background:var(--hover); border-color:#a9c6ea; }
   .pt-chk input { margin:0; width:13px; height:13px; accent-color:#2b579a; }
   .oth-title { margin:8px 4px 0; padding:4px 6px; border-top:2px solid var(--line); font-weight:600; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
@@ -1222,8 +1225,8 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   <div class="col">
     <section class="pane" style="flex:1"><h3>Groupes <svg viewBox="0 0 10 10"><path d="M3 1h4v4l1 1H2l1-1zM5 6v4" stroke="#333" fill="none"/></svg></h3>
       <div class="ptools">
-        <button id="tDel" title="Supprimer le métré sélectionné">✕ Supprimer</button>
-        <button id="tExpand" title="Tout déplier / replier">⊞ Déplier</button>
+        <button id="tDel" title="Supprimer le métré sélectionné">✕<span class="pt-lbl"> Supprimer</span></button>
+        <button id="tExpand" title="Tout déplier / replier">⊞<span class="pt-lbl2"> Déplier</span></button>
         <label id="tOthersL" class="pt-chk" title="Afficher aussi dans cette liste les métrés d'autres plans du projet"><input type="checkbox" id="tOthers"> Autres plans</label>
         <button id="tOthersPick" title="Choisir les plans affichés" hidden>✎</button>
       </div>
@@ -1500,7 +1503,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.52';
+const METRIX_VERSION = '3.53';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2540,6 +2543,7 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Déplier", "Expand", "Expandir", "Expandir"],
   ["Ce plan : {a} · tous les plans : {b}", "This plan: {a} · all plans: {b}", "Esta planta: {a} · todas as plantas: {b}", "Este plano: {a} · todos los planos: {b}"],
   ["Tous les plans ({n})", "All plans ({n})", "Todas as plantas ({n})", "Todos los planos ({n})"],
   ["Métré prolongé sur {n} plans", "Takeoff extended over {n} plans", "Medição prolongada em {n} plantas", "Medición prolongada en {n} planos"],
@@ -3523,6 +3527,7 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Déplier","Aufklappen","Uitklappen","展开","توسيع","Espandi","Развернуть"],
   ["Ce plan : {a} · tous les plans : {b}","Dieser Plan: {a} · alle Pläne: {b}","Deze tekening: {a} · alle tekeningen: {b}","此图纸：{a} · 所有图纸：{b}","هذا المخطط: {a} · كل المخططات: {b}","Questo disegno: {a} · tutti i disegni: {b}","Этот чертёж: {a} · все чертежи: {b}"],
   ["Tous les plans ({n})","Alle Pläne ({n})","Alle tekeningen ({n})","所有图纸（{n}）","كل المخططات ({n})","Tutti i disegni ({n})","Все чертежи ({n})"],
   ["Métré prolongé sur {n} plans","Aufmaß über {n} Pläne fortgesetzt","Meting voortgezet over {n} tekeningen","延续到 {n} 张图纸的测量","قياس ممتد على {n} مخططات","Misura proseguita su {n} disegni","Замер продолжен на {n} чертежах"],
