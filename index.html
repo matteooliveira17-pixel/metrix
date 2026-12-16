@@ -620,6 +620,41 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
   .upd-auto { display:flex; align-items:center; gap:7px; color:var(--txt); cursor:pointer; }
   .upd-auto input { margin:0; accent-color:#2e9e45; }
   .set-foot { text-align:center; color:var(--muted); font-size:11.5px; line-height:1.6; margin:6px 0 0; }
+  /* Paramètres, style « emojis » (l'ancien style reste disponible : Apparence → Style des Paramètres) */
+  .set-style { display:flex; align-items:center; gap:14px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+  .set-style .ss-t { flex:1; display:flex; flex-direction:column; gap:3px; }
+  .set-style .ss-t b { font-weight:600; color:var(--txt); }
+  .set-style .ss-t small { color:var(--muted); font-size:11.5px; line-height:1.4; }
+  .ss-seg { display:inline-flex; padding:2px; border-radius:9px; background:rgba(120,130,150,.16); flex:none; }
+  .ss-seg button { border:0; background:none; font:inherit; font-size:12.5px; padding:5px 12px; border-radius:7px; color:var(--txt); cursor:pointer; white-space:nowrap; }
+  .ss-seg button.on { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18); font-weight:600; }
+  html.dark .ss-seg button.on { background:#3a404b; }
+  body.set-emoji .ci.ic, body.set-emoji .set-side-h .set-ico { background:none !important; box-shadow:none !important; }
+  body.set-emoji .ci.ic svg, body.set-emoji .set-side-h .set-ico svg { display:none; }
+  body.set-emoji .ci.ic::before, body.set-emoji .set-side-h .set-ico::before { content:attr(data-emoji); font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; line-height:1; }
+  body.set-emoji .set-side-h .set-ico { display:grid; place-items:center; }
+  body.set-emoji .set-side-h .set-ico::before { font-size:30px; }
+  body.set-emoji .set-side-h b { font-size:20px; font-weight:700; letter-spacing:-.01em; }
+  body.set-emoji .set-side { padding:18px 12px; }
+  body.set-emoji .set-nav { gap:4px; }
+  body.set-emoji .set-nav button { padding:8px 10px; border-radius:10px; font-size:13.5px; gap:11px; }
+  body.set-emoji .set-nav .ci { width:26px; height:26px; }
+  body.set-emoji .set-nav .ci::before { font-size:21px; }
+  body.set-emoji .set-nav button.on { background:rgba(43,111,214,.14); color:var(--txt); font-weight:600; }
+  html.dark body.set-emoji .set-nav button.on { background:rgba(76,134,216,.25); }
+  body.set-emoji .set-nav button.on .ci { box-shadow:none; }
+  body.set-emoji .set-card { border-radius:18px; padding:20px 22px 22px; border-color:transparent; box-shadow:0 1px 2px rgba(20,30,50,.06), 0 6px 20px rgba(20,30,50,.06); }
+  body.set-emoji .set-card-h { gap:14px; margin-bottom:18px; }
+  body.set-emoji .set-card-h .ci { width:48px; height:48px; border-radius:14px; background:rgba(120,130,150,.12) !important; }
+  html.dark body.set-emoji .set-card-h .ci { background:rgba(255,255,255,.07) !important; }
+  body.set-emoji .set-card-h .ci::before { font-size:30px; }
+  body.set-emoji .set-card-h h3 { font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  body.set-emoji .set-card-h p { font-size:12.5px; }
+  body.set-emoji .theme-opt .tn::before { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; margin-right:5px; }
+  body.set-emoji .theme-opt[data-theme="auto"] .tn::before { content:"🌗"; }
+  body.set-emoji .theme-opt[data-theme="light"] .tn::before { content:"☀️"; }
+  body.set-emoji .theme-opt[data-theme="dark"] .tn::before { content:"🌙"; }
+  body.set-emoji .theme-opt, body.set-emoji .lang-opt { border-radius:14px; }
   html.dark .set-card { background:#1e2228; box-shadow:none; }
   /* Paramètres : barre latérale à gauche (comme le Finder), une rubrique affichée à droite */
   body.set-mode #settings { display:flex; overflow:hidden; }
@@ -1296,13 +1331,13 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 <section id="settings">
   <div class="set-wrap">
     <div class="set-head">
-      <div class="set-ico"><svg viewBox="0 0 64 64"><defs><linearGradient id="gSil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dcdfe4"/><stop offset="1" stop-color="#a7acb4"/></linearGradient><linearGradient id="gHole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f444c"/><stop offset="1" stop-color="#787d86"/></linearGradient></defs><path d="M58.93 30.02L58.93 33.98L54.44 34.66L53.37 39.34L57.12 41.90L55.40 45.47L51.07 44.13L48.07 47.89L50.34 51.82L47.24 54.29L43.92 51.20L39.58 53.29L39.93 57.81L36.06 58.69L34.40 54.47L29.60 54.47L27.94 58.69L24.07 57.81L24.42 53.29L20.08 51.20L16.76 54.29L13.66 51.82L15.93 47.89L12.93 44.13L8.60 45.47L6.88 41.90L10.63 39.34L9.56 34.66L5.07 33.98L5.07 30.02L9.56 29.34L10.63 24.66L6.88 22.10L8.60 18.53L12.93 19.87L15.93 16.11L13.66 12.18L16.76 9.71L20.08 12.80L24.42 10.71L24.07 6.19L27.94 5.31L29.60 9.53L34.40 9.53L36.06 5.31L39.93 6.19L39.58 10.71L43.92 12.80L47.24 9.71L50.34 12.18L48.07 16.11L51.07 19.87L55.40 18.53L57.12 22.10L53.37 24.66L54.44 29.34Z" fill="url(#gSil)" stroke="rgba(36,40,47,.5)" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="32" r="16" fill="none" stroke="rgba(60,66,76,.28)" stroke-width="1.4"/><circle cx="32" cy="32" r="10" fill="url(#gHole)"/><circle cx="32" cy="32" r="5.2" fill="url(#gSil)" stroke="rgba(36,40,47,.45)" stroke-width=".8"/></svg></div>
+      <div class="set-ico" data-emoji="⚙️"><svg viewBox="0 0 64 64"><defs><linearGradient id="gSil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dcdfe4"/><stop offset="1" stop-color="#a7acb4"/></linearGradient><linearGradient id="gHole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f444c"/><stop offset="1" stop-color="#787d86"/></linearGradient></defs><path d="M58.93 30.02L58.93 33.98L54.44 34.66L53.37 39.34L57.12 41.90L55.40 45.47L51.07 44.13L48.07 47.89L50.34 51.82L47.24 54.29L43.92 51.20L39.58 53.29L39.93 57.81L36.06 58.69L34.40 54.47L29.60 54.47L27.94 58.69L24.07 57.81L24.42 53.29L20.08 51.20L16.76 54.29L13.66 51.82L15.93 47.89L12.93 44.13L8.60 45.47L6.88 41.90L10.63 39.34L9.56 34.66L5.07 33.98L5.07 30.02L9.56 29.34L10.63 24.66L6.88 22.10L8.60 18.53L12.93 19.87L15.93 16.11L13.66 12.18L16.76 9.71L20.08 12.80L24.42 10.71L24.07 6.19L27.94 5.31L29.60 9.53L34.40 9.53L36.06 5.31L39.93 6.19L39.58 10.71L43.92 12.80L47.24 9.71L50.34 12.18L48.07 16.11L51.07 19.87L55.40 18.53L57.12 22.10L53.37 24.66L54.44 29.34Z" fill="url(#gSil)" stroke="rgba(36,40,47,.5)" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="32" r="16" fill="none" stroke="rgba(60,66,76,.28)" stroke-width="1.4"/><circle cx="32" cy="32" r="10" fill="url(#gHole)"/><circle cx="32" cy="32" r="5.2" fill="url(#gSil)" stroke="rgba(36,40,47,.45)" stroke-width=".8"/></svg></div>
       <div><h2>Paramètres</h2><p>Personnalisez Métrix : langue, apparence et raccourcis.</p></div>
     </div>
 
     <div class="set-card">
       <div class="set-card-h">
-        <div class="ci ic ic-lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><ellipse cx="12" cy="12" rx="3.6" ry="8.2"/><path d="M3.8 12h16.4M5 8h14M5 16h14"/></svg></div>
+        <div class="ci ic ic-lang" data-emoji="🌍"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><ellipse cx="12" cy="12" rx="3.6" ry="8.2"/><path d="M3.8 12h16.4M5 8h14M5 16h14"/></svg></div>
         <div><h3>Langue</h3><p>Langue de l'interface</p></div>
       </div>
       <div class="lang-grid">
@@ -1321,13 +1356,17 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card">
       <div class="set-card-h">
-        <div class="ci ic ic-look"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path class="fill" d="M12 4.4a7.6 7.6 0 0 1 0 15.2z"/></svg></div>
+        <div class="ci ic ic-look" data-emoji="🎨"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path class="fill" d="M12 4.4a7.6 7.6 0 0 1 0 15.2z"/></svg></div>
         <div><h3>Apparence</h3><p>Thème de l'interface</p></div>
       </div>
       <div class="theme-grid">
         <button class="theme-opt" data-theme="auto"><div class="tprev auto"><div class="lay light"><i class="bar"></i><i class="side"></i><i class="main"></i></div><div class="lay dark"><i class="bar"></i><i class="side"></i><i class="main"></i></div></div><span class="tn">Automatique</span><small>comme le système</small></button>
         <button class="theme-opt" data-theme="light"><div class="tprev light"><i class="bar"></i><i class="side"></i><i class="main"></i></div><span class="tn">Clair</span><small>toujours clair</small></button>
         <button class="theme-opt" data-theme="dark"><div class="tprev dark"><i class="bar"></i><i class="side"></i><i class="main"></i></div><span class="tn">Sombre</span><small>toujours sombre</small></button>
+      </div>
+      <div class="set-style">
+        <div class="ss-t"><b>Style des Paramètres</b><small>Icônes emoji d'Apple ou ancien style. Vous pouvez revenir en arrière à tout moment.</small></div>
+        <div class="ss-seg"><button type="button" data-ss="emoji">😀 Emojis</button><button type="button" data-ss="classic">Classique</button></div>
       </div>
       <details class="set-grps" id="grpPick"><summary><b>Groupes de l'onglet Accueil</b><small id="grpPickN"></small></summary>
         <div class="gl" id="grpPickList"></div>
@@ -1338,7 +1377,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card">
       <div class="set-card-h">
-        <div class="ci ic ic-keys"><svg viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="2.2"/><path class="dot" d="M6 9.6h.01M9 9.6h.01M12 9.6h.01M15 9.6h.01M18 9.6h.01M7.5 12.4h.01M10.5 12.4h.01M13.5 12.4h.01M16.5 12.4h.01"/><path d="M8.2 15.1h7.6"/></svg></div>
+        <div class="ci ic ic-keys" data-emoji="⌨️"><svg viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="2.2"/><path class="dot" d="M6 9.6h.01M9 9.6h.01M12 9.6h.01M15 9.6h.01M18 9.6h.01M7.5 12.4h.01M10.5 12.4h.01M13.5 12.4h.01M16.5 12.4h.01"/><path d="M8.2 15.1h7.6"/></svg></div>
         <div><h3>Raccourcis clavier</h3><p>Pour travailler plus vite</p></div>
       </div>
       <div class="keys" id="setKeys"></div>
@@ -1346,7 +1385,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card">
       <div class="set-card-h">
-        <div class="ci ic ic-upd"><svg viewBox="0 0 24 24"><path d="M19 12.2a7 7 0 1 1-2.1-5"/><path d="M17.6 3.6v3.9h-3.9"/><path d="M12 8.6v6.2M9.4 12.4 12 15l2.6-2.6"/></svg></div>
+        <div class="ci ic ic-upd" data-emoji="🚀"><svg viewBox="0 0 24 24"><path d="M19 12.2a7 7 0 1 1-2.1-5"/><path d="M17.6 3.6v3.9h-3.9"/><path d="M12 8.6v6.2M9.4 12.4 12 15l2.6-2.6"/></svg></div>
         <div><h3>Mise à jour</h3><p id="setVersion">Version installée</p></div>
       </div>
       <p class="hint" id="updHint" style="margin:0 0 12px">Installez un fichier de mise à jour Métrix (Metrix-mise-a-jour-….cmd) reçu par e-mail ou sur une clé USB. Vos métrés, ouvrages et réglages sont conservés.</p>
@@ -1364,7 +1403,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card" id="setRvtCard">
       <div class="set-card-h">
-        <div class="ci ic ic-rvt"><svg viewBox="0 0 24 24"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6z"/><path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8"/></svg></div>
+        <div class="ci ic ic-rvt" data-emoji="🏗️"><svg viewBox="0 0 24 24"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6z"/><path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8"/></svg></div>
         <div><h3>Revit (.rvt)</h3><p>Conversion des maquettes Revit en IFC</p></div>
       </div>
       <p class="hint" id="rvtHint" style="margin:0 0 12px"></p>
@@ -1393,7 +1432,7 @@ html.dark #ifc3dColBtn.on { background:#2a3a52 !important; color:#cfe0fa !import
 
     <div class="set-card" id="setHistCard">
       <div class="set-card-h">
-        <div class="ci ic ic-hist"><svg viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.4 4.6v3.6H8"/><path d="M12 8v4.4l3 1.8"/></svg></div>
+        <div class="ci ic ic-hist" data-emoji="🕰️"><svg viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.4 4.6v3.6H8"/><path d="M12 8v4.4l3 1.8"/></svg></div>
         <div><h3>Historique du projet</h3><p>Revenir à une version précédente</p></div>
       </div>
       <p class="hint" style="margin:0 0 12px">Métrix garde une version du projet ouvert à chaque enregistrement, à l'ouverture, avant la fermeture et toutes les 3 minutes quand des métrés changent (les 60 dernières). « Revenir à cette version » remet les métrés, échelles et rotations de ce moment-là ; la version actuelle est gardée dans l'historique, vous pouvez donc toujours y revenir.</p>
@@ -1507,7 +1546,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.55';
+const METRIX_VERSION = '3.56';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2547,6 +2586,10 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Style des Paramètres", "Settings style", "Estilo das Definições", "Estilo de los Ajustes"],
+  ["Icônes emoji d'Apple ou ancien style. Vous pouvez revenir en arrière à tout moment.", "Apple emoji icons or the previous style. You can switch back at any time.", "Ícones emoji da Apple ou o estilo anterior. Pode voltar atrás a qualquer momento.", "Iconos emoji de Apple o el estilo anterior. Puede volver atrás en cualquier momento."],
+  ["😀 Emojis", "😀 Emojis", "😀 Emojis", "😀 Emojis"],
+  ["Classique", "Classic", "Clássico", "Clásico"],
   ["Vide longueur", "Length void", "Vazio em comprimento", "Hueco en longitud"],
   ["Vide sur une longueur : cliquez 2 points sur une longueur déjà mesurée (porte, passage…) ; ce bout est déduit de la longueur (J)", "Void on a length: click 2 points on a length already measured (door, passage…); that part is deducted from the length (J)", "Vazio num comprimento: clique 2 pontos num comprimento já medido (porta, passagem…); esse troço é deduzido do comprimento (J)", "Hueco en una longitud: haga clic en 2 puntos de una longitud ya medida (puerta, paso…); ese tramo se deduce de la longitud (J)"],
   ["Vide longueur — cliquez le début puis la fin de l'ouverture sur une longueur déjà mesurée : ce bout est déduit de la longueur", "Length void — click the start then the end of the opening on a length already measured: that part is deducted from the length", "Vazio em comprimento — clique o início e depois o fim da abertura num comprimento já medido: esse troço é deduzido", "Hueco en longitud — haga clic en el inicio y luego en el final de la abertura en una longitud ya medida: ese tramo se deduce"],
@@ -3545,6 +3588,10 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Style des Paramètres","Stil der Einstellungen","Stijl van Instellingen","设置样式","نمط الإعدادات","Stile delle Impostazioni","Стиль настроек"],
+  ["Icônes emoji d'Apple ou ancien style. Vous pouvez revenir en arrière à tout moment.","Apple-Emoji-Symbole oder der bisherige Stil. Sie können jederzeit zurückwechseln.","Apple-emoji-pictogrammen of de vorige stijl. U kunt altijd terugschakelen.","Apple 表情图标或旧样式。可随时切换回来。","أيقونات إيموجي من Apple أو النمط السابق. يمكنك العودة في أي وقت.","Icone emoji di Apple o lo stile precedente. Puoi tornare indietro in qualsiasi momento.","Значки эмодзи Apple или прежний стиль. Вернуться можно в любой момент."],
+  ["😀 Emojis","😀 Emojis","😀 Emoji's","😀 表情","😀 إيموجي","😀 Emoji","😀 Эмодзи"],
+  ["Classique","Klassisch","Klassiek","经典","كلاسيكي","Classico","Классический"],
   ["Vide longueur","Längen-Aussparung","Lengte-uitsparing","长度洞口","فتحة طولية","Vuoto su lunghezza","Проём на длине"],
   ["Vide sur une longueur : cliquez 2 points sur une longueur déjà mesurée (porte, passage…) ; ce bout est déduit de la longueur (J)","Aussparung auf einer Länge: 2 Punkte auf einer bereits gemessenen Länge klicken (Tür, Durchgang…); dieses Stück wird von der Länge abgezogen (J)","Uitsparing op een lengte: klik 2 punten op een al gemeten lengte (deur, doorgang…); dat stuk wordt van de lengte afgetrokken (J)","长度上的洞口：在已测量的长度上点击 2 个点（门、通道…）；该段从长度中扣除 (J)","فتحة على طول: انقر نقطتين على طول مُقاس (باب، ممر…)؛ يُخصم هذا الجزء من الطول (J)","Vuoto su una lunghezza: clicca 2 punti su una lunghezza già misurata (porta, passaggio…); quel tratto è detratto dalla lunghezza (J)","Проём на длине: щёлкните 2 точки на уже измеренной длине (дверь, проход…); этот участок вычитается из длины (J)"],
   ["Vide longueur — cliquez le début puis la fin de l'ouverture sur une longueur déjà mesurée : ce bout est déduit de la longueur","Längen-Aussparung — Anfang und dann Ende der Öffnung auf einer bereits gemessenen Länge klicken: dieses Stück wird abgezogen","Lengte-uitsparing — klik het begin en dan het einde van de opening op een al gemeten lengte: dat stuk wordt afgetrokken","长度洞口 — 在已测量的长度上依次点击开口的起点和终点：该段被扣除","فتحة طولية — انقر بداية الفتحة ثم نهايتها على طول مُقاس: يُخصم هذا الجزء","Vuoto su lunghezza — clicca l'inizio e poi la fine dell'apertura su una lunghezza già misurata: quel tratto è detratto","Проём на длине — щёлкните начало, затем конец проёма на уже измеренной длине: этот участок вычитается"],
@@ -9780,6 +9827,14 @@ $('setUpdate').onclick = installUpdate;
   let i = 0; try { i = +localStorage.getItem('metrix:setSec') || 0; } catch {}
   show(i < cards.length ? i : 0);
 })();
+// style des Paramètres : emojis d'Apple (par défaut) ou ancien style
+function applySetStyle(v) {
+  const emoji = v !== 'classic';
+  document.body.classList.toggle('set-emoji', emoji);
+  document.querySelectorAll('.ss-seg button').forEach(b => b.classList.toggle('on', (b.dataset.ss === 'emoji') === emoji));
+}
+applySetStyle((() => { try { return localStorage.getItem('metrix:setStyle'); } catch { return null; } })());
+document.querySelectorAll('.ss-seg button').forEach(b => b.onclick = () => { try { localStorage.setItem('metrix:setStyle', b.dataset.ss); } catch {} applySetStyle(b.dataset.ss); });
 $('setCheck').onclick = () => checkUpdates(false);
 $('updInstall').onclick = () => downloadAndInstall();
 $('updUrlIn').onchange = e => { try { localStorage.setItem('metrix:updateUrl', e.target.value.trim()); } catch {} updState = null; renderUpdState(); };
