@@ -1484,7 +1484,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.48';
+const METRIX_VERSION = '3.49';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2510,6 +2510,20 @@ addTr([
   ["Éléments comptés","Items counted","Elementos contados","Elementos contados"],
   ["Échelle réglée","Scale set","Escala definida","Escala ajustada"],
   ["Métrés supprimés","Takeoffs deleted","Medições eliminadas","Mediciones eliminadas"],
+  ["page {n}", "page {n}", "página {n}", "página {n}"],
+  ["Prolonger sur un autre plan…", "Extend to another plan…", "Prolongar noutra planta…", "Prolongar en otro plano…"],
+  ["Prolonger sur un autre plan", "Extend to another plan", "Prolongar noutra planta", "Prolongar en otro plano"],
+  ["Continuer ce métré sur un autre plan du projet : même désignation, couleur et ouvrage, total cumulé", "Continue this takeoff on another plan of the project: same name, colour and assembly, combined total", "Continuar esta medição noutra planta do projeto: mesma designação, cor e obra, total acumulado", "Continuar esta medición en otro plano del proyecto: misma designación, color y obra, total acumulado"],
+  ["Suite de « {s} » créée sur ce plan", "Continuation of “{s}” created on this plan", "Continuação de « {s} » criada nesta planta", "Continuación de « {s} » creada en este plano"],
+  ["Métré sur plusieurs plans", "Takeoff across several plans", "Medição em várias plantas", "Medición en varios planos"],
+  ["Ce plan", "This plan", "Esta planta", "Este plano"],
+  ["échelle non réglée", "scale not set", "escala não definida", "escala no ajustada"],
+  ["Total tous plans", "Total, all plans", "Total de todas as plantas", "Total de todos los planos"],
+  ["Ouvrez d'abord l'autre plan (onglet ＋, ou Plans du projet → + Ajouter un plan…) pour y prolonger ce métré.", "First open the other plan (＋ tab, or Project plans → + Add a plan…) to extend this takeoff onto it.", "Abra primeiro a outra planta (separador ＋, ou Plantas do projeto → + Adicionar uma planta…) para prolongar esta medição.", "Abra primero el otro plano (pestaña ＋, o Planos del proyecto → + Añadir un plano…) para prolongar esta medición."],
+  ["Choisissez le plan où continuer « {s} ».", "Choose the plan on which to continue “{s}”.", "Escolha a planta onde continuar « {s} ».", "Elija el plano donde continuar « {s} »."],
+  ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
+  ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
+  ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
 ]);
 // --- langues ajoutées : allemand, néerlandais, chinois (mandarin), arabe, italien, russe (généré par i18n/construire.rb) ---
 addTr2([
@@ -3466,6 +3480,20 @@ addTr2([
   ["Éléments comptés","Elemente gezählt","Elementen geteld","已计数","تم عدّ العناصر","Elementi contati","Элементы подсчитаны"],
   ["Échelle réglée","Maßstab eingestellt","Schaal ingesteld","比例已设置","تم ضبط المقياس","Scala impostata","Масштаб задан"],
   ["Métrés supprimés","Aufmaße gelöscht","Metingen verwijderd","已删除测量","تم حذف القياسات","Misure eliminate","Замеры удалены"],
+  ["page {n}","Seite {n}","pagina {n}","第 {n} 页","الصفحة {n}","pagina {n}","страница {n}"],
+  ["Prolonger sur un autre plan…","Auf anderem Plan fortsetzen…","Voortzetten op een andere tekening…","在另一张图纸上延续…","المتابعة على مخطط آخر…","Prosegui su un altro disegno…","Продолжить на другом чертеже…"],
+  ["Prolonger sur un autre plan","Auf anderem Plan fortsetzen","Voortzetten op een andere tekening","在另一张图纸上延续","المتابعة على مخطط آخر","Prosegui su un altro disegno","Продолжить на другом чертеже"],
+  ["Continuer ce métré sur un autre plan du projet : même désignation, couleur et ouvrage, total cumulé","Dieses Aufmaß auf einem anderen Plan des Projekts fortsetzen: gleiche Bezeichnung, Farbe und Bauteil, Gesamtsumme","Deze meting voortzetten op een andere tekening van het project: zelfde omschrijving, kleur en bouwdeel, opgeteld totaal","在项目的另一张图纸上继续此测量：名称、颜色和构件相同，合计总量","متابعة هذا القياس على مخطط آخر من المشروع: نفس التسمية واللون والعنصر، مع المجموع الكلي","Prosegui questa misura su un altro disegno del progetto: stessa descrizione, colore ed elemento, totale cumulato","Продолжить этот замер на другом чертеже проекта: то же название, цвет и конструкция, общий итог"],
+  ["Suite de « {s} » créée sur ce plan","Fortsetzung von „{s}“ auf diesem Plan erstellt","Vervolg van „{s}” op deze tekening gemaakt","已在此图纸上创建「{s}」的延续","تم إنشاء متابعة « {s} » على هذا المخطط","Seguito di « {s} » creato su questo disegno","Продолжение «{s}» создано на этом чертеже"],
+  ["Métré sur plusieurs plans","Aufmaß über mehrere Pläne","Meting over meerdere tekeningen","跨多张图纸的测量","قياس على عدة مخططات","Misura su più disegni","Замер на нескольких чертежах"],
+  ["Ce plan","Dieser Plan","Deze tekening","此图纸","هذا المخطط","Questo disegno","Этот чертёж"],
+  ["échelle non réglée","Maßstab nicht eingestellt","schaal niet ingesteld","未设置比例","المقياس غير مضبوط","scala non impostata","масштаб не задан"],
+  ["Total tous plans","Summe aller Pläne","Totaal alle tekeningen","所有图纸合计","المجموع لكل المخططات","Totale di tutti i disegni","Итого по всем чертежам"],
+  ["Ouvrez d'abord l'autre plan (onglet ＋, ou Plans du projet → + Ajouter un plan…) pour y prolonger ce métré.","Öffnen Sie zuerst den anderen Plan (Registerkarte ＋ oder Projektpläne → + Plan hinzufügen…), um dieses Aufmaß dort fortzusetzen.","Open eerst de andere tekening (tabblad ＋, of Projecttekeningen → + Tekening toevoegen…) om deze meting daar voort te zetten.","请先打开另一张图纸（＋ 标签，或 项目图纸 → + 添加图纸…）以在其上延续此测量。","افتح المخطط الآخر أولاً (علامة التبويب ＋، أو مخططات المشروع ← + إضافة مخطط…) لمتابعة هذا القياس عليه.","Apri prima l'altro disegno (scheda ＋, oppure Disegni del progetto → + Aggiungi un disegno…) per proseguirvi questa misura.","Сначала откройте другой чертёж (вкладка ＋ или Чертежи проекта → + Добавить чертёж…), чтобы продолжить на нём этот замер."],
+  ["Choisissez le plan où continuer « {s} ».","Wählen Sie den Plan, auf dem „{s}“ fortgesetzt wird.","Kies de tekening waarop „{s}” wordt voortgezet.","选择要继续「{s}」的图纸。","اختر المخطط الذي تتابع عليه « {s} ».","Scegli il disegno su cui proseguire « {s} ».","Выберите чертёж, на котором продолжить «{s}»."],
+  ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
+  ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
+  ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
 ]);
 // --- fin des langues ajoutées ---
 
@@ -3866,6 +3894,7 @@ function showDoc(d) {   // affiche l'onglet d (sans sauvegarder l'onglet précé
   activeDoc = d;
   for (const k of DOC_FIELDS) st[k] = d[k];
   st.cur = null; st.hover = null; st.erasing = null; st.addZone = null; st.addLine = null; st.addSketch = null;
+  if (st.extend && st.extend.doc !== d) st.extend = null;
   $('nav').replaceChildren(d.nav);
   setDocName();
   $('empty').style.display = st.img ? 'none' : 'flex';
@@ -7859,9 +7888,10 @@ function renderProps() {
     <tr><th>Total</th><td><b>${totalText(m)}</b></td></tr>
     ${m.type === 'line' ? `<tr><th>Surface verticale</th><td>${wall ? fmt(wall) + ' m²' : '—'}</td></tr>` : ''}
     ${m.type === 'area' && unit ? `<tr><th>Périmètre${zones.length > 1 ? ' (total)' : ''}</th><td>${fmt(zones.reduce((s, z) => s + polyLen(closed(z.points)), 0) * scale(m.page))} m</td></tr>` : ''}
-    ${ouvRows}${zoneRows}${voidRows}${lineRows}
+    ${ouvRows}${linkRows(m)}${zoneRows}${voidRows}${lineRows}
     </table>
     ${m.type === 'area' ? `<p style="margin:8px 10px 0;color:var(--muted);line-height:1.4">Pour déduire une ouverture, une trémie… : outils Vide rectangle ou Vide libre, tracés à l'intérieur de cette surface.</p>` : ''}
+    <button class="pbtn" id="pExtend" title="${esc(trText('Continuer ce métré sur un autre plan du projet : même désignation, couleur et ouvrage, total cumulé'))}">${esc(trText('Prolonger sur un autre plan…'))}</button>
     <button class="pbtn" id="pDel">Supprimer ce métré</button>${nVoids ? ' <button class="pbtn" id="pVoids" style="margin-left:0">Retirer les vides</button>' : ''}`;
   if ($('pVpp')) $('pVpp').onchange = e => { const v = num(e.target.value); m.vpp = v > 0 ? v : null; persist(); refresh(); };
   if ($('pVoids')) $('pVoids').onclick = () => { zonesOf(m).forEach(z => z.voids = []); persist(); refresh(); };
@@ -7894,8 +7924,82 @@ function renderProps() {
   if ($('pQty')) $('pQty').onchange = e => { m.qty = Math.max(1, parseInt(e.target.value) || 1); persist(); refresh(); };
   if ($('pH')) $('pH').onchange = e => { m.height = num(e.target.value) || null; persist(); refresh(); };
   $('pDel').onclick = () => del(m);
+  if ($('pExtend')) $('pExtend').onclick = () => extendDialog(m);
+  box.querySelectorAll('.lkgo').forEach(b => b.onclick = () => linkGo(b.dataset.d, +b.dataset.p, +b.dataset.id));
   if ($('pOuv')) $('pOuv').onchange = e => { m.ouvrage = e.target.value || null; persist(); refresh(); };
   if ($('pOuvEdit')) $('pOuvEdit').onclick = () => showLibrary(true, m.ouvrage);
+}
+
+/* ---------- prolonger un métré sur un autre plan ----------
+   Les morceaux d'un même métré (un par plan / page) partagent m.link ; le tracé suivant sur le plan
+   choisi crée la suite avec la même désignation, couleur, ouvrage, hauteur et quantité. */
+const LINK_KEYS = ['type', 'name', 'color', 'ouvrage', 'height', 'qty', 'vpp', 'link'];
+function linkParts(link) {
+  const out = [], keep = st.scales;
+  try {
+    for (const d of docs) {
+      const ms = d === activeDoc ? st.measures : (d.measures || []);
+      st.scales = d === activeDoc ? keep : (d.scales || {});
+      for (const m of ms) if (m.link === link) { const r = rowValues(m); out.push({ d, m, total: r.total, u: m.type === 'count' ? 'u' : r.unit ? r.unit.u : '' }); }
+    }
+  } finally { st.scales = keep; }
+  return out;
+}
+function linkRows(m) {
+  if (!m.link || !['area', 'line', 'count'].includes(m.type)) return '';
+  const parts = linkParts(m.link); if (parts.length < 2) return '';
+  const known = parts.filter(x => x.total != null), u = parts[0].u, sum = known.reduce((t, x) => t + x.total, 0);
+  return `<tr class="grp-row"><th colspan="2">${esc(trText('Métré sur plusieurs plans'))}</th></tr>`
+    + parts.map(x => `<tr${x.m === m ? ' style="font-weight:600"' : ''}><th title="${esc(x.d.fileName)}">${x.m === m ? esc(trText('Ce plan')) : `<a href="#" class="lkgo" data-d="${x.d.id}" data-p="${x.m.page}" data-id="${x.m.id}">${esc(shortName(x.d.fileName, 14))}</a>`}${x.d.isPdf ? ` <span style="color:#999">p.${x.m.page}</span>` : ''}</th>
+      <td>${x.total == null ? `<span class="neg">${esc(trText('échelle non réglée'))}</span>` : x.m.type === 'count' ? x.total + ' u' : fmt(x.total) + ' ' + x.u}</td></tr>`).join('')
+    + `<tr><th>${esc(trText('Total tous plans'))}</th><td><b>${m.type === 'count' ? sum + ' u' : fmt(sum) + ' ' + u}</b>${known.length < parts.length ? ' <span class="neg">*</span>' : ''}</td></tr>`;
+}
+async function linkGo(docId, page, id) {
+  const d = docs.find(x => x.id === +docId); if (!d) return;
+  switchDoc(d);
+  if (st.page !== page) await goToPage(page);
+  st.sel = id; refresh();
+}
+async function goToPage(n) {
+  if (!activeDoc || n === st.page) return;
+  await showPage(n);
+}
+function extendDialog(m) {
+  if (!['area', 'line', 'count'].includes(m.type)) return;
+  const opts = [];
+  for (const d of docs) {
+    const N = d.isPdf && d.pdf ? d.pdf.numPages : 1;
+    for (let p = 1; p <= N; p++) if (!(d === activeDoc && p === m.page))
+      opts.push({ d, p, label: shortName(d.fileName, 40) + (N > 1 ? ' — ' + trText('page {n}').replace('{n}', p) : '') });
+  }
+  if (!opts.length) { notify('Ouvrez d\'abord l\'autre plan (onglet ＋, ou Plans du projet → + Ajouter un plan…) pour y prolonger ce métré.'); return; }
+  const others = opts.filter(o => o.d !== activeDoc), first = others[0] || opts[0];
+  dialog(trText('Prolonger sur un autre plan'), `<div style="margin:14px 16px;text-align:left;line-height:1.45">
+      <p style="margin:0 0 8px">${esc(trText('Choisissez le plan où continuer « {s} ».').replace('{s}', m.name))}</p>
+      <select id="extTo" style="width:100%">${opts.map((o, i) => `<option value="${i}"${o === first ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select>
+      <p style="margin:8px 0 0;color:var(--muted)">${esc(trText('Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.'))}</p></div>`, () => {
+    const o = opts[+$('extTo').value]; if (!o) return;
+    if (!m.link) { m.link = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); persist(); }
+    const t = {}; for (const k of LINK_KEYS) if (m[k] != null) t[k] = m[k];
+    setTimeout(() => extendGo(o.d, o.p, t), 0);
+  });
+}
+async function extendGo(d, page, t) {
+  switchDoc(d);
+  if (st.page !== page) await goToPage(page);
+  st.cur = null; st.addZone = null; st.addLine = null;
+  const have = t.type === 'count' ? null : st.measures.find(x => x.link === t.link && x.page === st.page && x.type === t.type);
+  const tool = t.type === 'area' ? (st.tool === 'rect' ? 'rect' : 'area') : t.type;
+  if (have) {   // la suite existe déjà sur cette page : les tracés s'y ajoutent
+    st.sel = have.id;
+    if (t.type === 'area') st.addZone = have.id; else if (t.type === 'line') st.addLine = have.id;
+    setTool(tool); refresh();
+    toast(trText('Les prochains tracés s’ajoutent à « {s} »').replace('{s}', have.name));
+    return;
+  }
+  st.extend = { doc: activeDoc, page: st.page, t }; st.sel = null;
+  setTool(tool); refresh();
+  toast(trText('Tracez la suite de « {s} » sur ce plan').replace('{s}', t.name));
 }
 
 // Supprime tout de suite le métré sélectionné (touche effacer / Suppr) ; ⌘Z ou Ctrl+Z le fait revenir.
@@ -7989,6 +8093,8 @@ function updateHelp() {
     : curL && (t === 'line' || t === 'arc')
     ? `Longueur en cours : « ${curL.name} » (${np} tronçon${np > 1 ? 's' : ''}) — ${t === 'arc' ? 'cliquez le départ, l\'arrivée puis un point de la courbe' : 'clic pour chaque point, double-clic ou Entrée pour terminer'} · le tracé s'ajoute à cette longueur · « Nouvelle longueur » (N) pour en commencer une autre`
     : HELP[t];
+  if (st.extend && st.extend.doc === activeDoc && st.extend.page === st.page && !cur && !curL)
+    $('help').textContent = trText('Tracez la suite de « {s} » sur ce plan').replace('{s}', st.extend.t.name) + ' — ' + $('help').textContent;
   $('help').title = $('help').textContent;   // texte complet au survol s'il est raccourci
   // le bouton du ruban s'adapte à l'outil : « Nouvelle longueur » avec l'outil Longueur
   const lbl = $('newSurfLabel'); if (lbl) lbl.textContent = t === 'line' || t === 'arc' ? 'Nouvelle longueur' : t === 'free' ? 'Nouveau métré' : 'Nouvelle surface';
@@ -8121,6 +8227,8 @@ function finish() {
   }
   const n = st.measures.filter(m => m.type === type).length + 1;
   const m = { id: st.nextId++, type, page: st.page, color: c.color, name: `${trText(TYPES[type])} ${n}`, height: null, qty: 1 };
+  const ext = st.extend && st.extend.doc === activeDoc && st.extend.page === st.page && st.extend.t.type === type ? st.extend.t : null;
+  if (ext) { Object.assign(m, JSON.parse(JSON.stringify(ext))); st.extend = null; toast(trText('Suite de « {s} » créée sur ce plan').replace('{s}', m.name)); }
   if (type === 'area') { m.zones = [{ points: p, voids: [], ...(circ ? { circle: circ } : {}) }]; st.addZone = m.id; }        // nouvelle surface = surface en cours
   else if (type === 'line') { m.paths = [p]; st.addLine = m.id; }                          // nouvelle longueur = longueur en cours
   else m.points = p;
