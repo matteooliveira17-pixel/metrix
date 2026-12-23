@@ -1559,7 +1559,7 @@ let ctx = cv.getContext('2d');   // remplacé un instant par le canevas d'une pa
 const stage = document.getElementById('stage');
 const $ = id => document.getElementById(id);
 // version du logiciel : à augmenter à chaque mise à jour (lue aussi par l'appli Mac et le script de mise à jour)
-const METRIX_VERSION = '3.59';
+const METRIX_VERSION = '3.60';
 /* ---------- langues : français (d'origine), anglais, portugais, espagnol ---------- */
 // L'interface est écrite en français. Chaque texte affiché est traduit à la volée :
 //  - textes exacts : DICT ;  - textes avec parties variables {x} (et pluriel {s}) : PATTERNS.
@@ -2599,6 +2599,11 @@ addTr([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.", "Then draw the rest on that plan: it gets the same name, colour and assembly, and the total of all plans is shown in the properties.", "Depois trace a continuação nessa planta: terá a mesma designação, cor e obra, e o total de todas as plantas aparece nas propriedades.", "Después trace la continuación en ese plano: tendrá la misma designación, color y obra, y el total de todos los planos aparece en las propiedades."],
   ["Les prochains tracés s’ajoutent à « {s} »", "The next drawings are added to “{s}”", "Os próximos traçados somam-se a « {s} »", "Los próximos trazados se suman a « {s} »"],
   ["Tracez la suite de « {s} » sur ce plan", "Draw the rest of “{s}” on this plan", "Trace a continuação de « {s} » nesta planta", "Trace la continuación de « {s} » en este plano"],
+  ["Plan(s)", "Plan(s)", "Planta(s)", "Plano(s)"],
+  ["Détail par plan", "Detail per plan", "Detalhe por planta", "Detalle por plano"],
+  ["projet", "project", "projeto", "proyecto"],
+  ["Certaines pages n'ont pas d'échelle : leurs métrés sont sans quantité.", "Some pages have no scale: their takeoffs have no quantity.", "Algumas páginas não têm escala: as suas medições não têm quantidade.", "Algunas páginas no tienen escala: sus mediciones no tienen cantidad."],
+  ["Export Excel : {n} plans dans un seul fichier", "Excel export: {n} plans in a single file", "Exportação Excel: {n} plantas num só ficheiro", "Exportación Excel: {n} planos en un solo archivo"],
   ["Clic droit + glisser", "Right-click + drag", "Clique direito + arrastar", "Clic derecho + arrastrar"],
   ["Déplacer le plan pendant un métré", "Move the plan while measuring", "Mover a planta durante uma medição", "Mover el plano durante una medición"],
   ["Raccourcis", "Shortcuts", "Atalhos", "Atajos"],
@@ -3617,6 +3622,11 @@ addTr2([
   ["Tracez ensuite la suite sur ce plan : elle aura la même désignation, couleur et ouvrage, et le total de tous les plans s’affiche dans les propriétés.","Zeichnen Sie dann die Fortsetzung auf diesem Plan: Sie erhält dieselbe Bezeichnung, Farbe und dasselbe Bauteil, und die Summe aller Pläne erscheint in den Eigenschaften.","Teken daarna het vervolg op die tekening: het krijgt dezelfde omschrijving, kleur en bouwdeel, en het totaal van alle tekeningen staat in de eigenschappen.","然后在该图纸上绘制后续部分：名称、颜色和构件相同，所有图纸的合计显示在属性中。","ثم ارسم المتابعة على ذلك المخطط: ستحمل نفس التسمية واللون والعنصر، ويظهر مجموع كل المخططات في الخصائص.","Poi traccia il seguito su quel disegno: avrà la stessa descrizione, colore ed elemento, e il totale di tutti i disegni appare nelle proprietà.","Затем нарисуйте продолжение на этом чертеже: у него будут то же название, цвет и конструкция, а итог по всем чертежам показан в свойствах."],
   ["Les prochains tracés s’ajoutent à « {s} »","Die nächsten Zeichnungen werden zu „{s}“ hinzugefügt","De volgende tekeningen worden toegevoegd aan „{s}”","接下来的绘制将添加到「{s}」","تُضاف الرسوم التالية إلى « {s} »","I prossimi tracciati si aggiungono a « {s} »","Следующие построения добавляются к «{s}»"],
   ["Tracez la suite de « {s} » sur ce plan","Zeichnen Sie die Fortsetzung von „{s}“ auf diesem Plan","Teken het vervolg van „{s}” op deze tekening","在此图纸上绘制「{s}」的后续部分","ارسم متابعة « {s} » على هذا المخطط","Traccia il seguito di « {s} » su questo disegno","Нарисуйте продолжение «{s}» на этом чертеже"],
+  ["Plan(s)","Plan(e)","Tekening(en)","图纸","المخطط(ات)","Disegno/i","Чертёж(и)"],
+  ["Détail par plan","Detail je Plan","Detail per tekening","按图纸明细","التفاصيل حسب المخطط","Dettaglio per disegno","Подробно по чертежам"],
+  ["projet","Projekt","project","项目","مشروع","progetto","проект"],
+  ["Certaines pages n'ont pas d'échelle : leurs métrés sont sans quantité.","Einige Seiten haben keinen Maßstab: ihre Aufmaße haben keine Menge.","Sommige pagina's hebben geen schaal: hun metingen hebben geen hoeveelheid.","部分页面未设置比例：其测量没有数量。","بعض الصفحات بلا مقياس: قياساتها بلا كمية.","Alcune pagine non hanno scala: le loro misure sono senza quantità.","На некоторых страницах нет масштаба: их замеры без количества."],
+  ["Export Excel : {n} plans dans un seul fichier","Excel-Export: {n} Pläne in einer Datei","Excel-export: {n} tekeningen in één bestand","Excel 导出：{n} 张图纸合并为一个文件","تصدير Excel: {n} مخططات في ملف واحد","Esportazione Excel: {n} disegni in un solo file","Экспорт в Excel: {n} чертежей в одном файле"],
   ["Clic droit + glisser","Rechtsklick + ziehen","Rechtsklik + slepen","右键 + 拖动","نقر يمين + سحب","Clic destro + trascina","Правый щелчок + перетаскивание"],
   ["Déplacer le plan pendant un métré","Plan beim Aufmaß verschieben","Tekening verplaatsen tijdens het meten","测量时移动图纸","تحريك المخطط أثناء القياس","Spostare il disegno durante una misura","Перемещать чертёж во время замера"],
   ["Raccourcis","Tastenkürzel","Sneltoetsen","快捷键","الاختصارات","Scorciatoie","Сочетания"],
@@ -9025,7 +9035,65 @@ $('tExpand').onclick = () => {
   st.collapsed = any ? {} : { area:true, line:true, count:true }; renderTree();
 };
 $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; };
-$('csv').onclick = () => {
+$('csv').onclick = () => { if (docs.length > 1) return exportProjectCsv(); exportPlanCsv(); };
+// Export Excel d'un projet (plusieurs plans) : tous les métrés dans un seul fichier. Un métré prolongé sur
+// plusieurs plans (même m.link : « Prolonger sur un autre plan » ou « Autres plans ») tient sur une seule ligne,
+// ses quantités additionnées ; le détail plan par plan est dans la dernière colonne.
+function exportProjectCsv() {
+  const EN = LANG === 'en', SEP = EN ? ',' : ';';
+  const n = v => v == null ? '' : (EN ? String(Math.round(v*100)/100) : String(Math.round(v*100)/100).replace('.', ','));
+  const head = cols => cols.map(c => c ? trText(c) : '');
+  const add = (a, b) => a == null ? b : b == null ? a : a + b;
+  const rows = [head(['Groupe','Désignation','Plan(s)','Page','Multiplicateur','Valeur unitaire','Unité','Total','Hauteur (m)','Surface verticale (m²)','Zones / tronçons','Surface brute (m²)','Vides déduits (m²)','Vide pour plein (m²)','Détail par plan'])];
+  const items = new Map(), ouv = new Map(), ouvDet = [], keep = st.scales;
+  let missing = false;
+  saveDoc();
+  try {
+    for (const d of docs) {
+      st.scales = d === activeDoc ? keep : (d.scales || {});
+      const plan = d.fileName.replace(/\.[^.]+$/, '');
+      for (const m of (d === activeDoc ? st.measures : d.measures || [])) {
+        if (!['area', 'line', 'count'].includes(m.type)) continue;
+        const { unit, total, wall } = rowValues(m);
+        if (total == null) missing = true;
+        const nz = m.type === 'area' ? zonesOf(m).length : m.type === 'line' ? pathsOf(m).length : 0;
+        const ap = m.type === 'area' && (allVoids(m).length || nz > 1) ? areaParts(m) : null;
+        const key = m.link ? 'L' + m.link : d.id + ':' + m.id;
+        let it = items.get(key);
+        if (!it) { it = { type: m.type, name: m.name, plans: [], pages: [], qty: m.qty || 1, sameQty: true, unit: null, u: unit ? unit.u : (m.type === 'count' ? 'u' : ''), total: null, height: m.height, wall: null, nz: 0, gross: null, ded: null, kept: null, det: [] }; items.set(key, it); }
+        if (!it.plans.includes(plan)) it.plans.push(plan);
+        if (d.isPdf) it.pages.push(m.page);
+        if ((m.qty || 1) !== it.qty) it.sameQty = false;
+        if (m.height !== it.height) it.height = null;
+        it.unit = add(it.unit, unit ? unit.v : null); it.total = add(it.total, total); it.wall = add(it.wall, wall); it.nz += nz;
+        if (ap) { it.gross = add(it.gross, ap.gross); it.ded = add(it.ded, ap.ded); if (ap.nKept) it.kept = add(it.kept, ap.kept); }
+        if (!it.u && unit) it.u = unit.u;
+        it.det.push(`${plan}${d.isPdf ? ' p.' + m.page : ''} : ${total == null ? '—' : m.type === 'count' ? total : n(total)} ${it.u}`);
+        const mo = measureOuvrage(m);
+        if (mo && mo.results) for (const r of mo.results) {
+          ouvDet.push([mo.o.name, m.name, plan, r.label, r.v == null ? trText('erreur : ' + trText(r.error)) : n(r.v), r.u]);
+          if (r.v != null) { const k = r.label + '|' + r.u, c = ouv.get(k) || { label: r.label, u: r.u, v: 0 }; c.v += r.v; ouv.set(k, c); }
+        }
+      }
+    }
+  } finally { st.scales = keep; }
+  for (const type of ['area', 'line', 'count']) for (const it of items.values()) if (it.type === type) {
+    rows.push([trText(GROUPS[type]), it.name, it.plans.join(' + '), [...new Set(it.pages)].join(', '), type === 'count' ? '' : (it.sameQty ? it.qty : ''),
+      type === 'count' ? '' : n(it.unit), it.u, type === 'count' ? (it.total ?? '') : n(it.total), n(it.height), n(it.wall), it.nz || '', n(it.gross), n(it.ded), n(it.kept),
+      it.det.length > 1 ? it.det.join(' ; ') : '']);
+  }
+  if (missing) rows.push([], [trText('Certaines pages n\'ont pas d\'échelle : leurs métrés sont sans quantité.')]);
+  if (ouvDet.length) {
+    rows.push([], head(['Ouvrage', 'Métré', 'Plan', 'Élément', 'Quantité', 'Unité']), ...ouvDet);
+    rows.push([], head(['Total des ouvrages', '', '', 'Élément', 'Quantité', 'Unité']));
+    for (const t of ouv.values()) rows.push(['', '', '', t.label, n(t.v), t.u]);
+  }
+  const csv = '\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(SEP)).join('\r\n');
+  const name = (curProject && curProject.name) || trText('projet');
+  download(String(name).replace(/[\\/:*?"<>|]+/g, '-') + '-metre.csv', csv, 'text/csv');
+  toast(trText('Export Excel : {n} plans dans un seul fichier').replace('{n}', docs.length));
+}
+function exportPlanCsv() {
   // en anglais : point décimal et virgule entre colonnes (Excel anglais) ; sinon virgule décimale et point-virgule
   const EN = LANG === 'en', SEP = EN ? ',' : ';';
   const n = v => v == null ? '' : (EN ? String(Math.round(v*100)/100) : String(Math.round(v*100)/100).replace('.', ','));
